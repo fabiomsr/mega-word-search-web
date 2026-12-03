@@ -25,7 +25,7 @@ export function boardMarkup(puzzle, labels, playUrl, title = "") {
   return `
     <div class="ws">
       <div class="buttons ws-actions">
-        <a class="button" href="${escape(playUrl)}">${escape(labels.play)}</a>
+        <a class="button play" href="${escape(playUrl)}">${escape(labels.play)}</a>
         <button class="button secondary" type="button" data-ws="print">${escape(labels.print)}</button>
         <button class="button secondary" type="button" data-ws="print-solution" data-title="${escape(labels.solutionTitle)}">${escape(labels.printSolution)}</button>
         <button class="button secondary" type="button" data-ws="solution" data-hide="${escape(labels.hide)}">${escape(labels.solution)}</button>

@@ -559,7 +559,7 @@ def board_html(lang, board):
     play = f"/play/?seed={board['seed']}&amp;lang={lang}&amp;{TOPIC_URL_OPTIONS.replace('&', '&amp;')}&amp;cats={board['category']}"
     return f"""<div class="ws">
   <div class="buttons ws-actions">
-    <a class="button" href="{play}">{t["play"]}</a>
+    <a class="button play" href="{play}">{t["play"]}</a>
     <button class="button secondary" type="button" data-ws="print">{t["print"]}</button>
     <button class="button secondary" type="button" data-ws="print-solution" data-title="{esc(t["solution_title"])}">{t["print_solution"]}</button>
     <button class="button secondary" type="button" data-ws="solution" data-hide="{esc(t["hide_solution"])}">{t["solution"]}</button>

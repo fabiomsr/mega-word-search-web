@@ -310,3 +310,8 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .maker-settings .maker-options { margin-top: 4px; }
 .maker-settings fieldset { background: var(--bg); }
 .maker-message .button { margin-top: 4px; }
+
+/* «Play it online»: in the game's yellow, apart from the other buttons. */
+.button.play { background: #e5f04c; color: #1b2030; }
+/* Room between the maker's «create» button and the board it makes. */
+.maker-simple { margin-bottom: 40px; }
