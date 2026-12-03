@@ -80,13 +80,40 @@ TEXT = {
         "print_solution": "Print with solution",
         "solution_title": "Solution: {0}",
         "maker_card": "Make your own word search",
-        "maker_card_text": "With your words, to print or play.",
-        "maker_title": "Word Search Maker — Make Your Own Free Printable Puzzle | Mega Word Search",
-        "maker_h1": "Word search maker",
-        "maker_description": "Make your own word search for free: write or paste your words, pick the size and directions, "
-                             "and print it with its solution or play it online. Nothing to sign up for, nothing is saved.",
+        "maker_card_text": "With your words, from small to giant.",
+        "maker_title": "Word Search Maker — Free and Printable, up to Giant 80×80 | Mega Word Search",
+        "maker_h1": "Word search maker, from small to giant",
+        "maker_description": "Make your own word search for free with your words: from 20×20 to a giant 80×80, on A4, A3, A2, "
+                             "Letter or Tabloid paper. Print it with its answer key or play it online. No sign-up.",
         "maker_lead": "Write your words, or ask an AI for a list and paste it, and make a word search to print (with its "
-                      "solution) or play online. Share it with its link: nothing is saved anywhere.",
+                      "answer key) or play online: a small one for a coffee break or a giant one of up to 80×80 for the wall. "
+                      "Share it with its link: nothing is saved anywhere.",
+        "maker_giant_h2": "Giant word searches, up to 80×80",
+        "maker_giant": ["Many word search makers stop at 15 or 20 letters a side. This one goes up to 80×80: 6,400 letters "
+                        "and up to 100 words, a big printable word search for a classroom wall, a party, a long trip or a "
+                        "rainy weekend.",
+                        "Paste many words and the board grows on its own to the smallest size they all fit in; or open "
+                        "Options and pick 60×60 or 80×80. Printed, the grid fills the paper and its letters grow with it: "
+                        "on A2, an 80×80 has letters as big as a 40×40 on A4."],
+        "maker_faq_h2": "Questions",
+        "maker_faq": [
+            ["How do I make a giant word search?",
+             "Paste a long list of words (up to 100): the maker picks the size they fit in. To make it bigger anyway, open "
+             "Options and choose 60×60 or 80×80."],
+            ["What paper should I print a big word search on?",
+             "A4 or Letter for 20×20, A3 or Tabloid for 40×40 and 60×60, A2 for 80×80. The maker sets that paper in the print "
+             "window. If your printer can't, save it as a PDF and print it at a copy shop."],
+            ["Can I print the answer key?",
+             "Yes: «Print with solution» adds a second page with every word marked in colour."],
+            ["Can an AI give me the words?",
+             "Yes. Open «No words? Ask an AI for them», write the topic (your favourite series, a book, a birthday…), copy the "
+             "instruction into ChatGPT, Gemini or Claude, and paste the list it gives you."],
+            ["Is it free? Are my words saved?",
+             "It is free and needs no account. Your words never leave your browser: they only travel in the puzzle's link."],
+            ["Can I share it or play it on my phone?",
+             "The page's link gives anyone the same puzzle, and «Play it online» opens it in the web game, where you drag and "
+             "zoom the board like a map."],
+        ],
         "maker_title_placeholder": "Dinosaurs",
         "maker_count": "{0} of {1} words",
         "maker_size": "Size",
@@ -162,13 +189,40 @@ TEXT = {
         "print_solution": "Imprimir con solución",
         "solution_title": "Solución: {0}",
         "maker_card": "Crea tu sopa de letras",
-        "maker_card_text": "Con tus palabras, para imprimir o jugar.",
-        "maker_title": "Crear sopa de letras gratis — Con tus palabras, para imprimir | Mega Word Search",
-        "maker_h1": "Crea tu sopa de letras",
-        "maker_description": "Crea tu propia sopa de letras gratis: escribe o pega tus palabras, elige el tamaño y las "
-                             "direcciones, e imprímela con su solución o juégala online. Sin registro y sin guardar nada.",
+        "maker_card_text": "Con tus palabras, de pequeña a gigante.",
+        "maker_title": "Crear sopa de letras gratis — Normal o gigante (80×80), para imprimir | Mega Word Search",
+        "maker_h1": "Crea tu sopa de letras, normal o gigante",
+        "maker_description": "Crea tu sopa de letras gratis con tus palabras: de 20×20 a gigante de 80×80, en A4, A3 o A2. "
+                             "Imprímela con su solución o juégala online. Sin registro.",
         "maker_lead": "Escribe tus palabras, o pide a una IA un listado y pégalo, y crea una sopa de letras para imprimir "
-                      "(con su solución) o jugar online. Compártela con su enlace: no se guarda nada en ningún sitio.",
+                      "(con su solución) o jugar online: una pequeña para un rato o una gigante de hasta 80×80 para la pared. "
+                      "Compártela con su enlace: no se guarda nada en ningún sitio.",
+        "maker_giant_h2": "Sopas de letras gigantes, de hasta 80×80",
+        "maker_giant": ["Muchos generadores de sopas de letras se quedan en 15 o 20 letras de lado. Este llega a 80×80: "
+                        "6.400 letras y hasta 100 palabras, una sopa de letras grande para imprimir y colgar en clase, para una "
+                        "fiesta, un viaje largo o un fin de semana de lluvia.",
+                        "Pega muchas palabras y el tablero crece solo hasta el tamaño más pequeño en el que caben; o abre "
+                        "Opciones y elige 60×60 u 80×80. Al imprimirla, la cuadrícula ocupa toda la hoja y las letras crecen "
+                        "con ella: en A2, las letras de una de 80×80 son como las de una de 40×40 en A4."],
+        "maker_faq_h2": "Preguntas frecuentes",
+        "maker_faq": [
+            ["¿Cómo hago una sopa de letras gigante?",
+             "Pega una lista larga de palabras (hasta 100): la página elige el tamaño en el que caben. Para hacerla más grande "
+             "de todos modos, abre Opciones y elige 60×60 u 80×80."],
+            ["¿En qué hoja imprimo una sopa de letras grande?",
+             "En A4 una de 20×20, en A3 las de 40×40 y 60×60, y en A2 la de 80×80. La página deja esa hoja elegida en la "
+             "ventana de imprimir. Si tu impresora no llega, guárdala como PDF e imprímela en una copistería."],
+            ["¿Puedo imprimir la solución?",
+             "Sí: «Imprimir con solución» añade una segunda página con cada palabra marcada en color."],
+            ["¿Puede darme las palabras una IA?",
+             "Sí. Abre «¿No tienes palabras? Pídeselas a una IA», escribe el tema (tu serie favorita, un libro, un "
+             "cumpleaños…), copia la instrucción en ChatGPT, Gemini o Claude y pega la lista que te dé."],
+            ["¿Es gratis? ¿Se guardan mis palabras?",
+             "Es gratis y no necesita cuenta. Tus palabras no salen de tu navegador: solo viajan en el enlace de la sopa."],
+            ["¿Puedo compartirla o jugarla en el móvil?",
+             "Con el enlace de la página cualquiera ve la misma sopa, y «Jugar online» la abre en el juego web, donde arrastras "
+             "y haces zoom en el tablero como en un mapa."],
+        ],
         "maker_title_placeholder": "Dinosaurios",
         "maker_count": "{0} de {1} palabras",
         "maker_size": "Tamaño",
@@ -244,13 +298,41 @@ TEXT = {
         "print_solution": "Mit Lösung drucken",
         "solution_title": "Lösung: {0}",
         "maker_card": "Eigenes Suchrätsel erstellen",
-        "maker_card_text": "Mit deinen Wörtern, zum Drucken oder Spielen.",
-        "maker_title": "Suchrätsel erstellen — Kostenlos mit eigenen Wörtern, zum Ausdrucken | Mega Word Search",
-        "maker_h1": "Suchrätsel erstellen",
-        "maker_description": "Erstelle kostenlos dein eigenes Suchrätsel: Wörter eingeben oder einfügen, Größe und Richtungen "
-                             "wählen und mit Lösung ausdrucken oder online spielen. Ohne Anmeldung, nichts wird gespeichert.",
+        "maker_card_text": "Mit deinen Wörtern, klein bis riesig.",
+        "maker_title": "Suchrätsel erstellen — Kostenlos, zum Ausdrucken, auch riesig (80×80) | Mega Word Search",
+        "maker_h1": "Suchrätsel erstellen, klein oder riesig",
+        "maker_description": "Erstelle kostenlos dein Suchrätsel mit eigenen Wörtern: von 20×20 bis riesig mit 80×80, auf A4, "
+                             "A3 oder A2. Mit Lösung ausdrucken oder online spielen. Ohne Anmeldung.",
         "maker_lead": "Schreib deine Wörter, oder lass dir von einer KI eine Liste geben und füge sie ein, und erstelle ein "
-                      "Suchrätsel zum Ausdrucken (mit Lösung) oder online Spielen. Teile es per Link: Nichts wird gespeichert.",
+                      "Suchrätsel zum Ausdrucken (mit Lösung) oder online Spielen: ein kleines für zwischendurch oder ein "
+                      "riesiges mit bis zu 80×80 für die Wand. Teile es per Link: Nichts wird gespeichert.",
+        "maker_giant_h2": "Riesige Suchrätsel, bis 80×80",
+        "maker_giant": ["Viele Suchrätsel-Generatoren hören bei 15 oder 20 Buchstaben pro Seite auf. Dieser geht bis "
+                        "80×80: 6.400 Buchstaben und bis zu 100 Wörter, ein großes Suchrätsel zum Ausdrucken für die "
+                        "Klassenzimmerwand, eine Party, eine lange Reise oder ein verregnetes Wochenende.",
+                        "Füge viele Wörter ein, und das Spielfeld wächst von selbst auf die kleinste Größe, in die alle passen; "
+                        "oder öffne die Optionen und wähle 60×60 oder 80×80. Gedruckt füllt das Gitter das Blatt, und die "
+                        "Buchstaben wachsen mit: Auf A2 sind die Buchstaben eines 80×80 so groß wie die eines 40×40 auf A4."],
+        "maker_faq_h2": "Häufige Fragen",
+        "maker_faq": [
+            ["Wie erstelle ich ein riesiges Suchrätsel?",
+             "Füge eine lange Wortliste ein (bis zu 100): Die Seite wählt die Größe, in die sie passen. Soll es trotzdem größer "
+             "sein, öffne die Optionen und wähle 60×60 oder 80×80."],
+            ["Auf welchem Papier drucke ich ein großes Suchrätsel?",
+             "20×20 auf A4, 40×40 und 60×60 auf A3, 80×80 auf A2. Die Seite stellt dieses Papier im Druckfenster ein. Schafft "
+             "dein Drucker das nicht, speichere es als PDF und lass es im Copyshop drucken."],
+            ["Kann ich die Lösung ausdrucken?",
+             "Ja: «Mit Lösung drucken» fügt eine zweite Seite hinzu, auf der jedes Wort farbig markiert ist."],
+            ["Kann mir eine KI die Wörter geben?",
+             "Ja. Öffne «Keine Wörter? Frag eine KI danach», schreib das Thema (deine Lieblingsserie, ein Buch, ein "
+             "Geburtstag …), kopiere die Anweisung in ChatGPT, Gemini oder Claude und füge die Liste ein, die sie dir gibt."],
+            ["Ist es kostenlos? Werden meine Wörter gespeichert?",
+             "Es ist kostenlos und braucht kein Konto. Deine Wörter verlassen deinen Browser nicht: Sie stecken nur im Link "
+             "des Rätsels."],
+            ["Kann ich es teilen oder auf dem Handy spielen?",
+             "Mit dem Link der Seite sieht jeder dasselbe Rätsel, und «Online spielen» öffnet es im Webspiel, wo du das "
+             "Spielfeld wie eine Karte verschiebst und zoomst."],
+        ],
         "maker_title_placeholder": "Dinosaurier",
         "maker_count": "{0} von {1} Wörtern",
         "maker_size": "Größe",
@@ -689,8 +771,17 @@ def build_maker(boards):
     and shown, to change, in a drop-down above the button, beside another one on asking an AI for the words."""
     for lang in LANGS:
         t = TEXT[lang]
-        data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
-                                  (t["maker_h1"], MAKER_PATH[lang])])
+        crumbs = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
+                                    (t["maker_h1"], MAKER_PATH[lang])])
+        faq = {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": question,
+                            "acceptedAnswer": {"@type": "Answer", "text": answer}} for question, answer in t["maker_faq"]],
+        }
+        data = {"@context": "https://schema.org", "@graph": [{k: v for k, v in crumbs.items() if k != "@context"}, faq]}
+        info = "\n".join([f'<h2>{t["maker_giant_h2"]}</h2>', *(f"<p>{p}</p>" for p in t["maker_giant"]),
+                          f'<h2>{t["maker_faq_h2"]}</h2>',
+                          *(f"<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>" for q, a in t["maker_faq"])])
         config = {
             "lang": lang,
             "labels": labels(lang),
@@ -765,6 +856,10 @@ def build_maker(boards):
   <div id="maker-message" class="maker-message" aria-live="polite"></div>
   <div id="maker-result"></div>
 </div>
+
+<section class="maker-info">
+{indent(info, 2)}
+</section>
 
 {promo_html(lang)}
 

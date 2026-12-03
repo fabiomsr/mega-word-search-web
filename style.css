@@ -315,3 +315,10 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .button.play { background: #e5f04c; color: #1b2030; }
 /* Room between the maker's «create» button and the board it makes. */
 .maker { margin-bottom: 40px; }
+
+/* The maker's text for search engines (and people): giant word searches and questions. */
+.maker-info { max-width: 760px; }
+.maker-info p { color: #dfe3ec; }
+.maker-info h3 { font-size: 18px; margin: 22px 0 4px; }
+.maker-info h3 + p { margin-top: 0; }
+@media print { .maker-info { display: none; } }
