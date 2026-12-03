@@ -95,9 +95,13 @@ TEXT = {
         "maker_size": "Size",
         "maker_shapes": "Directions",
         "maker_shape_names": ["Across", "Down", "Diagonal", "Also backwards"],
+        "maker_paper": "Paper",
+        "maker_papers": ["Printer's default", "A4", "A3", "A2", "Letter", "Tabloid (11×17 in)"],
+        "maker_paper_hint": "Suggested for each size; choose the same paper when printing. No printer that big? "
+                            "Save it as a PDF and print it at a copy shop.",
         "maker_make": "Make the word search",
         "maker_prompt_button": "Copy an instruction for your AI",
-        "maker_prompt": "Give me a list of 20 words about {0}, each 3 to 12 letters long, with no numbers, "
+        "maker_prompt": "Give me a list of {1} words about {0}, each 3 to 12 letters long, with no numbers, "
                         "separated by commas and nothing else.",
         "maker_topic_placeholder": "[topic]",
         "maker_copied": "Copied: paste it in your AI (ChatGPT, Gemini, Claude…) and bring its list back here.",
@@ -107,7 +111,7 @@ TEXT = {
         "maker_your_words": "My word search",
         "maker_reasons": {"short": "Too short (3 letters at least):", "long": "Too long for this size:",
                           "digits": "Only letters, please:", "repeated": "Repeated:",
-                          "blocked": "Not allowed:", "many": "Over 40 words, left out:"},
+                          "blocked": "Not allowed:", "many": "Over 100 words, left out:"},
         "topic_title": "{name} Word Search — Free Printable Puzzle and Online Game",
         "topic_h1": "{name} word search",
         "topic_description": "A free {lname} word search: {count} words hidden in a {size}×{size} grid, across, "
@@ -166,9 +170,13 @@ TEXT = {
         "maker_size": "Tamaño",
         "maker_shapes": "Direcciones",
         "maker_shape_names": ["Horizontal", "Vertical", "Diagonal", "También al revés"],
+        "maker_paper": "Hoja",
+        "maker_papers": ["La de la impresora", "A4", "A3", "A2", "Carta", "Tabloide (11×17 in)"],
+        "maker_paper_hint": "Se sugiere una para cada tamaño; elige la misma al imprimir. ¿Tu impresora no llega? "
+                            "Guárdala como PDF e imprímela en una copistería.",
         "maker_make": "Crear la sopa de letras",
         "maker_prompt_button": "Copiar una instrucción para tu IA",
-        "maker_prompt": "Dame una lista de 20 palabras sobre {0}, de 3 a 12 letras cada una, sin números, "
+        "maker_prompt": "Dame una lista de {1} palabras sobre {0}, de 3 a 12 letras cada una, sin números, "
                         "separadas por comas y sin nada más.",
         "maker_topic_placeholder": "[tema]",
         "maker_copied": "Copiada: pégala en tu IA (ChatGPT, Gemini, Claude…) y trae aquí su lista.",
@@ -178,7 +186,7 @@ TEXT = {
         "maker_your_words": "Mi sopa de letras",
         "maker_reasons": {"short": "Demasiado cortas (mínimo 3 letras):", "long": "Demasiado largas para este tamaño:",
                           "digits": "Solo letras, por favor:", "repeated": "Repetidas:",
-                          "blocked": "No permitidas:", "many": "Más de 40 palabras, se quedan fuera:"},
+                          "blocked": "No permitidas:", "many": "Más de 100 palabras, se quedan fuera:"},
         "topic_title": "Sopa de letras de {name} — Para imprimir y jugar online gratis",
         "topic_h1": "Sopa de letras de {name}",
         "topic_description": "Sopa de letras de {lname} gratis: {count} palabras escondidas en una cuadrícula de "
@@ -237,9 +245,13 @@ TEXT = {
         "maker_size": "Größe",
         "maker_shapes": "Richtungen",
         "maker_shape_names": ["Waagerecht", "Senkrecht", "Diagonal", "Auch rückwärts"],
+        "maker_paper": "Papier",
+        "maker_papers": ["Druckerstandard", "A4", "A3", "A2", "Letter", "Tabloid (11×17 in)"],
+        "maker_paper_hint": "Für jede Größe wird eines vorgeschlagen; wähle beim Drucken dasselbe. Kein so großer Drucker? "
+                            "Speichere es als PDF und lass es im Copyshop drucken.",
         "maker_make": "Suchrätsel erstellen",
         "maker_prompt_button": "Anweisung für deine KI kopieren",
-        "maker_prompt": "Gib mir eine Liste mit 20 Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, "
+        "maker_prompt": "Gib mir eine Liste mit {1} Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, "
                         "durch Kommas getrennt und sonst nichts.",
         "maker_topic_placeholder": "[Thema]",
         "maker_copied": "Kopiert: Füge sie in deine KI ein (ChatGPT, Gemini, Claude …) und bring ihre Liste hierher.",
@@ -249,7 +261,7 @@ TEXT = {
         "maker_your_words": "Mein Suchrätsel",
         "maker_reasons": {"short": "Zu kurz (mindestens 3 Buchstaben):", "long": "Zu lang für diese Größe:",
                           "digits": "Bitte nur Buchstaben:", "repeated": "Doppelt:",
-                          "blocked": "Nicht erlaubt:", "many": "Mehr als 40 Wörter, weggelassen:"},
+                          "blocked": "Nicht erlaubt:", "many": "Mehr als 100 Wörter, weggelassen:"},
         "topic_title": "Suchrätsel {name} — Kostenlos ausdrucken und online spielen",
         "topic_h1": "Suchrätsel: {name}",
         "topic_description": "Kostenloses Suchrätsel zum Thema {name}: {count} Wörter in einem {size}×{size}-Gitter, "
@@ -669,6 +681,10 @@ def build_maker(boards):
             "yourWords": t["maker_your_words"],
             "reasons": t["maker_reasons"],
         }
+        sizes = "\n".join(f'<label><input type="radio" name="size" value="{side}"{" checked" if side == 20 else ""}> {side}×{side}</label>'
+                          for side in (20, 40, 60, 80))
+        papers = "\n".join(f'<option value="{value}">{esc(name)}</option>'
+                           for value, name in zip(["auto", "A4", "A3", "A2", "letter", "tabloid"], t["maker_papers"]))
         shapes = "\n".join(
             f'<label><input type="checkbox" name="shape" value="{letter}"{" checked" if letter != "r" else ""}> {name}</label>'
             for letter, name in zip("hvdr", t["maker_shape_names"]))
@@ -689,8 +705,14 @@ def build_maker(boards):
     <div class="maker-options">
       <fieldset>
         <legend>{t["maker_size"]}</legend>
-        <label><input type="radio" name="size" value="20" checked> 20×20</label>
-        <label><input type="radio" name="size" value="40"> 40×40</label>
+{indent(sizes, 8)}
+      </fieldset>
+      <fieldset>
+        <legend>{t["maker_paper"]}</legend>
+        <select name="paper">
+{indent(papers, 10)}
+        </select>
+        <small class="maker-hint">{t["maker_paper_hint"]}</small>
       </fieldset>
       <fieldset>
         <legend>{t["maker_shapes"]}</legend>

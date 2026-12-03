@@ -5,7 +5,7 @@ import * as core from "./core.js";
 import { BLOCKED } from "./blocked-words.js";
 
 export const OWN_CATEGORY = "propias";
-export const MAX_OWN_WORDS = 40;
+export const MAX_OWN_WORDS = 100;
 export const MAX_WORD_TEXT = 30;
 export const MAX_TITLE = 60;
 

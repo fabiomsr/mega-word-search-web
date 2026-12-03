@@ -245,9 +245,10 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws-page { padding: 0; }
   .ws-page h1 { font-size: 22pt; margin: 0 0 12pt; }
   .ws-board { grid-template-columns: 1fr; gap: 12pt; }
-  /* 17 cm wide on any paper (A4 or Letter), its letters as big as the cells allow. */
-  .ws-grid { background: #fff; color: #000; border: 1.5pt solid #000; border-radius: 0; width: 17cm; max-width: 100%;
-             padding: 0.2cm; font-size: calc(16.6cm / var(--n) * 0.62); }
+  /* As wide as the paper (A4, A3, A2…), its letters as big as the cells allow. */
+  .ws { container-type: inline-size; }
+  .ws-grid { background: #fff; color: #000; border: 1.5pt solid #000; border-radius: 0; width: 100%;
+             padding: 0.2cm; font-size: calc((100cqi - 0.4cm) / var(--n) * 0.62); }
   .ws-list h2 { font-size: 14pt; }
   .ws-words { grid-template-columns: repeat(4, 1fr); }
   .ws.solved .ws-grid span[data-s] { background: none; outline: 1pt solid #000; }
@@ -270,9 +271,12 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .maker textarea { resize: vertical; min-height: 120px; }
 .maker-count { color: var(--muted); font-weight: 400; }
 .maker-options { display: flex; flex-wrap: wrap; gap: 16px; }
+.maker-options fieldset { flex: 1 1 220px; }
 .maker fieldset { border: 0; background: var(--panel); border-radius: 12px; padding: 10px 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .maker legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: 4px; }
 .maker fieldset label { display: inline-flex; gap: 6px; align-items: center; }
+.maker select { font: inherit; color: var(--text); background: var(--bg); border: 0; border-radius: 8px; padding: 4px 8px; }
+.maker-hint { color: var(--muted); width: 100%; font-size: 13px; }
 .maker-copied { margin: 0; }
 .maker-message p { color: var(--accent-2); margin: 0 0 6px; }
 .maker-message { margin-bottom: 16px; }

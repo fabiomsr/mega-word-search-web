@@ -17,9 +17,21 @@ const fields = {
   copied: form.querySelector(".maker-copied"),
 };
 const SHAPES = [["h", "horizontal"], ["v", "vertical"], ["d", "diagonal"], ["r", "reversed"]];
+// The paper each size is suggested on (about 0.5 cm a letter), and how many words to ask an AI for.
+const SUGGESTED_PAPER = { 20: "A4", 40: "A3", 60: "A3", 80: "A2" };
+const PROMPT_WORDS = { 20: 15, 40: 30, 60: 50, 80: 70 };
+// @page sizes: the print dialog starts with that paper (on printers and PDFs that have it).
+const PAGE_SIZES = { A4: "A4 portrait", A3: "A3 portrait", A2: "A2 portrait", letter: "letter portrait", tabloid: "11in 17in" };
+const pageStyle = document.head.appendChild(document.createElement("style"));
 
 const newSeed = () => 100000 + Math.floor(Math.random() * 900000);
 const size = () => Number(form.querySelector("[name=size]:checked").value);
+const paper = form.querySelector("[name=paper]");
+
+function updatePaper() {
+  const page = PAGE_SIZES[paper.value];
+  pageStyle.textContent = page ? `@page { size: ${page}; }` : "";
+}
 const shapeLetters = () => SHAPES.filter(([letter]) => form.querySelector(`[name=shape][value=${letter}]`).checked)
   .map(([letter]) => letter).join("");
 
@@ -64,7 +76,7 @@ function make(seed) {
   const query = String(params).replace(/%2C/g, ",");
   const play = `/play/?${query}&lang=${config.lang}`;
   fields.result.innerHTML = boardMarkup(puzzle, config.labels, play, title || config.yourWords);
-  history.replaceState(null, "", `${location.pathname}?${query}`);
+  history.replaceState(null, "", `${location.pathname}?${query}${paper.value !== "auto" ? `&paper=${paper.value}` : ""}`);
   fields.result.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -73,11 +85,16 @@ form.addEventListener("submit", (e) => {
   make(newSeed());
 });
 fields.words.addEventListener("input", updateCount);
-form.querySelectorAll("[name=size]").forEach((radio) => radio.addEventListener("change", updateCount));
+form.querySelectorAll("[name=size]").forEach((radio) => radio.addEventListener("change", () => {
+  paper.value = SUGGESTED_PAPER[size()];
+  updatePaper();
+  updateCount();
+}));
+paper.addEventListener("change", updatePaper);
 
 form.querySelector("[data-maker=prompt]").addEventListener("click", async () => {
   const topic = fields.title.value.trim() || config.topicPlaceholder;
-  const prompt = config.prompt.replace("{0}", topic);
+  const prompt = config.prompt.replace("{0}", topic).replace("{1}", PROMPT_WORDS[size()]);
   try {
     await navigator.clipboard.writeText(prompt);
     fields.copied.textContent = config.copied;
@@ -95,9 +112,12 @@ if (params.get("w")) {
   fields.title.value = params.get("title") || "";
   const side = form.querySelector(`[name=size][value="${Number(params.get("size"))}"]`);
   if (side) side.checked = true;
+  paper.value = PAGE_SIZES[params.get("paper")] ? params.get("paper") : SUGGESTED_PAPER[size()];
   const shapes = params.get("shapes");
   if (shapes) for (const [letter] of SHAPES) form.querySelector(`[name=shape][value=${letter}]`).checked = shapes.includes(letter);
   const seed = Number(params.get("seed"));
   make(Number.isInteger(seed) && seed > 0 && seed < 2147483647 ? seed : newSeed());
 }
+if (!params.get("w")) paper.value = SUGGESTED_PAPER[size()];
+updatePaper();
 updateCount();
