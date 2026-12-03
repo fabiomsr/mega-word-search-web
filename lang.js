@@ -1,9 +1,15 @@
-// The home page has one URL per language: / (English), /es/ and /de/.
-// Takes the visitor to theirs: ?lang=xx (old links), then the one chosen before, then the browser's.
-// Only the English page, the default, looks at the browser, so a page in another language is never left by itself.
+// Every page has one URL per language, named in its <link rel="alternate" hreflang="…"> tags.
+// Takes the visitor to theirs: ?lang=xx (old links) on any page; on the home page (/, English, the default)
+// also the language chosen before, then the browser's. Other pages are never left by themselves:
+// someone who searched in English and landed on an English page stays there.
 (function () {
-  var paths = { en: "/", es: "/es/", de: "/de/" };
   var page = document.documentElement.getAttribute("lang");
+
+  function alternate(lang) {
+    if (!lang || !/^[a-z]{2}$/.test(lang)) return null;
+    var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+    return link ? new URL(link.href).pathname : null;
+  }
 
   function saved() {
     try { return localStorage.getItem("lang"); } catch (e) { return null; }
@@ -13,15 +19,17 @@
     var langs = navigator.languages || [navigator.language || ""];
     for (var i = 0; i < langs.length; i++) {
       var code = String(langs[i]).slice(0, 2).toLowerCase();
-      if (paths[code]) return code;
+      if (alternate(code)) return code;
     }
     return null;
   }
 
   var wanted = new URLSearchParams(location.search).get("lang");
-  if (!paths[wanted] && page === "en") wanted = saved() || browser();
-  if (paths[wanted] && wanted !== page) {
-    location.replace(paths[wanted] + location.hash);
+  var home = location.pathname === "/" || location.pathname === "/index.html";
+  if (!alternate(wanted) && home) wanted = saved() || browser();
+  var target = wanted !== page && alternate(wanted);
+  if (target) {
+    location.replace(target + location.hash);
     return;
   }
 

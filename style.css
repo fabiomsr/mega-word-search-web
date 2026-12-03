@@ -164,3 +164,88 @@ footer a { color: var(--muted); }
 @media (hover: none) {
   .arrow { display: none; }
 }
+
+/* Home page: links to the word searches */
+.section-lead { color: var(--muted); margin: -8px 0 20px; }
+
+/* Word search pages (tools/build-pages.py) */
+.ws-page { padding: 16px 0 24px; }
+.ws-page h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 4px 0 10px; }
+.ws-page p.lead { color: var(--muted); font-size: 18px; margin: 0 0 24px; max-width: 720px; }
+.crumbs { font-size: 14px; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+.ws-today { font-size: 20px; margin: 0 0 16px; }
+.ws-actions { margin-bottom: 20px; }
+button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+
+.ws-board { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+@media (min-width: 860px) {
+  .ws-board { grid-template-columns: minmax(0, 640px) 1fr; }
+}
+
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  background: var(--paper);
+  color: #1b2030;
+  border-radius: 14px;
+  padding: clamp(6px, 2vw, 14px);
+  font: 700 clamp(11px, 3.2vw, 21px)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  text-align: center;
+  white-space: normal;
+}
+.ws-grid span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 30%; }
+
+.ws-list h2 { font-size: 20px; margin: 0 0 10px; }
+.ws-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px 16px;
+  font-weight: 600;
+}
+
+/* The solution: each word in one of six colours. */
+.ws.solved [data-s="0"] { --mark: #f5c84b; }
+.ws.solved [data-s="1"] { --mark: #7fd18b; }
+.ws.solved [data-s="2"] { --mark: #7cb8f7; }
+.ws.solved [data-s="3"] { --mark: #f59ac0; }
+.ws.solved [data-s="4"] { --mark: #c3a3f5; }
+.ws.solved [data-s="5"] { --mark: #f7a76c; }
+.ws.solved .ws-grid span[data-s] { background: var(--mark); }
+.ws.solved .ws-words li[data-s] { box-shadow: inset 4px 0 0 var(--mark); padding-left: 10px; }
+
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+.topic-card:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+.topic-card span { color: var(--muted); font-size: 14px; }
+.topic-card.daily { box-shadow: inset 0 0 0 2px var(--accent-2); }
+
+.promo { background: var(--panel); border-radius: var(--radius); padding: 24px; margin: 24px 0; }
+.promo h2 { margin-bottom: 8px; }
+.promo p { color: var(--muted); margin: 0 0 18px; max-width: 720px; }
+
+/* Printed: only the title, the grid and the words, in black on white. */
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  header.top, footer, .crumbs, .ws-actions, .promo, .more, .lead, .note { display: none !important; }
+  .ws-page { padding: 0; }
+  .ws-page h1 { font-size: 22pt; margin: 0 0 12pt; }
+  .ws-board { grid-template-columns: 1fr; gap: 12pt; }
+  .ws-grid { background: #fff; color: #000; border: 1.5pt solid #000; border-radius: 0; font-size: 14pt; max-width: 17cm; }
+  .ws-list h2 { font-size: 14pt; }
+  .ws-words { grid-template-columns: repeat(4, 1fr); }
+  .ws.solved .ws-grid span[data-s] { background: none; outline: 1pt solid #000; }
+}

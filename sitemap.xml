@@ -23,6 +23,258 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/"/>
   </url>
   <url>
+    <loc>https://sglora.com/word-search/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/daily-word-search/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/daily-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-del-dia/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-des-tages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/daily-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras-del-dia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/daily-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-del-dia/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-des-tages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/daily-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel-des-tages/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/daily-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-del-dia/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-des-tages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/daily-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/animals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/animals/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/animales/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/tiere/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/animals/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/animales/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/animals/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/animales/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/tiere/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/animals/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/tiere/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/animals/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/animales/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/tiere/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/animals/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/fruit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/fruit/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/frutas/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/obst/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/fruit/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/frutas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/fruit/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/frutas/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/obst/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/fruit/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/obst/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/fruit/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/frutas/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/obst/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/fruit/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/vegetables/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/vegetables/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/verduras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/gemuese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/vegetables/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/verduras/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/vegetables/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/verduras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/gemuese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/vegetables/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/gemuese/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/vegetables/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/verduras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/gemuese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/vegetables/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/colors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/colors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/colores/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/farben/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/colors/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/colores/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/colors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/colores/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/farben/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/colors/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/farben/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/colors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/colores/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/farben/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/colors/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/countries/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/countries/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/paises/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/laender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/countries/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/paises/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/countries/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/paises/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/laender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/countries/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/laender/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/countries/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/paises/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/laender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/countries/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/cities/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/cities/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ciudades/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/staedte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/cities/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/ciudades/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/cities/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ciudades/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/staedte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/cities/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/staedte/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/cities/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ciudades/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/staedte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/cities/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/jobs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/jobs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/profesiones/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/berufe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/jobs/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/profesiones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/jobs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/profesiones/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/berufe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/jobs/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/berufe/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/jobs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/profesiones/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/berufe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/jobs/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/sports/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/sports/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/deportes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/sport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/sports/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/deportes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/sports/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/deportes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/sport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/sports/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/sport/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/sports/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/deportes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/sport/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/sports/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/musical-instruments/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/musical-instruments/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/instrumentos-musicales/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/musikinstrumente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/musical-instruments/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/instrumentos-musicales/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/musical-instruments/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/instrumentos-musicales/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/musikinstrumente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/musical-instruments/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/musikinstrumente/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/musical-instruments/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/instrumentos-musicales/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/musikinstrumente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/musical-instruments/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/clothes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/clothes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ropa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/kleidung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/clothes/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/ropa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/clothes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ropa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/kleidung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/clothes/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/kleidung/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/clothes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ropa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/kleidung/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/clothes/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/play/</loc>
   </url>
   <url>
