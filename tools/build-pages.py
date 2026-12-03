@@ -72,10 +72,42 @@ TOPIC_SIZE = 20
 TOPIC_URL_OPTIONS = "size=20&words=normal&shapes=hvd&board=letters"  # tools/topic-boards.mjs's TOPIC_CUSTOM
 
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
+MAKER_PATH = {"en": "/word-search-maker/", "es": "/es/crear-sopa-de-letras/", "de": "/de/suchraetsel-erstellen/"}
 DAILY_PATH = {"en": "/daily-word-search/", "es": "/es/sopa-de-letras-del-dia/", "de": "/de/suchraetsel-des-tages/"}
 
 TEXT = {
     "en": {
+        "print_solution": "Print with solution",
+        "solution_title": "Solution: {0}",
+        "maker_card": "Make your own word search",
+        "maker_card_text": "With your words, to print or play.",
+        "maker_title": "Word Search Maker — Make Your Own Free Printable Puzzle | Mega Word Search",
+        "maker_h1": "Word search maker",
+        "maker_description": "Make your own word search for free: write or paste your words, pick the size and directions, "
+                             "and print it with its solution or play it online. Nothing to sign up for, nothing is saved.",
+        "maker_lead": "Write your words, or ask an AI for a list and paste it, and make a word search to print (with its "
+                      "solution) or play online. Share it with its link: nothing is saved anywhere.",
+        "maker_title_label": "Title (also the topic for the AI)",
+        "maker_title_placeholder": "Dinosaurs",
+        "maker_words_label": "Words, separated by commas or one per line",
+        "maker_words_placeholder": "Triceratops, Stegosaurus, Raptor, Fossil…",
+        "maker_count": "{0} of {1} words",
+        "maker_size": "Size",
+        "maker_shapes": "Directions",
+        "maker_shape_names": ["Across", "Down", "Diagonal", "Also backwards"],
+        "maker_make": "Make the word search",
+        "maker_prompt_button": "Copy an instruction for your AI",
+        "maker_prompt": "Give me a list of 20 words about {0}, each 3 to 12 letters long, with no numbers, "
+                        "separated by commas and nothing else.",
+        "maker_topic_placeholder": "[topic]",
+        "maker_copied": "Copied: paste it in your AI (ChatGPT, Gemini, Claude…) and bring its list back here.",
+        "maker_no_words": "Write at least one word of 3 letters or more.",
+        "maker_no_shapes": "Pick at least one direction.",
+        "maker_missing": "These did not fit; try a bigger size:",
+        "maker_your_words": "My word search",
+        "maker_reasons": {"short": "Too short (3 letters at least):", "long": "Too long for this size:",
+                          "digits": "Only letters, please:", "repeated": "Repeated:",
+                          "blocked": "Not allowed:", "many": "Over 40 words, left out:"},
         "topic_title": "{name} Word Search — Free Printable Puzzle and Online Game",
         "topic_h1": "{name} word search",
         "topic_description": "A free {lname} word search: {count} words hidden in a {size}×{size} grid, across, "
@@ -116,6 +148,37 @@ TEXT = {
         "home_topics_lead": "Puzzles to print or play online, each with its solution.",
     },
     "es": {
+        "print_solution": "Imprimir con solución",
+        "solution_title": "Solución: {0}",
+        "maker_card": "Crea tu sopa de letras",
+        "maker_card_text": "Con tus palabras, para imprimir o jugar.",
+        "maker_title": "Crear sopa de letras gratis — Con tus palabras, para imprimir | Mega Word Search",
+        "maker_h1": "Crea tu sopa de letras",
+        "maker_description": "Crea tu propia sopa de letras gratis: escribe o pega tus palabras, elige el tamaño y las "
+                             "direcciones, e imprímela con su solución o juégala online. Sin registro y sin guardar nada.",
+        "maker_lead": "Escribe tus palabras, o pide a una IA un listado y pégalo, y crea una sopa de letras para imprimir "
+                      "(con su solución) o jugar online. Compártela con su enlace: no se guarda nada en ningún sitio.",
+        "maker_title_label": "Título (también es el tema para la IA)",
+        "maker_title_placeholder": "Dinosaurios",
+        "maker_words_label": "Palabras, separadas por comas o una por línea",
+        "maker_words_placeholder": "Tiranosaurio, Velociraptor, Fósil, Triceratops…",
+        "maker_count": "{0} de {1} palabras",
+        "maker_size": "Tamaño",
+        "maker_shapes": "Direcciones",
+        "maker_shape_names": ["Horizontal", "Vertical", "Diagonal", "También al revés"],
+        "maker_make": "Crear la sopa de letras",
+        "maker_prompt_button": "Copiar una instrucción para tu IA",
+        "maker_prompt": "Dame una lista de 20 palabras sobre {0}, de 3 a 12 letras cada una, sin números, "
+                        "separadas por comas y sin nada más.",
+        "maker_topic_placeholder": "[tema]",
+        "maker_copied": "Copiada: pégala en tu IA (ChatGPT, Gemini, Claude…) y trae aquí su lista.",
+        "maker_no_words": "Escribe al menos una palabra de 3 letras o más.",
+        "maker_no_shapes": "Elige al menos una dirección.",
+        "maker_missing": "Estas no han cabido; prueba un tamaño mayor:",
+        "maker_your_words": "Mi sopa de letras",
+        "maker_reasons": {"short": "Demasiado cortas (mínimo 3 letras):", "long": "Demasiado largas para este tamaño:",
+                          "digits": "Solo letras, por favor:", "repeated": "Repetidas:",
+                          "blocked": "No permitidas:", "many": "Más de 40 palabras, se quedan fuera:"},
         "topic_title": "Sopa de letras de {name} — Para imprimir y jugar online gratis",
         "topic_h1": "Sopa de letras de {name}",
         "topic_description": "Sopa de letras de {lname} gratis: {count} palabras escondidas en una cuadrícula de "
@@ -156,6 +219,37 @@ TEXT = {
         "home_topics_lead": "Para imprimir o jugar online, cada una con su solución.",
     },
     "de": {
+        "print_solution": "Mit Lösung drucken",
+        "solution_title": "Lösung: {0}",
+        "maker_card": "Eigenes Suchrätsel erstellen",
+        "maker_card_text": "Mit deinen Wörtern, zum Drucken oder Spielen.",
+        "maker_title": "Suchrätsel erstellen — Kostenlos mit eigenen Wörtern, zum Ausdrucken | Mega Word Search",
+        "maker_h1": "Suchrätsel erstellen",
+        "maker_description": "Erstelle kostenlos dein eigenes Suchrätsel: Wörter eingeben oder einfügen, Größe und Richtungen "
+                             "wählen und mit Lösung ausdrucken oder online spielen. Ohne Anmeldung, nichts wird gespeichert.",
+        "maker_lead": "Schreib deine Wörter, oder lass dir von einer KI eine Liste geben und füge sie ein, und erstelle ein "
+                      "Suchrätsel zum Ausdrucken (mit Lösung) oder online Spielen. Teile es per Link: Nichts wird gespeichert.",
+        "maker_title_label": "Titel (auch das Thema für die KI)",
+        "maker_title_placeholder": "Dinosaurier",
+        "maker_words_label": "Wörter, durch Kommas getrennt oder eines pro Zeile",
+        "maker_words_placeholder": "Triceratops, Stegosaurus, Fossil, Urzeit…",
+        "maker_count": "{0} von {1} Wörtern",
+        "maker_size": "Größe",
+        "maker_shapes": "Richtungen",
+        "maker_shape_names": ["Waagerecht", "Senkrecht", "Diagonal", "Auch rückwärts"],
+        "maker_make": "Suchrätsel erstellen",
+        "maker_prompt_button": "Anweisung für deine KI kopieren",
+        "maker_prompt": "Gib mir eine Liste mit 20 Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, "
+                        "durch Kommas getrennt und sonst nichts.",
+        "maker_topic_placeholder": "[Thema]",
+        "maker_copied": "Kopiert: Füge sie in deine KI ein (ChatGPT, Gemini, Claude …) und bring ihre Liste hierher.",
+        "maker_no_words": "Schreib mindestens ein Wort mit 3 oder mehr Buchstaben.",
+        "maker_no_shapes": "Wähle mindestens eine Richtung.",
+        "maker_missing": "Diese passten nicht hinein; probiere eine größere Größe:",
+        "maker_your_words": "Mein Suchrätsel",
+        "maker_reasons": {"short": "Zu kurz (mindestens 3 Buchstaben):", "long": "Zu lang für diese Größe:",
+                          "digits": "Bitte nur Buchstaben:", "repeated": "Doppelt:",
+                          "blocked": "Nicht erlaubt:", "many": "Mehr als 40 Wörter, weggelassen:"},
         "topic_title": "Suchrätsel {name} — Kostenlos ausdrucken und online spielen",
         "topic_h1": "Suchrätsel: {name}",
         "topic_description": "Kostenloses Suchrätsel zum Thema {name}: {count} Wörter in einem {size}×{size}-Gitter, "
@@ -396,6 +490,13 @@ def generate_boards():
     return boards
 
 
+def labels(lang):
+    """The texts of a word search made in the browser (wsboard.js)."""
+    t = TEXT[lang]
+    return {"words": t["words_heading"], "play": t["play"], "print": t["print"], "printSolution": t["print_solution"],
+            "solutionTitle": t["solution_title"], "solution": t["solution"], "hide": t["hide_solution"]}
+
+
 def board_html(lang, board):
     """The puzzle: buttons, grid (with the solution marked, hidden) and word list. Its buttons work with /wordsearch.js."""
     t = TEXT[lang]
@@ -415,6 +516,7 @@ def board_html(lang, board):
   <div class="buttons ws-actions">
     <a class="button" href="{play}">{t["play"]}</a>
     <button class="button secondary" type="button" data-ws="print">{t["print"]}</button>
+    <button class="button secondary" type="button" data-ws="print-solution" data-title="{esc(t["solution_title"])}">{t["print_solution"]}</button>
     <button class="button secondary" type="button" data-ws="solution" data-hide="{esc(t["hide_solution"])}">{t["solution"]}</button>
   </div>
   <div class="ws-board">
@@ -450,6 +552,11 @@ def topic_cards(lang, boards, skip=None):
   <strong>{t["daily_card"]}</strong>
   <span>{t["daily_card_text"]}</span>
 </a>"""] if skip != "daily" else []
+    if skip != "maker":
+        cards.append(f"""<a class="topic-card maker" href="{MAKER_PATH[lang]}">
+  <strong>{t["maker_card"]}</strong>
+  <span>{t["maker_card_text"]}</span>
+</a>""")
     for category, _, names in TOPICS:
         if category == skip:
             continue
@@ -522,11 +629,7 @@ def build_daily(boards):
             "options": TOPIC_URL_OPTIONS,
             "topics": [[category, t["topic_h1"].format(name=names[lang][1])] for category, _, names in TOPICS],
             "today": t["daily_today"],
-            "words": t["words_heading"],
-            "play": t["play"],
-            "print": t["print"],
-            "solution": t["solution"],
-            "hide": t["hide_solution"],
+            "labels": labels(lang),
         }
         main = f"""<div class="ws-page">
   <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
@@ -545,6 +648,73 @@ def build_daily(boards):
 </section>"""
         scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/daily.js"></script>']
         write(DAILY_PATH[lang], page(lang, DAILY_PATH, head(lang, DAILY_PATH, t["daily_title"], t["daily_description"],
+                                                            data=data, scripts=scripts), main))
+
+
+def build_maker(boards):
+    for lang in LANGS:
+        t = TEXT[lang]
+        data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
+                                  (t["maker_h1"], MAKER_PATH[lang])])
+        config = {
+            "lang": lang,
+            "labels": labels(lang),
+            "count": t["maker_count"],
+            "prompt": t["maker_prompt"],
+            "topicPlaceholder": t["maker_topic_placeholder"],
+            "copied": t["maker_copied"],
+            "noWords": t["maker_no_words"],
+            "noShapes": t["maker_no_shapes"],
+            "missing": t["maker_missing"],
+            "yourWords": t["maker_your_words"],
+            "reasons": t["maker_reasons"],
+        }
+        shapes = "\n".join(
+            f'<label><input type="checkbox" name="shape" value="{letter}"{" checked" if letter != "r" else ""}> {name}</label>'
+            for letter, name in zip("hvdr", t["maker_shape_names"]))
+        main = f"""<div class="ws-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{t["maker_h1"]}</h1>
+  <p class="lead">{t["maker_lead"]}</p>
+  <form id="maker" class="maker" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+    <label class="maker-field">
+      <span>{t["maker_title_label"]}</span>
+      <input name="title" maxlength="60" placeholder="{esc(t["maker_title_placeholder"])}" autocomplete="off">
+    </label>
+    <label class="maker-field">
+      <span>{t["maker_words_label"]}</span>
+      <textarea name="words" rows="5" placeholder="{esc(t["maker_words_placeholder"])}"></textarea>
+      <small class="maker-count"></small>
+    </label>
+    <div class="maker-options">
+      <fieldset>
+        <legend>{t["maker_size"]}</legend>
+        <label><input type="radio" name="size" value="20" checked> 20×20</label>
+        <label><input type="radio" name="size" value="40"> 40×40</label>
+      </fieldset>
+      <fieldset>
+        <legend>{t["maker_shapes"]}</legend>
+{indent(shapes, 8)}
+      </fieldset>
+    </div>
+    <div class="buttons">
+      <button class="button" type="submit">{t["maker_make"]}</button>
+      <button class="button secondary" type="button" data-maker="prompt">{t["maker_prompt_button"]}</button>
+    </div>
+    <p class="note maker-copied" hidden></p>
+  </form>
+  <div id="maker-message" class="maker-message" aria-live="polite"></div>
+  <div id="maker-result"></div>
+</div>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip="maker"), 2)}
+</section>"""
+        scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/maker.js"></script>']
+        write(MAKER_PATH[lang], page(lang, MAKER_PATH, head(lang, MAKER_PATH, t["maker_title"], t["maker_description"],
                                                             data=data, scripts=scripts), main))
 
 
@@ -598,9 +768,10 @@ def main():
     topics = build_topics(boards)
     build_hubs(boards)
     build_daily(boards)
+    build_maker(boards)
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, DAILY_PATH, *unique_topics], ["/play/", "/privacy.html"])
-    print(f"Home, {len(unique_topics)} topics, hub and daily page in {', '.join(LANGS)}; sitemap.xml "
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, DAILY_PATH, *unique_topics], ["/play/", "/privacy.html"])
+    print(f"Home, {len(unique_topics)} topics, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")
 
 

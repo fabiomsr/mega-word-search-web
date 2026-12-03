@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Search Maker — Make Your Own Free Printable Puzzle | Mega Word Search</title>
+  <meta name="description" content="Make your own word search for free: write or paste your words, pick the size and directions, and print it with its solution or play it online. Nothing to sign up for, nothing is saved.">
+  <link rel="canonical" href="https://sglora.com/word-search-maker/">
+  <link rel="alternate" hreflang="en" href="https://sglora.com/word-search-maker/">
+  <link rel="alternate" hreflang="es" href="https://sglora.com/es/crear-sopa-de-letras/">
+  <link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-erstellen/">
+  <link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-maker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mega Word Search">
+  <meta property="og:title" content="Word Search Maker — Make Your Own Free Printable Puzzle | Mega Word Search">
+  <meta property="og:description" content="Make your own word search for free: write or paste your words, pick the size and directions, and print it with its solution or play it online. Nothing to sign up for, nothing is saved.">
+  <meta property="og:url" content="https://sglora.com/word-search-maker/">
+  <meta property="og:image" content="https://sglora.com/img/feature-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script src="/lang.js"></script>
+  <script src="/wordsearch.js" defer></script>
+  <script type="module" src="/maker.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Mega Word Search",
+        "item": "https://sglora.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Word searches",
+        "item": "https://sglora.com/word-search/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Word search maker",
+        "item": "https://sglora.com/word-search-maker/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/img/icon.png" alt="">Mega Word Search</a>
+      <nav class="langs" aria-label="Language">
+        <a href="/es/crear-sopa-de-letras/" hreflang="es" data-set="es">ES</a>
+        <a href="/word-search-maker/" hreflang="en" data-set="en">EN</a>
+        <a href="/de/suchraetsel-erstellen/" hreflang="de" data-set="de">DE</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="ws-page">
+        <nav class="crumbs"><a href="/">Mega Word Search</a> › <a href="/word-search/">Word searches</a></nav>
+        <h1>Word search maker</h1>
+        <p class="lead">Write your words, or ask an AI for a list and paste it, and make a word search to print (with its solution) or play online. Share it with its link: nothing is saved anywhere.</p>
+        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Words to find&quot;, &quot;play&quot;: &quot;Play it online&quot;, &quot;print&quot;: &quot;Print&quot;, &quot;printSolution&quot;: &quot;Print with solution&quot;, &quot;solutionTitle&quot;: &quot;Solution: {0}&quot;, &quot;solution&quot;: &quot;Show the solution&quot;, &quot;hide&quot;: &quot;Hide the solution&quot;}, &quot;count&quot;: &quot;{0} of {1} words&quot;, &quot;prompt&quot;: &quot;Give me a list of 20 words about {0}, each 3 to 12 letters long, with no numbers, separated by commas and nothing else.&quot;, &quot;topicPlaceholder&quot;: &quot;[topic]&quot;, &quot;copied&quot;: &quot;Copied: paste it in your AI (ChatGPT, Gemini, Claude…) and bring its list back here.&quot;, &quot;noWords&quot;: &quot;Write at least one word of 3 letters or more.&quot;, &quot;noShapes&quot;: &quot;Pick at least one direction.&quot;, &quot;missing&quot;: &quot;These did not fit; try a bigger size:&quot;, &quot;yourWords&quot;: &quot;My word search&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Too short (3 letters at least):&quot;, &quot;long&quot;: &quot;Too long for this size:&quot;, &quot;digits&quot;: &quot;Only letters, please:&quot;, &quot;repeated&quot;: &quot;Repeated:&quot;, &quot;blocked&quot;: &quot;Not allowed:&quot;, &quot;many&quot;: &quot;Over 40 words, left out:&quot;}}">
+          <label class="maker-field">
+            <span>Title (also the topic for the AI)</span>
+            <input name="title" maxlength="60" placeholder="Dinosaurs" autocomplete="off">
+          </label>
+          <label class="maker-field">
+            <span>Words, separated by commas or one per line</span>
+            <textarea name="words" rows="5" placeholder="Triceratops, Stegosaurus, Raptor, Fossil…"></textarea>
+            <small class="maker-count"></small>
+          </label>
+          <div class="maker-options">
+            <fieldset>
+              <legend>Size</legend>
+              <label><input type="radio" name="size" value="20" checked> 20×20</label>
+              <label><input type="radio" name="size" value="40"> 40×40</label>
+            </fieldset>
+            <fieldset>
+              <legend>Directions</legend>
+              <label><input type="checkbox" name="shape" value="h" checked> Across</label>
+              <label><input type="checkbox" name="shape" value="v" checked> Down</label>
+              <label><input type="checkbox" name="shape" value="d" checked> Diagonal</label>
+              <label><input type="checkbox" name="shape" value="r"> Also backwards</label>
+            </fieldset>
+          </div>
+          <div class="buttons">
+            <button class="button" type="submit">Make the word search</button>
+            <button class="button secondary" type="button" data-maker="prompt">Copy an instruction for your AI</button>
+          </div>
+          <p class="note maker-copied" hidden></p>
+        </form>
+        <div id="maker-message" class="maker-message" aria-live="polite"></div>
+        <div id="maker-result"></div>
+      </div>
+
+      <section class="promo">
+        <h2>Want a bigger challenge?</h2>
+        <p>Mega Word Search has boards up to 80×80, bigger than the screen: drag and zoom them like a map. Words that snake around corners, emoji boards and 105 Wordittos to collect. Free and with no ads.</p>
+        <div class="buttons">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.sglora.megawordsearch">Get it on Google Play</a>
+          <a class="button" href="https://apps.apple.com/app/id6826357808">Download on the App Store</a>
+        </div>
+      </section>
+
+      <section class="more">
+        <h2>More word searches</h2>
+        <div class="topics">
+          <a class="topic-card daily" href="/daily-word-search/">
+            <strong>Daily word search</strong>
+            <span>A new puzzle every day.</span>
+          </a>
+          <a class="topic-card" href="/word-search/animals/">
+            <strong>Animals word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/fruit/">
+            <strong>Fruit word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/vegetables/">
+            <strong>Vegetables word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/colors/">
+            <strong>Colors word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/countries/">
+            <strong>Countries word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/cities/">
+            <strong>Cities word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/jobs/">
+            <strong>Jobs word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/sports/">
+            <strong>Sports word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/musical-instruments/">
+            <strong>Musical instruments word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/clothes/">
+            <strong>Clothes word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Fabio Santana</span>
+      <span>
+        <a href="/">Home</a> ·
+        <a href="/privacy.html?lang=en">Privacy policy</a>
+        · <a href="mailto:contact@sglora.com">contact@sglora.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

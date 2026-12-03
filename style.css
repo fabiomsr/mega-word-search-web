@@ -249,3 +249,38 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws-words { grid-template-columns: repeat(4, 1fr); }
   .ws.solved .ws-grid span[data-s] { background: none; outline: 1pt solid #000; }
 }
+
+/* Word search maker */
+.maker { display: grid; gap: 16px; max-width: 720px; margin-bottom: 16px; }
+.maker-field { display: grid; gap: 6px; font-weight: 600; }
+.maker input[name="title"], .maker textarea {
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--panel);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 100%;
+}
+.maker input[name="title"]:focus, .maker textarea:focus { outline: none; border-color: var(--accent); }
+.maker textarea { resize: vertical; min-height: 120px; }
+.maker-count { color: var(--muted); font-weight: 400; }
+.maker-options { display: flex; flex-wrap: wrap; gap: 16px; }
+.maker fieldset { border: 0; background: var(--panel); border-radius: 12px; padding: 10px 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.maker legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: 4px; }
+.maker fieldset label { display: inline-flex; gap: 6px; align-items: center; }
+.maker-copied { margin: 0; }
+.maker-message p { color: var(--accent-2); margin: 0 0 6px; }
+.maker-message { margin-bottom: 16px; }
+.ws-title { font-size: 24px; margin: 0 0 14px; }
+.topic-card.maker { box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* The solution printed after the puzzle (wordsearch.js); only in print. */
+.ws-key { display: none; }
+@media print {
+  .maker, .maker-message, .ws-page:has(.maker) > h1 { display: none !important; }
+  .ws-key { display: block; break-before: page; }
+  .ws-grid span[data-s] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ws.solved .ws-grid span[data-s] { background: var(--mark); outline: none; }
+}

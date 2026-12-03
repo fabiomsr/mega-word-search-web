@@ -44,6 +44,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/"/>
   </url>
   <url>
+    <loc>https://sglora.com/word-search-maker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search-maker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/crear-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-erstellen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-maker/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/crear-sopa-de-letras/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search-maker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/crear-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-erstellen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-maker/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel-erstellen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search-maker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/crear-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-erstellen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-maker/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/daily-word-search/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/daily-word-search/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-del-dia/"/>

@@ -1,8 +1,10 @@
 // Mega Word Search in the browser: the screens of the game (UI/Screens) over the model and generator of core.js,
 // with the progress, options and the game in progress kept in localStorage. A custom game can be shared as a link:
 // ?seed=…&lang=…&size=…&words=…&shapes=…&board=…&cats=…&time=… gives everyone the same board (also in the app,
-// with the same options and seed). «Beat the kitten» plays as in the app, its progress kept too.
+// with the same options and seed); with w=…&title=… it has the player's own words instead (own-words.js, only
+// the web version). «Beat the kitten» plays as in the app, its progress kept too.
 import * as core from "./core.js";
+import * as own from "./own-words.js";
 import { BoardView, hexColor, letterOn } from "./board.js";
 import { play, sound } from "./sound.js";
 
@@ -114,6 +116,7 @@ const WEB_STRINGS = {
     "Cómo se juega": "How to play",
     "Wordittos": "Wordittos",
     "¡Mira esta sopa de letras! Semilla {0}": "Try this word search! Seed {0}",
+    "Tus palabras": "Your words",
   },
   de: {
     "Compartir": "Teilen",
@@ -126,6 +129,7 @@ const WEB_STRINGS = {
     "Cómo se juega": "So wird gespielt",
     "Wordittos": "Wordittos",
     "¡Mira esta sopa de letras! Semilla {0}": "Probier dieses Suchrätsel! Startwert {0}",
+    "Tus palabras": "Deine Wörter",
   },
 };
 
@@ -800,11 +804,19 @@ function toggleCategory(id) {
 // Six digits: short enough to note down and type again.
 const newSeed = () => 100000 + Math.floor(Math.random() * 900000);
 
+/** The words of a custom game: the language's, or the player's own (custom.own: { words, title, lang }). */
+function customBank(settingsOfGame) {
+  const words = settingsOfGame?.own;
+  return words ? own.ownWordsBank(words, words.lang || language, tr("Tus palabras")) : bank;
+}
+
 function customGame(settingsOfGame, seed, extra = {}) {
   return {
-    spec: core.customSpec(settingsOfGame, bank, seed, emoji),
+    spec: settingsOfGame.own
+      ? own.ownSpec(settingsOfGame, customBank(settingsOfGame), seed)
+      : core.customSpec(settingsOfGame, bank, seed, emoji),
     seed,
-    title: `Custom · ${seed}`,
+    title: settingsOfGame.own?.title || `Custom · ${seed}`,
     timeLimit: core.customTimeLimit(settingsOfGame),
     custom: settingsOfGame,
     world: -1,
@@ -858,7 +870,7 @@ function seedScreen(done) {
 function shareUrl(settingsOfGame, seed, lang) {
   const params = new URLSearchParams();
   params.set("seed", String(seed));
-  params.set("lang", lang);
+  params.set("lang", settingsOfGame.own?.lang || lang);
   params.set("size", String(core.CUSTOM_SIZES[settingsOfGame.size]));
   params.set("words", URL_AMOUNTS[settingsOfGame.amount]);
   params.set("shapes", SHAPE_LETTERS.filter(([, field]) => settingsOfGame[field]).map(([letter]) => letter).join(""));
@@ -866,6 +878,12 @@ function shareUrl(settingsOfGame, seed, lang) {
   if (settingsOfGame.categories.length) params.set("cats", settingsOfGame.categories.join(","));
   const minutes = core.TIME_LIMITS[settingsOfGame.timeLimit];
   if (minutes) params.set("time", String(minutes));
+  if (settingsOfGame.own) {
+    params.delete("board");
+    params.delete("words");
+    params.set("w", settingsOfGame.own.words.join(","));
+    if (settingsOfGame.own.title) params.set("title", settingsOfGame.own.title);
+  }
   return `${location.origin}${location.pathname}?${String(params).replace(/%2C/g, ",")}`;
 }
 
@@ -891,6 +909,15 @@ function parseShared(params) {
   }
   const time = core.TIME_LIMITS.indexOf(Number(params.get("time") ?? 0));
   if (time >= 0) result.timeLimit = time;
+  if (params.get("w") !== null) {
+    // The player's own words (the word search maker): blocked or unusable ones are left out.
+    const lang = LANGUAGES.some(([code]) => code === params.get("lang")) ? params.get("lang") : language;
+    const words = own.parseOwnWords(params.get("w"), lang).words;
+    if (words.length === 0) return { invalid: true };
+    result.board = core.BoardKind.Letters;
+    result.categories = [];
+    result.own = { words, title: own.cleanTitle(params.get("title"), lang), lang };
+  }
   if (core.customShapes(result) === 0) return { invalid: true };
   return { custom: result, seed };
 }
@@ -950,7 +977,8 @@ const BROOM = '<svg viewBox="0 0 32 32"><path d="M26.6 2.6a1.5 1.5 0 0 1 2.1 2.1
  * game), solved (a completed stage, to look at it again) }.
  */
 function puzzleScreen(game) {
-  const puzzle = core.generate(game.spec, bank, game.seed);
+  const words = customBank(game.custom);
+  const puzzle = core.generate(game.spec, words, game.seed);
   const state = new core.PuzzleState(puzzle, game.timeLimit);
   const kind = puzzle.spec.alphabet.kind;
   const worldId = game.world >= 0 ? worlds[game.world].id : null;
@@ -1460,7 +1488,7 @@ function puzzleScreen(game) {
     }
     const symbols = kind === core.BoardKind.Symbols;
     list.replaceChildren(...wordGroups().map((group) => [
-      el("h4", {}, group.id === core.INVENTED_CATEGORY ? tr("Palabras inventadas") : bank.contains(group.id) ? bank.get(group.id).name : group.id),
+      el("h4", {}, group.id === core.INVENTED_CATEGORY ? tr("Palabras inventadas") : words.contains(group.id) ? words.get(group.id).name : group.id),
       el(`ul${symbols ? ".one.big" : ""}`, {}, group.words
         .map((word) => el(`li${state.isFound(word) ? ".found" : ""}`, {}, boardText(word.text, kind)))),
     ]).flat());
