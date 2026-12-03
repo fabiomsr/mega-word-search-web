@@ -70,49 +70,60 @@
         <nav class="crumbs"><a href="/de/">Mega Word Search</a> › <a href="/de/suchraetsel/">Suchrätsel</a></nav>
         <h1>Suchrätsel erstellen</h1>
         <p class="lead">Schreib deine Wörter, oder lass dir von einer KI eine Liste geben und füge sie ein, und erstelle ein Suchrätsel zum Ausdrucken (mit Lösung) oder online Spielen. Teile es per Link: Nichts wird gespeichert.</p>
-        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;de&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Gesuchte Wörter&quot;, &quot;play&quot;: &quot;Online spielen&quot;, &quot;print&quot;: &quot;Drucken&quot;, &quot;printSolution&quot;: &quot;Mit Lösung drucken&quot;, &quot;solutionTitle&quot;: &quot;Lösung: {0}&quot;, &quot;solution&quot;: &quot;Lösung zeigen&quot;, &quot;hide&quot;: &quot;Lösung verbergen&quot;}, &quot;count&quot;: &quot;{0} von {1} Wörtern&quot;, &quot;prompt&quot;: &quot;Gib mir eine Liste mit {1} Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, durch Kommas getrennt und sonst nichts.&quot;, &quot;topicPlaceholder&quot;: &quot;[Thema]&quot;, &quot;copied&quot;: &quot;Kopiert: Füge sie in deine KI ein (ChatGPT, Gemini, Claude …) und bring ihre Liste hierher.&quot;, &quot;noWords&quot;: &quot;Schreib mindestens ein Wort mit 3 oder mehr Buchstaben.&quot;, &quot;noShapes&quot;: &quot;Wähle mindestens eine Richtung.&quot;, &quot;missing&quot;: &quot;Diese passten nicht hinein; probiere eine größere Größe:&quot;, &quot;yourWords&quot;: &quot;Mein Suchrätsel&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Zu kurz (mindestens 3 Buchstaben):&quot;, &quot;long&quot;: &quot;Zu lang für diese Größe:&quot;, &quot;digits&quot;: &quot;Bitte nur Buchstaben:&quot;, &quot;repeated&quot;: &quot;Doppelt:&quot;, &quot;blocked&quot;: &quot;Nicht erlaubt:&quot;, &quot;many&quot;: &quot;Mehr als 100 Wörter, weggelassen:&quot;}}">
+        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;de&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Gesuchte Wörter&quot;, &quot;play&quot;: &quot;Online spielen&quot;, &quot;print&quot;: &quot;Drucken&quot;, &quot;printSolution&quot;: &quot;Mit Lösung drucken&quot;, &quot;solutionTitle&quot;: &quot;Lösung: {0}&quot;, &quot;solution&quot;: &quot;Lösung zeigen&quot;, &quot;hide&quot;: &quot;Lösung verbergen&quot;}, &quot;count&quot;: &quot;{0} von {1} Wörtern&quot;, &quot;prompt&quot;: &quot;Gib mir eine Liste mit {1} Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, durch Kommas getrennt und sonst nichts.&quot;, &quot;topicPlaceholder&quot;: &quot;[Thema]&quot;, &quot;copied&quot;: &quot;Kopiert: Füge sie in deine KI ein (ChatGPT, Gemini, Claude …) und bring ihre Liste hierher.&quot;, &quot;noWords&quot;: &quot;Schreib mindestens ein Wort mit 3 oder mehr Buchstaben.&quot;, &quot;noShapes&quot;: &quot;Wähle mindestens eine Richtung.&quot;, &quot;missing&quot;: &quot;Diese passten nicht hinein; probiere eine größere Größe:&quot;, &quot;yourWords&quot;: &quot;Mein Suchrätsel&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Zu kurz (mindestens 3 Buchstaben):&quot;, &quot;long&quot;: &quot;Zu lang für diese Größe:&quot;, &quot;digits&quot;: &quot;Bitte nur Buchstaben:&quot;, &quot;repeated&quot;: &quot;Doppelt:&quot;, &quot;blocked&quot;: &quot;Nicht erlaubt:&quot;, &quot;many&quot;: &quot;Mehr als 100 Wörter, weggelassen:&quot;}, &quot;bigger&quot;: &quot;Größer machen&quot;, &quot;shapeNames&quot;: [&quot;Waagerecht&quot;, &quot;Senkrecht&quot;, &quot;Diagonal&quot;, &quot;Auch rückwärts&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;Druckerstandard&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Letter&quot;, &quot;tabloid&quot;: &quot;Tabloid (11×17 in)&quot;}}">
           <label class="maker-field">
-            <span>Titel (auch das Thema für die KI)</span>
-            <input name="title" maxlength="60" placeholder="Dinosaurier" autocomplete="off">
-          </label>
-          <label class="maker-field">
-            <span>Wörter, durch Kommas getrennt oder eines pro Zeile</span>
-            <textarea name="words" rows="5" placeholder="Triceratops, Stegosaurus, Fossil, Urzeit…"></textarea>
+            <span>Schreib oder füge deine Wörter ein</span>
+            <textarea name="words" rows="6" placeholder="Triceratops, Stegosaurus, Fossil, Vulkan, Urzeit…"></textarea>
             <small class="maker-count"></small>
           </label>
-          <div class="maker-options">
-            <fieldset>
-              <legend>Größe</legend>
-              <label><input type="radio" name="size" value="20" checked> 20×20</label>
-              <label><input type="radio" name="size" value="40"> 40×40</label>
-              <label><input type="radio" name="size" value="60"> 60×60</label>
-              <label><input type="radio" name="size" value="80"> 80×80</label>
-            </fieldset>
-            <fieldset>
-              <legend>Papier</legend>
-              <select name="paper">
-                <option value="auto">Druckerstandard</option>
-                <option value="A4">A4</option>
-                <option value="A3">A3</option>
-                <option value="A2">A2</option>
-                <option value="letter">Letter</option>
-                <option value="tabloid">Tabloid (11×17 in)</option>
-              </select>
-              <small class="maker-hint">Für jede Größe wird eines vorgeschlagen; wähle beim Drucken dasselbe. Kein so großer Drucker? Speichere es als PDF und lass es im Copyshop drucken.</small>
-            </fieldset>
-            <fieldset>
-              <legend>Richtungen</legend>
-              <label><input type="checkbox" name="shape" value="h" checked> Waagerecht</label>
-              <label><input type="checkbox" name="shape" value="v" checked> Senkrecht</label>
-              <label><input type="checkbox" name="shape" value="d" checked> Diagonal</label>
-              <label><input type="checkbox" name="shape" value="r"> Auch rückwärts</label>
-            </fieldset>
-          </div>
+          <details class="maker-ai">
+            <summary>Keine Wörter? Frag eine KI danach</summary>
+            <ol class="maker-hint maker-steps"><li>Schreib das Thema. Zum Beispiel: deine Lieblingsserie, ein Buch, das du liebst, ein Film, deine Hobbys, eine Reise oder ein Geburtstag.</li><li>Kopiere die Anweisung und füge sie in deine KI ein (ChatGPT, Gemini, Claude …).</li><li>Kopiere die Liste, die sie dir gibt, und füge sie oben ins Wörterfeld ein.</li></ol>
+            <label class="maker-field">
+              <span>Zu welchem Thema?</span>
+              <input name="topic" maxlength="60" placeholder="Dinosaurier" autocomplete="off">
+            </label>
+            <button class="button secondary" type="button" data-maker="prompt">Anweisung für deine KI kopieren</button>
+            <p class="note maker-copied" hidden></p>
+          </details>
+          <details class="maker-ai maker-settings">
+            <summary>Optionen: <span class="maker-summary" data-auto="Größe, Richtungen und Papier">Größe, Richtungen und Papier</span></summary>
+            <div class="maker-options">
+              <fieldset>
+                <legend>Titel</legend>
+                <input name="title" maxlength="60" placeholder="Mein Suchrätsel" autocomplete="off">
+              </fieldset>
+              <fieldset>
+                <legend>Größe</legend>
+                <label><input type="radio" name="size" value="20" checked> 20×20</label>
+                <label><input type="radio" name="size" value="40"> 40×40</label>
+                <label><input type="radio" name="size" value="60"> 60×60</label>
+                <label><input type="radio" name="size" value="80"> 80×80</label>
+              </fieldset>
+              <fieldset>
+                <legend>Richtungen</legend>
+                <label><input type="checkbox" name="shape" value="h" checked> Waagerecht</label>
+                <label><input type="checkbox" name="shape" value="v" checked> Senkrecht</label>
+                <label><input type="checkbox" name="shape" value="d" checked> Diagonal</label>
+                <label><input type="checkbox" name="shape" value="r"> Auch rückwärts</label>
+              </fieldset>
+              <fieldset>
+                <legend>Papier</legend>
+                <select name="paper">
+                  <option value="auto">Druckerstandard</option>
+                  <option value="A4">A4</option>
+                  <option value="A3">A3</option>
+                  <option value="A2">A2</option>
+                  <option value="letter">Letter</option>
+                  <option value="tabloid">Tabloid (11×17 in)</option>
+                </select>
+                <small class="maker-hint">Für jede Größe wird eines vorgeschlagen; wähle beim Drucken dasselbe. Kein so großer Drucker? Speichere es als PDF und lass es im Copyshop drucken.</small>
+              </fieldset>
+            </div>
+          </details>
           <div class="buttons">
             <button class="button" type="submit">Suchrätsel erstellen</button>
-            <button class="button secondary" type="button" data-maker="prompt">Anweisung für deine KI kopieren</button>
           </div>
-          <p class="note maker-copied" hidden></p>
         </form>
         <div id="maker-message" class="maker-message" aria-live="polite"></div>
         <div id="maker-result"></div>

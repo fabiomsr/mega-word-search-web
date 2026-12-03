@@ -292,9 +292,9 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws.solved .ws-grid span[data-s] { background: var(--mark); outline: none; }
 }
 
-/* The maker's one-step trial (maker-simple.js) */
+/* The maker's drop-downs (maker.js) */
 .maker [hidden] { display: none !important; }
-.maker-simple textarea { min-height: 150px; font-size: 18px; }
+.maker textarea { min-height: 150px; font-size: 18px; }
 .maker-ai summary { cursor: pointer; color: var(--accent-2); font-weight: 600; width: fit-content; }
 .maker-ai[open] { background: var(--panel); border-radius: 12px; padding: 12px 14px; }
 .maker-ai[open] summary { margin-bottom: 10px; }
@@ -314,4 +314,4 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 /* «Play it online»: in the game's yellow, apart from the other buttons. */
 .button.play { background: #e5f04c; color: #1b2030; }
 /* Room between the maker's «create» button and the board it makes. */
-.maker-simple { margin-bottom: 40px; }
+.maker { margin-bottom: 40px; }

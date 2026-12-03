@@ -1,62 +1,63 @@
-// The word search maker: a board with the visitor's own words (written, or pasted from an AI's list), to print or
-// play. Made in the browser with the web game's generator (play/js/own-words.js); nothing is sent anywhere.
-// The page's own link (?seed=…&size=…&shapes=…&w=…&title=…) and the «play» link carry the words, so both give
-// the same board again.
+// The word search maker, in a single step: the visitor only writes (or pastes, from an AI) the words. The size is the
+// smallest all the words fit in, the directions across, down and diagonal, the paper the size's; once the board is made,
+// the «Options» drop-down above the button says so; changing any of them makes the board again at once.
+// Made in the browser with the web game's generator (play/js/own-words.js); nothing is sent anywhere: the page's link
+// (?seed=…&size=…&shapes=…&w=…&title=…&paper=…) and the «play» link carry the words, so both give the same board again.
 import * as core from "/play/js/core.js";
 import * as own from "/play/js/own-words.js";
 import { boardMarkup, escape } from "/wsboard.js";
 
 const form = document.getElementById("maker");
 const config = JSON.parse(form.getAttribute("data-config"));
+const $ = (selector) => form.querySelector(selector);
 const fields = {
-  title: form.querySelector("[name=title]"),
-  words: form.querySelector("[name=words]"),
-  count: form.querySelector(".maker-count"),
+  words: $("[name=words]"),
+  topic: $("[name=topic]"),
+  title: $("[name=title]"),
+  paper: $("[name=paper]"),
+  count: $(".maker-count"),
+  copied: $(".maker-copied"),
+  summary: $(".maker-summary"),
+  options: $(".maker-options"),
   message: document.getElementById("maker-message"),
   result: document.getElementById("maker-result"),
-  copied: form.querySelector(".maker-copied"),
 };
 const SHAPES = [["h", "horizontal"], ["v", "vertical"], ["d", "diagonal"], ["r", "reversed"]];
-// The paper each size is suggested on (about 0.5 cm a letter), and how many words to ask an AI for.
+const SIZES = [20, 40, 60, 80];
 const SUGGESTED_PAPER = { 20: "A4", 40: "A3", 60: "A3", 80: "A2" };
 const PROMPT_WORDS = { 20: 15, 40: 30, 60: 50, 80: 70 };
-// @page sizes: the print dialog starts with that paper (on printers and PDFs that have it).
 const PAGE_SIZES = { A4: "A4 portrait", A3: "A3 portrait", A2: "A2 portrait", letter: "letter portrait", tabloid: "11in 17in" };
 const pageStyle = document.head.appendChild(document.createElement("style"));
 
+let seed = null;
+let chosenSize = false; // the visitor picked the size (or «make it bigger»): it no longer follows the words
+let chosenPaper = false;
+
 const newSeed = () => 100000 + Math.floor(Math.random() * 900000);
-const size = () => Number(form.querySelector("[name=size]:checked").value);
-const paper = form.querySelector("[name=paper]");
+const size = () => Number($("[name=size]:checked").value);
+const setSize = (side) => ($(`[name=size][value="${side}"]`).checked = true);
+const shapeLetters = () => SHAPES.filter(([letter]) => $(`[name=shape][value=${letter}]`).checked).map(([letter]) => letter).join("");
 
 function updatePaper() {
-  const page = PAGE_SIZES[paper.value];
+  if (!chosenPaper) fields.paper.value = SUGGESTED_PAPER[size()];
+  const page = PAGE_SIZES[fields.paper.value];
   pageStyle.textContent = page ? `@page { size: ${page}; }` : "";
 }
-const shapeLetters = () => SHAPES.filter(([letter]) => form.querySelector(`[name=shape][value=${letter}]`).checked)
-  .map(([letter]) => letter).join("");
 
 function updateCount() {
-  const { words } = own.parseOwnWords(fields.words.value, config.lang, size());
+  const { words } = own.parseOwnWords(fields.words.value, config.lang);
   fields.count.textContent = config.count.replace("{0}", words.length).replace("{1}", own.MAX_OWN_WORDS);
 }
 
-function make(seed) {
-  const side = size();
-  const shapes = shapeLetters();
-  const { words, rejected } = own.parseOwnWords(fields.words.value, config.lang, side);
-  const title = own.cleanTitle(fields.title.value, config.lang);
-  const notes = [];
-  for (const [reason, text] of Object.entries(config.reasons)) {
-    const list = rejected.filter((word) => word.reason === reason).map((word) => word.text);
-    if (list.length) notes.push(`${text} ${list.map(escape).join(", ")}`);
-  }
-  if (fields.title.value.trim() && !title) notes.push(escape(config.reasons.blocked) + " " + escape(fields.title.value.trim()));
-  if (!words.length || !shapes) {
-    fields.message.innerHTML = [escape(words.length ? config.noShapes : config.noWords), ...notes].map((n) => `<p>${n}</p>`).join("");
-    fields.result.innerHTML = "";
-    return;
-  }
+function summary() {
+  const shapes = SHAPES.map(([letter], i) => (shapeLetters().includes(letter) ? config.shapeNames[i] : null)).filter(Boolean);
+  return `${size()}×${size()} · ${shapes.join(", ") || "—"} · ${config.papers[fields.paper.value]}`;
+}
 
+/** The board at the size picked: { words, rejected, puzzle, missing } (puzzle null without words or directions). */
+function attempt(side, shapes, title) {
+  const { words, rejected } = own.parseOwnWords(fields.words.value, config.lang, side);
+  if (!words.length || !shapes) return { words, rejected, puzzle: null, missing: [] };
   const custom = {
     ...core.defaultCustom(),
     size: core.CUSTOM_SIZES.indexOf(side),
@@ -67,57 +68,104 @@ function make(seed) {
   const bank = own.ownWordsBank(custom.own, config.lang, config.yourWords);
   const puzzle = core.generate(own.ownSpec(custom, bank, seed), bank, seed);
   const placed = new Set(puzzle.words.map((p) => p.word.text));
-  const missing = words.filter((word) => !placed.has(word));
-  if (missing.length) notes.push(`${config.missing} ${missing.map(escape).join(", ")}`);
-  fields.message.innerHTML = notes.map((n) => `<p>${n}</p>`).join("");
+  return { words, rejected, puzzle, missing: words.filter((word) => !placed.has(word)) };
+}
+
+function make() {
+  const shapes = shapeLetters();
+  const title = own.cleanTitle(fields.title.value || fields.topic.value, config.lang);
+  let result;
+  if (chosenSize) {
+    result = attempt(size(), shapes, title);
+  } else {
+    // The smallest size every word fits in (generating is quick: up to four tries).
+    for (const side of SIZES) {
+      setSize(side);
+      result = attempt(side, shapes, title);
+      if (!result.missing.length && !result.rejected.some((word) => word.reason === "long")) break;
+    }
+  }
+  updatePaper();
+  const side = size();
+  const { words, rejected, puzzle, missing } = result;
+  const notes = [];
+  for (const [reason, text] of Object.entries(config.reasons)) {
+    const list = rejected.filter((word) => word.reason === reason).map((word) => word.text);
+    if (list.length) notes.push(`${escape(text)} ${list.map(escape).join(", ")}`);
+  }
+  if (!puzzle) {
+    fields.message.innerHTML = [escape(words.length ? config.noShapes : config.noWords), ...notes].map((n) => `<p>${n}</p>`).join("");
+    fields.result.innerHTML = "";
+    return;
+  }
+
+  if (missing.length) notes.push(`${escape(config.missing)} ${missing.map(escape).join(", ")}`);
+  // Words left out for the size: one button makes it bigger.
+  const tooBig = missing.length || rejected.some((word) => word.reason === "long");
+  fields.message.innerHTML = notes.map((n) => `<p>${n}</p>`).join("")
+    + (tooBig && side < 80 ? `<button class="button secondary" type="button" data-maker="bigger">${escape(config.bigger)}</button>` : "");
 
   const params = new URLSearchParams({ seed: String(seed), size: String(side), shapes, w: words.join(",") });
   if (title) params.set("title", title);
   const query = String(params).replace(/%2C/g, ",");
-  const play = `/play/?${query}&lang=${config.lang}`;
-  fields.result.innerHTML = boardMarkup(puzzle, config.labels, play, title || config.yourWords);
-  history.replaceState(null, "", `${location.pathname}?${query}${paper.value !== "auto" ? `&paper=${paper.value}` : ""}`);
-  fields.result.scrollIntoView({ behavior: "smooth", block: "start" });
+  fields.result.innerHTML = boardMarkup(puzzle, config.labels, `/play/?${query}&lang=${config.lang}`, title || config.yourWords);
+  history.replaceState(null, "", `${location.pathname}?${query}${chosenPaper ? `&paper=${fields.paper.value}` : ""}`);
+  fields.summary.textContent = summary();
 }
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  make(newSeed());
+  seed = newSeed();
+  make();
+  fields.result.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 fields.words.addEventListener("input", updateCount);
-form.querySelectorAll("[name=size]").forEach((radio) => radio.addEventListener("change", () => {
-  paper.value = SUGGESTED_PAPER[size()];
-  updatePaper();
-  updateCount();
-}));
-paper.addEventListener("change", updatePaper);
 
-form.querySelector("[data-maker=prompt]").addEventListener("click", async () => {
-  const topic = fields.title.value.trim() || config.topicPlaceholder;
-  const prompt = config.prompt.replace("{0}", topic).replace("{1}", PROMPT_WORDS[size()]);
+// Every option makes the board again at once (with the same seed).
+fields.options.addEventListener("change", (e) => {
+  if (e.target.name === "size") chosenSize = true;
+  if (e.target.name === "paper") chosenPaper = true;
+  if (seed !== null) make();
+});
+fields.title.addEventListener("input", () => { if (seed !== null) make(); });
+
+fields.message.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-maker=bigger]")) return;
+  chosenSize = true;
+  setSize(SIZES[SIZES.indexOf(size()) + 1]);
+  make();
+});
+
+$("[data-maker=prompt]").addEventListener("click", async () => {
+  const topic = fields.topic.value.trim() || config.topicPlaceholder;
+  const prompt = config.prompt.replace("{0}", topic).replace("{1}", PROMPT_WORDS[20] + 5);
   try {
     await navigator.clipboard.writeText(prompt);
     fields.copied.textContent = config.copied;
   } catch (err) {
-    // No clipboard: the instruction to copy by hand.
     fields.copied.textContent = prompt;
   }
   fields.copied.hidden = false;
 });
 
-// A maker link: the same board again.
+// A maker link: the same board again, with its options.
 const params = new URLSearchParams(location.search);
 if (params.get("w")) {
   fields.words.value = params.get("w").split(",").join(", ");
   fields.title.value = params.get("title") || "";
-  const side = form.querySelector(`[name=size][value="${Number(params.get("size"))}"]`);
-  if (side) side.checked = true;
-  paper.value = PAGE_SIZES[params.get("paper")] ? params.get("paper") : SUGGESTED_PAPER[size()];
+  if (SIZES.includes(Number(params.get("size")))) {
+    setSize(Number(params.get("size")));
+    chosenSize = true;
+  }
   const shapes = params.get("shapes");
-  if (shapes) for (const [letter] of SHAPES) form.querySelector(`[name=shape][value=${letter}]`).checked = shapes.includes(letter);
-  const seed = Number(params.get("seed"));
-  make(Number.isInteger(seed) && seed > 0 && seed < 2147483647 ? seed : newSeed());
+  if (shapes) for (const [letter] of SHAPES) $(`[name=shape][value=${letter}]`).checked = shapes.includes(letter);
+  if (PAGE_SIZES[params.get("paper")]) {
+    fields.paper.value = params.get("paper");
+    chosenPaper = true;
+  }
+  const linked = Number(params.get("seed"));
+  seed = Number.isInteger(linked) && linked > 0 && linked < 2147483647 ? linked : newSeed();
+  make();
 }
-if (!params.get("w")) paper.value = SUGGESTED_PAPER[size()];
 updatePaper();
 updateCount();

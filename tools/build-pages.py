@@ -73,8 +73,6 @@ TOPIC_URL_OPTIONS = "size=20&words=normal&shapes=hvd&board=letters"  # tools/top
 
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
 MAKER_PATH = {"en": "/word-search-maker/", "es": "/es/crear-sopa-de-letras/", "de": "/de/suchraetsel-erstellen/"}
-# A trial of the maker with one step to start and the options after the board (not indexed, not in the sitemap).
-SIMPLE_MAKER_PATH = {lang: path + "simple/" for lang, path in MAKER_PATH.items()}
 DAILY_PATH = {"en": "/daily-word-search/", "es": "/es/sopa-de-letras-del-dia/", "de": "/de/suchraetsel-des-tages/"}
 
 TEXT = {
@@ -89,10 +87,7 @@ TEXT = {
                              "and print it with its solution or play it online. Nothing to sign up for, nothing is saved.",
         "maker_lead": "Write your words, or ask an AI for a list and paste it, and make a word search to print (with its "
                       "solution) or play online. Share it with its link: nothing is saved anywhere.",
-        "maker_title_label": "Title (also the topic for the AI)",
         "maker_title_placeholder": "Dinosaurs",
-        "maker_words_label": "Words, separated by commas or one per line",
-        "maker_words_placeholder": "Triceratops, Stegosaurus, Raptor, Fossil…",
         "maker_count": "{0} of {1} words",
         "maker_size": "Size",
         "maker_shapes": "Directions",
@@ -174,10 +169,7 @@ TEXT = {
                              "direcciones, e imprímela con su solución o juégala online. Sin registro y sin guardar nada.",
         "maker_lead": "Escribe tus palabras, o pide a una IA un listado y pégalo, y crea una sopa de letras para imprimir "
                       "(con su solución) o jugar online. Compártela con su enlace: no se guarda nada en ningún sitio.",
-        "maker_title_label": "Título (también es el tema para la IA)",
         "maker_title_placeholder": "Dinosaurios",
-        "maker_words_label": "Palabras, separadas por comas o una por línea",
-        "maker_words_placeholder": "Tiranosaurio, Velociraptor, Fósil, Triceratops…",
         "maker_count": "{0} de {1} palabras",
         "maker_size": "Tamaño",
         "maker_shapes": "Direcciones",
@@ -259,10 +251,7 @@ TEXT = {
                              "wählen und mit Lösung ausdrucken oder online spielen. Ohne Anmeldung, nichts wird gespeichert.",
         "maker_lead": "Schreib deine Wörter, oder lass dir von einer KI eine Liste geben und füge sie ein, und erstelle ein "
                       "Suchrätsel zum Ausdrucken (mit Lösung) oder online Spielen. Teile es per Link: Nichts wird gespeichert.",
-        "maker_title_label": "Titel (auch das Thema für die KI)",
         "maker_title_placeholder": "Dinosaurier",
-        "maker_words_label": "Wörter, durch Kommas getrennt oder eines pro Zeile",
-        "maker_words_placeholder": "Triceratops, Stegosaurus, Fossil, Urzeit…",
         "maker_count": "{0} von {1} Wörtern",
         "maker_size": "Größe",
         "maker_shapes": "Richtungen",
@@ -397,8 +386,8 @@ def indent(text, spaces):
     return "\n".join((" " * spaces + line) if line else line for line in text.split("\n"))
 
 
-def head(lang, paths, title, description, image=None, data=None, scripts=(), noindex=False):
-    """The <head> of a page whose URL in each language is paths[lang]; a trial page is `noindex`."""
+def head(lang, paths, title, description, image=None, data=None, scripts=()):
+    """The <head> of a page whose URL in each language is paths[lang]."""
     url = SITE + paths[lang]
     image = image or f"{SITE}/img/feature-{lang}.png"
     lines = [
@@ -407,7 +396,6 @@ def head(lang, paths, title, description, image=None, data=None, scripts=(), noi
         f"<title>{esc(title)}</title>",
         f'<meta name="description" content="{esc(description)}">',
         f'<link rel="canonical" href="{url}">',
-        *(['<meta name="robots" content="noindex">'] if noindex else []),
         *(f'<link rel="alternate" hreflang="{other}" href="{SITE}{paths[other]}">' for other in LANGS),
         f'<link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}">',
         '<meta property="og:type" content="website">',
@@ -697,87 +685,12 @@ def build_daily(boards):
 
 
 def build_maker(boards):
+    """The word search maker: only the words to start with; the size, directions and paper are chosen by maker.js
+    and shown, to change, in a drop-down above the button, beside another one on asking an AI for the words."""
     for lang in LANGS:
         t = TEXT[lang]
         data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
                                   (t["maker_h1"], MAKER_PATH[lang])])
-        config = {
-            "lang": lang,
-            "labels": labels(lang),
-            "count": t["maker_count"],
-            "prompt": t["maker_prompt"],
-            "topicPlaceholder": t["maker_topic_placeholder"],
-            "copied": t["maker_copied"],
-            "noWords": t["maker_no_words"],
-            "noShapes": t["maker_no_shapes"],
-            "missing": t["maker_missing"],
-            "yourWords": t["maker_your_words"],
-            "reasons": t["maker_reasons"],
-        }
-        sizes = "\n".join(f'<label><input type="radio" name="size" value="{side}"{" checked" if side == 20 else ""}> {side}×{side}</label>'
-                          for side in (20, 40, 60, 80))
-        papers = "\n".join(f'<option value="{value}">{esc(name)}</option>'
-                           for value, name in zip(["auto", "A4", "A3", "A2", "letter", "tabloid"], t["maker_papers"]))
-        shapes = "\n".join(
-            f'<label><input type="checkbox" name="shape" value="{letter}"{" checked" if letter != "r" else ""}> {name}</label>'
-            for letter, name in zip("hvdr", t["maker_shape_names"]))
-        main = f"""<div class="ws-page">
-  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
-  <h1>{t["maker_h1"]}</h1>
-  <p class="lead">{t["maker_lead"]}</p>
-  <form id="maker" class="maker" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
-    <label class="maker-field">
-      <span>{t["maker_title_label"]}</span>
-      <input name="title" maxlength="60" placeholder="{esc(t["maker_title_placeholder"])}" autocomplete="off">
-    </label>
-    <label class="maker-field">
-      <span>{t["maker_words_label"]}</span>
-      <textarea name="words" rows="5" placeholder="{esc(t["maker_words_placeholder"])}"></textarea>
-      <small class="maker-count"></small>
-    </label>
-    <div class="maker-options">
-      <fieldset>
-        <legend>{t["maker_size"]}</legend>
-{indent(sizes, 8)}
-      </fieldset>
-      <fieldset>
-        <legend>{t["maker_paper"]}</legend>
-        <select name="paper">
-{indent(papers, 10)}
-        </select>
-        <small class="maker-hint">{t["maker_paper_hint"]}</small>
-      </fieldset>
-      <fieldset>
-        <legend>{t["maker_shapes"]}</legend>
-{indent(shapes, 8)}
-      </fieldset>
-    </div>
-    <div class="buttons">
-      <button class="button" type="submit">{t["maker_make"]}</button>
-      <button class="button secondary" type="button" data-maker="prompt">{t["maker_prompt_button"]}</button>
-    </div>
-    <p class="note maker-copied" hidden></p>
-  </form>
-  <div id="maker-message" class="maker-message" aria-live="polite"></div>
-  <div id="maker-result"></div>
-</div>
-
-{promo_html(lang)}
-
-<section class="more">
-  <h2>{t["more"]}</h2>
-{indent(topic_cards(lang, boards, skip="maker"), 2)}
-</section>"""
-        scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/maker.js"></script>']
-        write(MAKER_PATH[lang], page(lang, MAKER_PATH, head(lang, MAKER_PATH, t["maker_title"], t["maker_description"],
-                                                            data=data, scripts=scripts), main))
-
-
-def build_simple_maker(boards):
-    """The maker's trial: only the words to start with; size, directions and paper chosen by maker-simple.js and
-    shown, to change, above the board once it is made."""
-    for lang in LANGS:
-        t = TEXT[lang]
         config = {
             "lang": lang,
             "labels": labels(lang),
@@ -805,7 +718,7 @@ def build_simple_maker(boards):
   <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
   <h1>{t["maker_h1"]}</h1>
   <p class="lead">{t["maker_lead"]}</p>
-  <form id="maker" class="maker maker-simple" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+  <form id="maker" class="maker" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
     <label class="maker-field">
       <span>{t["simple_words_label"]}</span>
       <textarea name="words" rows="6" placeholder="{esc(t["simple_words_placeholder"])}"></textarea>
@@ -859,10 +772,9 @@ def build_simple_maker(boards):
   <h2>{t["more"]}</h2>
 {indent(topic_cards(lang, boards, skip="maker"), 2)}
 </section>"""
-        scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/maker-simple.js"></script>']
-        write(SIMPLE_MAKER_PATH[lang], page(lang, SIMPLE_MAKER_PATH,
-                                            head(lang, SIMPLE_MAKER_PATH, t["maker_title"], t["maker_description"],
-                                                 scripts=scripts, noindex=True), main))
+        scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/maker.js"></script>']
+        write(MAKER_PATH[lang], page(lang, MAKER_PATH, head(lang, MAKER_PATH, t["maker_title"], t["maker_description"],
+                                                            data=data, scripts=scripts), main))
 
 
 # ---- Home page ----
@@ -916,7 +828,6 @@ def main():
     build_hubs(boards)
     build_daily(boards)
     build_maker(boards)
-    build_simple_maker(boards)
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
     build_sitemap([HOMES, HUB_PATH, MAKER_PATH, DAILY_PATH, *unique_topics], ["/play/", "/privacy.html"])
     print(f"Home, {len(unique_topics)} topics, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
