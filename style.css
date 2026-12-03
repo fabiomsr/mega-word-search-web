@@ -185,12 +185,13 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 
 .ws-grid {
   display: grid;
-  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   background: var(--paper);
   color: #1b2030;
   border-radius: 14px;
   padding: clamp(6px, 2vw, 14px);
-  font: 700 clamp(11px, 3.2vw, 21px)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The letters take about 60 % of a cell, whatever the number of columns (20×20, 40×40…). */
+  font: 700 min(21px, calc(min(100vw - 60px, 610px) / var(--n) * 0.6))/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   text-align: center;
   white-space: normal;
 }
@@ -244,7 +245,9 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws-page { padding: 0; }
   .ws-page h1 { font-size: 22pt; margin: 0 0 12pt; }
   .ws-board { grid-template-columns: 1fr; gap: 12pt; }
-  .ws-grid { background: #fff; color: #000; border: 1.5pt solid #000; border-radius: 0; font-size: 14pt; max-width: 17cm; }
+  /* 17 cm wide on any paper (A4 or Letter), its letters as big as the cells allow. */
+  .ws-grid { background: #fff; color: #000; border: 1.5pt solid #000; border-radius: 0; width: 17cm; max-width: 100%;
+             padding: 0.2cm; font-size: calc(16.6cm / var(--n) * 0.62); }
   .ws-list h2 { font-size: 14pt; }
   .ws-words { grid-template-columns: repeat(4, 1fr); }
   .ws.solved .ws-grid span[data-s] { background: none; outline: 1pt solid #000; }
