@@ -2,9 +2,9 @@
 
 Landing page, privacy policy and web version of Mega Word Search, served with GitHub Pages.
 
-- `index.html`: landing page, with links to Google Play, the App Store and the web version.
-- `privacy.html`: privacy policy (the URL Google Play asks for).
-- Both pages are in Spanish, English and German; `i18n.js` shows the browser's language, or the one given with `?lang=es|en|de`.
+- Landing page, with links to Google Play, the App Store and the web version: one URL per language, `index.html` (English, the default), `es/index.html` and `de/index.html`, each with its own title, description, canonical URL, `hreflang` alternates, social cards and structured data (JSON-LD) for search engines. They are generated from `tools/home.html` (the three languages side by side, as `lang="es|en|de"` elements) by `python3 tools/build-pages.py`: edit the template, never the generated pages, and run it again. `lang.js` takes old `?lang=xx` links to their page, and the English page takes visitors to the language they chose before or their browser's.
+- `privacy.html`: privacy policy (the URL Google Play and the App Store ask for, and the one the app opens as `privacy.html?lang=es|en|de`: it must not move). It is in the three languages on one page; `i18n.js` shows the browser's language, or the one given with `?lang=`.
+- `robots.txt` and `sitemap.xml` (with the home page's languages), for search engines; the sitemap is sent in Google Search Console. Add new pages to it.
 - `carousel.js`: arrows of the screenshot row.
 - `img/`: icon, feature graphics and screenshots, copied from the game's `store/google-play`.
 
