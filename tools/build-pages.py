@@ -73,6 +73,8 @@ TOPIC_URL_OPTIONS = "size=20&words=normal&shapes=hvd&board=letters"  # tools/top
 
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
 MAKER_PATH = {"en": "/word-search-maker/", "es": "/es/crear-sopa-de-letras/", "de": "/de/suchraetsel-erstellen/"}
+# A trial of the maker with one step to start and the options after the board (not indexed, not in the sitemap).
+SIMPLE_MAKER_PATH = {lang: path + "simple/" for lang, path in MAKER_PATH.items()}
 DAILY_PATH = {"en": "/daily-word-search/", "es": "/es/sopa-de-letras-del-dia/", "de": "/de/suchraetsel-des-tages/"}
 
 TEXT = {
@@ -99,6 +101,14 @@ TEXT = {
         "maker_papers": ["Printer's default", "A4", "A3", "A2", "Letter", "Tabloid (11×17 in)"],
         "maker_paper_hint": "Suggested for each size; choose the same paper when printing. No printer that big? "
                             "Save it as a PDF and print it at a copy shop.",
+        "simple_words_label": "Write or paste your words",
+        "simple_words_placeholder": "Triceratops, Stegosaurus, Raptor, Fossil, Volcano…",
+        "simple_ai": "No words? Ask an AI for them",
+        "simple_topic_label": "What about?",
+        "simple_change": "Change",
+        "simple_hide": "Done",
+        "simple_bigger": "Make it bigger",
+        "simple_title_label": "Title",
         "maker_make": "Make the word search",
         "maker_prompt_button": "Copy an instruction for your AI",
         "maker_prompt": "Give me a list of {1} words about {0}, each 3 to 12 letters long, with no numbers, "
@@ -174,6 +184,14 @@ TEXT = {
         "maker_papers": ["La de la impresora", "A4", "A3", "A2", "Carta", "Tabloide (11×17 in)"],
         "maker_paper_hint": "Se sugiere una para cada tamaño; elige la misma al imprimir. ¿Tu impresora no llega? "
                             "Guárdala como PDF e imprímela en una copistería.",
+        "simple_words_label": "Escribe o pega tus palabras",
+        "simple_words_placeholder": "Tiranosaurio, Velociraptor, Fósil, Volcán, Triceratops…",
+        "simple_ai": "¿No tienes palabras? Pídeselas a una IA",
+        "simple_topic_label": "¿Sobre qué tema?",
+        "simple_change": "Cambiar",
+        "simple_hide": "Listo",
+        "simple_bigger": "Hacerla más grande",
+        "simple_title_label": "Título",
         "maker_make": "Crear la sopa de letras",
         "maker_prompt_button": "Copiar una instrucción para tu IA",
         "maker_prompt": "Dame una lista de {1} palabras sobre {0}, de 3 a 12 letras cada una, sin números, "
@@ -249,6 +267,14 @@ TEXT = {
         "maker_papers": ["Druckerstandard", "A4", "A3", "A2", "Letter", "Tabloid (11×17 in)"],
         "maker_paper_hint": "Für jede Größe wird eines vorgeschlagen; wähle beim Drucken dasselbe. Kein so großer Drucker? "
                             "Speichere es als PDF und lass es im Copyshop drucken.",
+        "simple_words_label": "Schreib oder füge deine Wörter ein",
+        "simple_words_placeholder": "Triceratops, Stegosaurus, Fossil, Vulkan, Urzeit…",
+        "simple_ai": "Keine Wörter? Frag eine KI danach",
+        "simple_topic_label": "Zu welchem Thema?",
+        "simple_change": "Ändern",
+        "simple_hide": "Fertig",
+        "simple_bigger": "Größer machen",
+        "simple_title_label": "Titel",
         "maker_make": "Suchrätsel erstellen",
         "maker_prompt_button": "Anweisung für deine KI kopieren",
         "maker_prompt": "Gib mir eine Liste mit {1} Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, "
@@ -365,8 +391,8 @@ def indent(text, spaces):
     return "\n".join((" " * spaces + line) if line else line for line in text.split("\n"))
 
 
-def head(lang, paths, title, description, image=None, data=None, scripts=()):
-    """The <head> of a page whose URL in each language is paths[lang]."""
+def head(lang, paths, title, description, image=None, data=None, scripts=(), noindex=False):
+    """The <head> of a page whose URL in each language is paths[lang]; a trial page is `noindex`."""
     url = SITE + paths[lang]
     image = image or f"{SITE}/img/feature-{lang}.png"
     lines = [
@@ -375,6 +401,7 @@ def head(lang, paths, title, description, image=None, data=None, scripts=()):
         f"<title>{esc(title)}</title>",
         f'<meta name="description" content="{esc(description)}">',
         f'<link rel="canonical" href="{url}">',
+        *(['<meta name="robots" content="noindex">'] if noindex else []),
         *(f'<link rel="alternate" hreflang="{other}" href="{SITE}{paths[other]}">' for other in LANGS),
         f'<link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}">',
         '<meta property="og:type" content="website">',
@@ -740,6 +767,98 @@ def build_maker(boards):
                                                             data=data, scripts=scripts), main))
 
 
+def build_simple_maker(boards):
+    """The maker's trial: only the words to start with; size, directions and paper chosen by maker-simple.js and
+    shown, to change, above the board once it is made."""
+    for lang in LANGS:
+        t = TEXT[lang]
+        config = {
+            "lang": lang,
+            "labels": labels(lang),
+            "count": t["maker_count"],
+            "prompt": t["maker_prompt"],
+            "topicPlaceholder": t["maker_topic_placeholder"],
+            "copied": t["maker_copied"],
+            "noWords": t["maker_no_words"],
+            "noShapes": t["maker_no_shapes"],
+            "missing": t["maker_missing"],
+            "yourWords": t["maker_your_words"],
+            "reasons": t["maker_reasons"],
+            "bigger": t["simple_bigger"],
+            "shapeNames": t["maker_shape_names"],
+            "papers": dict(zip(["auto", "A4", "A3", "A2", "letter", "tabloid"], t["maker_papers"])),
+        }
+        sizes = "\n".join(f'<label><input type="radio" name="size" value="{side}"{" checked" if side == 20 else ""}> {side}×{side}</label>'
+                          for side in (20, 40, 60, 80))
+        papers = "\n".join(f'<option value="{value}">{esc(name)}</option>'
+                           for value, name in zip(["auto", "A4", "A3", "A2", "letter", "tabloid"], t["maker_papers"]))
+        shapes = "\n".join(
+            f'<label><input type="checkbox" name="shape" value="{letter}"{" checked" if letter != "r" else ""}> {name}</label>'
+            for letter, name in zip("hvdr", t["maker_shape_names"]))
+        main = f"""<div class="ws-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{t["maker_h1"]}</h1>
+  <p class="lead">{t["maker_lead"]}</p>
+  <form id="maker" class="maker maker-simple" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+    <label class="maker-field">
+      <span>{t["simple_words_label"]}</span>
+      <textarea name="words" rows="6" placeholder="{esc(t["simple_words_placeholder"])}"></textarea>
+      <small class="maker-count"></small>
+    </label>
+    <div class="buttons">
+      <button class="button" type="submit">{t["maker_make"]}</button>
+    </div>
+    <details class="maker-ai">
+      <summary>{t["simple_ai"]}</summary>
+      <label class="maker-field">
+        <span>{t["simple_topic_label"]}</span>
+        <input name="topic" maxlength="60" placeholder="{esc(t["maker_title_placeholder"])}" autocomplete="off">
+      </label>
+      <button class="button secondary" type="button" data-maker="prompt">{t["maker_prompt_button"]}</button>
+      <p class="note maker-copied" hidden></p>
+    </details>
+    <div class="maker-settings" hidden>
+      <p class="maker-summary"><span></span> <button class="link-button" type="button" data-maker="toggle"
+        data-hide="{esc(t["simple_hide"])}">{t["simple_change"]}</button></p>
+      <div class="maker-options" hidden>
+        <fieldset>
+          <legend>{t["simple_title_label"]}</legend>
+          <input name="title" maxlength="60" placeholder="{esc(t["maker_your_words"])}" autocomplete="off">
+        </fieldset>
+        <fieldset>
+          <legend>{t["maker_size"]}</legend>
+{indent(sizes, 10)}
+        </fieldset>
+        <fieldset>
+          <legend>{t["maker_shapes"]}</legend>
+{indent(shapes, 10)}
+        </fieldset>
+        <fieldset>
+          <legend>{t["maker_paper"]}</legend>
+          <select name="paper">
+{indent(papers, 12)}
+          </select>
+          <small class="maker-hint">{t["maker_paper_hint"]}</small>
+        </fieldset>
+      </div>
+    </div>
+  </form>
+  <div id="maker-message" class="maker-message" aria-live="polite"></div>
+  <div id="maker-result"></div>
+</div>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip="maker"), 2)}
+</section>"""
+        scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/maker-simple.js"></script>']
+        write(SIMPLE_MAKER_PATH[lang], page(lang, SIMPLE_MAKER_PATH,
+                                            head(lang, SIMPLE_MAKER_PATH, t["maker_title"], t["maker_description"],
+                                                 scripts=scripts, noindex=True), main))
+
+
 # ---- Home page ----
 
 def build_home(boards):
@@ -791,6 +910,7 @@ def main():
     build_hubs(boards)
     build_daily(boards)
     build_maker(boards)
+    build_simple_maker(boards)
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
     build_sitemap([HOMES, HUB_PATH, MAKER_PATH, DAILY_PATH, *unique_topics], ["/play/", "/privacy.html"])
     print(f"Home, {len(unique_topics)} topics, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
