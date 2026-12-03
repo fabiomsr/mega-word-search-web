@@ -51,11 +51,9 @@
             <textarea name="words" rows="6" placeholder="Triceratops, Stegosaurus, Raptor, Fossil, Volcano…"></textarea>
             <small class="maker-count"></small>
           </label>
-          <div class="buttons">
-            <button class="button" type="submit">Make the word search</button>
-          </div>
           <details class="maker-ai">
             <summary>No words? Ask an AI for them</summary>
+            <ol class="maker-hint maker-steps"><li>Write the topic.</li><li>Copy the instruction and paste it in your AI (ChatGPT, Gemini, Claude…).</li><li>Copy the list it gives you and paste it in the box of words above.</li></ol>
             <label class="maker-field">
               <span>What about?</span>
               <input name="topic" maxlength="60" placeholder="Dinosaurs" autocomplete="off">
@@ -63,10 +61,9 @@
             <button class="button secondary" type="button" data-maker="prompt">Copy an instruction for your AI</button>
             <p class="note maker-copied" hidden></p>
           </details>
-          <div class="maker-settings" hidden>
-            <p class="maker-summary"><span></span> <button class="link-button" type="button" data-maker="toggle"
-              data-hide="Done">Change</button></p>
-            <div class="maker-options" hidden>
+          <details class="maker-ai maker-settings">
+            <summary>Options: <span class="maker-summary" data-auto="size, directions and paper">size, directions and paper</span></summary>
+            <div class="maker-options">
               <fieldset>
                 <legend>Title</legend>
                 <input name="title" maxlength="60" placeholder="My word search" autocomplete="off">
@@ -98,6 +95,9 @@
                 <small class="maker-hint">Suggested for each size; choose the same paper when printing. No printer that big? Save it as a PDF and print it at a copy shop.</small>
               </fieldset>
             </div>
+          </details>
+          <div class="buttons">
+            <button class="button" type="submit">Make the word search</button>
           </div>
         </form>
         <div id="maker-message" class="maker-message" aria-live="polite"></div>

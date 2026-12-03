@@ -303,8 +303,10 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   font: inherit; font-weight: 400; color: var(--text); background: var(--bg);
   border: 2px solid transparent; border-radius: 10px; padding: 8px 10px; width: 100%;
 }
-.maker-settings { border-top: 1px solid var(--panel); padding-top: 12px; }
-.maker-summary { margin: 0 0 10px; color: var(--muted); }
-.maker-summary span { color: var(--text); font-weight: 600; }
-.link-button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent-2); text-decoration: underline; cursor: pointer; }
+.maker-summary { color: var(--muted); font-weight: 400; }
+.maker-ai .maker-hint { display: block; margin: 0 0 10px; }
+.maker-steps { padding-left: 20px; }
+.maker-steps li { margin-bottom: 2px; }
+.maker-settings .maker-options { margin-top: 4px; }
+.maker-settings fieldset { background: var(--bg); }
 .maker-message .button { margin-top: 4px; }

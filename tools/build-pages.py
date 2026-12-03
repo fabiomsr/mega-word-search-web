@@ -105,8 +105,10 @@ TEXT = {
         "simple_words_placeholder": "Triceratops, Stegosaurus, Raptor, Fossil, Volcano…",
         "simple_ai": "No words? Ask an AI for them",
         "simple_topic_label": "What about?",
-        "simple_change": "Change",
-        "simple_hide": "Done",
+        "simple_ai_help": ["Write the topic.", "Copy the instruction and paste it in your AI (ChatGPT, Gemini, Claude…).",
+                           "Copy the list it gives you and paste it in the box of words above."],
+        "simple_options": "Options",
+        "simple_auto": "size, directions and paper",
         "simple_bigger": "Make it bigger",
         "simple_title_label": "Title",
         "maker_make": "Make the word search",
@@ -188,8 +190,10 @@ TEXT = {
         "simple_words_placeholder": "Tiranosaurio, Velociraptor, Fósil, Volcán, Triceratops…",
         "simple_ai": "¿No tienes palabras? Pídeselas a una IA",
         "simple_topic_label": "¿Sobre qué tema?",
-        "simple_change": "Cambiar",
-        "simple_hide": "Listo",
+        "simple_ai_help": ["Escribe el tema.", "Copia la instrucción y pégala en tu IA (ChatGPT, Gemini, Claude…).",
+                           "Copia la lista que te dé y pégala en el cuadro de palabras de arriba."],
+        "simple_options": "Opciones",
+        "simple_auto": "tamaño, direcciones y hoja",
         "simple_bigger": "Hacerla más grande",
         "simple_title_label": "Título",
         "maker_make": "Crear la sopa de letras",
@@ -271,8 +275,10 @@ TEXT = {
         "simple_words_placeholder": "Triceratops, Stegosaurus, Fossil, Vulkan, Urzeit…",
         "simple_ai": "Keine Wörter? Frag eine KI danach",
         "simple_topic_label": "Zu welchem Thema?",
-        "simple_change": "Ändern",
-        "simple_hide": "Fertig",
+        "simple_ai_help": ["Schreib das Thema.", "Kopiere die Anweisung und füge sie in deine KI ein (ChatGPT, Gemini, Claude …).",
+                           "Kopiere die Liste, die sie dir gibt, und füge sie oben ins Wörterfeld ein."],
+        "simple_options": "Optionen",
+        "simple_auto": "Größe, Richtungen und Papier",
         "simple_bigger": "Größer machen",
         "simple_title_label": "Titel",
         "maker_make": "Suchrätsel erstellen",
@@ -805,11 +811,9 @@ def build_simple_maker(boards):
       <textarea name="words" rows="6" placeholder="{esc(t["simple_words_placeholder"])}"></textarea>
       <small class="maker-count"></small>
     </label>
-    <div class="buttons">
-      <button class="button" type="submit">{t["maker_make"]}</button>
-    </div>
     <details class="maker-ai">
       <summary>{t["simple_ai"]}</summary>
+      <ol class="maker-hint maker-steps">{"".join(f"<li>{step}</li>" for step in t["simple_ai_help"])}</ol>
       <label class="maker-field">
         <span>{t["simple_topic_label"]}</span>
         <input name="topic" maxlength="60" placeholder="{esc(t["maker_title_placeholder"])}" autocomplete="off">
@@ -817,10 +821,9 @@ def build_simple_maker(boards):
       <button class="button secondary" type="button" data-maker="prompt">{t["maker_prompt_button"]}</button>
       <p class="note maker-copied" hidden></p>
     </details>
-    <div class="maker-settings" hidden>
-      <p class="maker-summary"><span></span> <button class="link-button" type="button" data-maker="toggle"
-        data-hide="{esc(t["simple_hide"])}">{t["simple_change"]}</button></p>
-      <div class="maker-options" hidden>
+    <details class="maker-ai maker-settings">
+      <summary>{t["simple_options"]}: <span class="maker-summary" data-auto="{esc(t["simple_auto"])}">{t["simple_auto"]}</span></summary>
+      <div class="maker-options">
         <fieldset>
           <legend>{t["simple_title_label"]}</legend>
           <input name="title" maxlength="60" placeholder="{esc(t["maker_your_words"])}" autocomplete="off">
@@ -841,6 +844,9 @@ def build_simple_maker(boards):
           <small class="maker-hint">{t["maker_paper_hint"]}</small>
         </fieldset>
       </div>
+    </details>
+    <div class="buttons">
+      <button class="button" type="submit">{t["maker_make"]}</button>
     </div>
   </form>
   <div id="maker-message" class="maker-message" aria-live="polite"></div>

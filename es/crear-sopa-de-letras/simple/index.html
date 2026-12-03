@@ -51,11 +51,9 @@
             <textarea name="words" rows="6" placeholder="Tiranosaurio, Velociraptor, Fósil, Volcán, Triceratops…"></textarea>
             <small class="maker-count"></small>
           </label>
-          <div class="buttons">
-            <button class="button" type="submit">Crear la sopa de letras</button>
-          </div>
           <details class="maker-ai">
             <summary>¿No tienes palabras? Pídeselas a una IA</summary>
+            <ol class="maker-hint maker-steps"><li>Escribe el tema.</li><li>Copia la instrucción y pégala en tu IA (ChatGPT, Gemini, Claude…).</li><li>Copia la lista que te dé y pégala en el cuadro de palabras de arriba.</li></ol>
             <label class="maker-field">
               <span>¿Sobre qué tema?</span>
               <input name="topic" maxlength="60" placeholder="Dinosaurios" autocomplete="off">
@@ -63,10 +61,9 @@
             <button class="button secondary" type="button" data-maker="prompt">Copiar una instrucción para tu IA</button>
             <p class="note maker-copied" hidden></p>
           </details>
-          <div class="maker-settings" hidden>
-            <p class="maker-summary"><span></span> <button class="link-button" type="button" data-maker="toggle"
-              data-hide="Listo">Cambiar</button></p>
-            <div class="maker-options" hidden>
+          <details class="maker-ai maker-settings">
+            <summary>Opciones: <span class="maker-summary" data-auto="tamaño, direcciones y hoja">tamaño, direcciones y hoja</span></summary>
+            <div class="maker-options">
               <fieldset>
                 <legend>Título</legend>
                 <input name="title" maxlength="60" placeholder="Mi sopa de letras" autocomplete="off">
@@ -98,6 +95,9 @@
                 <small class="maker-hint">Se sugiere una para cada tamaño; elige la misma al imprimir. ¿Tu impresora no llega? Guárdala como PDF e imprímela en una copistería.</small>
               </fieldset>
             </div>
+          </details>
+          <div class="buttons">
+            <button class="button" type="submit">Crear la sopa de letras</button>
           </div>
         </form>
         <div id="maker-message" class="maker-message" aria-live="polite"></div>

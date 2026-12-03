@@ -1,6 +1,6 @@
 // A trial of the word search maker with a single step: the visitor only writes (or pastes) the words. The size is the
 // smallest all the words fit in, the directions across, down and diagonal, the paper the size's; once the board is made,
-// a line above it says so, and «Change» opens those options, each change making the board again at once.
+// the «Options» drop-down above the button says so; changing any of them makes the board again at once.
 // Like maker.js: made in the browser, nothing sent anywhere, the words in the page's link and the game's.
 import * as core from "/play/js/core.js";
 import * as own from "/play/js/own-words.js";
@@ -16,10 +16,8 @@ const fields = {
   paper: $("[name=paper]"),
   count: $(".maker-count"),
   copied: $(".maker-copied"),
-  settings: $(".maker-settings"),
-  summary: $(".maker-summary span"),
+  summary: $(".maker-summary"),
   options: $(".maker-options"),
-  toggle: $("[data-maker=toggle]"),
   message: document.getElementById("maker-message"),
   result: document.getElementById("maker-result"),
 };
@@ -111,7 +109,6 @@ function make() {
   const query = String(params).replace(/%2C/g, ",");
   fields.result.innerHTML = boardMarkup(puzzle, config.labels, `/play/?${query}&lang=${config.lang}`, title || config.yourWords);
   history.replaceState(null, "", `${location.pathname}?${query}${chosenPaper ? `&paper=${fields.paper.value}` : ""}`);
-  fields.settings.hidden = false;
   fields.summary.textContent = summary();
 }
 
@@ -119,7 +116,7 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   seed = newSeed();
   make();
-  fields.settings.scrollIntoView({ behavior: "smooth", block: "start" });
+  fields.result.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 fields.words.addEventListener("input", updateCount);
 
@@ -130,13 +127,6 @@ fields.options.addEventListener("change", (e) => {
   if (seed !== null) make();
 });
 fields.title.addEventListener("input", () => { if (seed !== null) make(); });
-
-fields.toggle.addEventListener("click", () => {
-  const open = fields.options.hidden;
-  fields.options.hidden = !open;
-  if (!fields.toggle.hasAttribute("data-show")) fields.toggle.setAttribute("data-show", fields.toggle.textContent);
-  fields.toggle.textContent = fields.toggle.getAttribute(open ? "data-hide" : "data-show");
-});
 
 fields.message.addEventListener("click", (e) => {
   if (!e.target.closest("[data-maker=bigger]")) return;

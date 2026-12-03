@@ -51,11 +51,9 @@
             <textarea name="words" rows="6" placeholder="Triceratops, Stegosaurus, Fossil, Vulkan, Urzeit…"></textarea>
             <small class="maker-count"></small>
           </label>
-          <div class="buttons">
-            <button class="button" type="submit">Suchrätsel erstellen</button>
-          </div>
           <details class="maker-ai">
             <summary>Keine Wörter? Frag eine KI danach</summary>
+            <ol class="maker-hint maker-steps"><li>Schreib das Thema.</li><li>Kopiere die Anweisung und füge sie in deine KI ein (ChatGPT, Gemini, Claude …).</li><li>Kopiere die Liste, die sie dir gibt, und füge sie oben ins Wörterfeld ein.</li></ol>
             <label class="maker-field">
               <span>Zu welchem Thema?</span>
               <input name="topic" maxlength="60" placeholder="Dinosaurier" autocomplete="off">
@@ -63,10 +61,9 @@
             <button class="button secondary" type="button" data-maker="prompt">Anweisung für deine KI kopieren</button>
             <p class="note maker-copied" hidden></p>
           </details>
-          <div class="maker-settings" hidden>
-            <p class="maker-summary"><span></span> <button class="link-button" type="button" data-maker="toggle"
-              data-hide="Fertig">Ändern</button></p>
-            <div class="maker-options" hidden>
+          <details class="maker-ai maker-settings">
+            <summary>Optionen: <span class="maker-summary" data-auto="Größe, Richtungen und Papier">Größe, Richtungen und Papier</span></summary>
+            <div class="maker-options">
               <fieldset>
                 <legend>Titel</legend>
                 <input name="title" maxlength="60" placeholder="Mein Suchrätsel" autocomplete="off">
@@ -98,6 +95,9 @@
                 <small class="maker-hint">Für jede Größe wird eines vorgeschlagen; wähle beim Drucken dasselbe. Kein so großer Drucker? Speichere es als PDF und lass es im Copyshop drucken.</small>
               </fieldset>
             </div>
+          </details>
+          <div class="buttons">
+            <button class="button" type="submit">Suchrätsel erstellen</button>
           </div>
         </form>
         <div id="maker-message" class="maker-message" aria-live="polite"></div>
