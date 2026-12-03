@@ -65,6 +65,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-maker/"/>
   </url>
   <url>
+    <loc>https://sglora.com/giant-word-search/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/giant-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-gigante/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/riesiges-suchraetsel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/giant-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras-gigante/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/giant-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-gigante/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/riesiges-suchraetsel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/giant-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/riesiges-suchraetsel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/giant-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-gigante/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/riesiges-suchraetsel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/giant-word-search/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/daily-word-search/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/daily-word-search/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-del-dia/"/>

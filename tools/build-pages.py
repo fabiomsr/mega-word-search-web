@@ -69,6 +69,11 @@ TOPICS = [
     ("ropa", 110, {"en": ("clothes", "Clothes"), "es": ("ropa", "ropa"), "de": ("kleidung", "Kleidung")}),
 ]
 TOPIC_SIZE = 20
+# The giant word search: one board of words of every topic, to print on A3 (and an 80×80 to play).
+GIANT_SIZE = 60
+GIANT_SEED = 2026
+GIANT_PLAY_SEED = 8080
+GIANT_PATH = {"en": "/giant-word-search/", "es": "/es/sopa-de-letras-gigante/", "de": "/de/riesiges-suchraetsel/"}
 TOPIC_URL_OPTIONS = "size=20&words=normal&shapes=hvd&board=letters"  # tools/topic-boards.mjs's TOPIC_CUSTOM
 
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
@@ -79,6 +84,23 @@ TEXT = {
     "en": {
         "print_solution": "Print with solution",
         "solution_title": "Solution: {0}",
+        "giant_card": "Giant word search",
+        "giant_title": "Giant Word Search Printable — {size}×{size} with {count} Words, Free with Answer Key",
+        "giant_h1": "Giant word search to print",
+        "giant_description": "A free giant printable word search: {size}×{size} letters and {count} words of animals, "
+                             "countries, fruit, sports and more. Print it on A3 or Tabloid with its answer key, or play it online.",
+        "giant_lead": "{count} words of animals, countries, fruit, sports and more hidden in {size}×{size} letters: across, "
+                      "down and diagonally. Print it on A3 (or Tabloid), with its solution on a second page, or play it "
+                      "online, zooming in like a map.",
+        "giant_more_h2": "Even bigger, or with your own words?",
+        "giant_maker": "Make a giant one with your words",
+        "giant_play80": "Play an 80×80 online",
+        "giant_info_h2": "How to print a giant word search",
+        "giant_info": ["The page opens the print window with A3 paper: the grid fills the sheet and each "
+                       "square is about 4.5 mm. On A4 or Letter it prints too, with small letters; a copy shop prints A3 or bigger from a PDF.",
+                       "«Print with solution» adds a page with the {count} words marked in colour, to check the answers or "
+                       "to give a hint. With {size}×{size} letters, expect hours of searching: it is made for a classroom "
+                       "wall, a family table or a long trip."],
         "maker_card": "Make your own word search",
         "maker_card_text": "With your words, from small to giant.",
         "maker_title": "Word Search Maker — Free and Printable, up to Giant 80×80 | Mega Word Search",
@@ -188,6 +210,24 @@ TEXT = {
     "es": {
         "print_solution": "Imprimir con solución",
         "solution_title": "Solución: {0}",
+        "giant_card": "Sopa de letras gigante",
+        "giant_title": "Sopa de letras gigante para imprimir — {size}×{size} con {count} palabras, gratis y con solución",
+        "giant_h1": "Sopa de letras gigante para imprimir",
+        "giant_description": "Una sopa de letras gigante gratis para imprimir: {size}×{size} letras y {count} palabras de "
+                             "animales, países, frutas, deportes y más. Imprímela en A3 con su solución o juégala online.",
+        "giant_lead": "{count} palabras de animales, países, frutas, deportes y más, escondidas en {size}×{size} letras: en "
+                      "horizontal, vertical y diagonal. Imprímela en A3, con la solución en una segunda página, o juégala "
+                      "online haciendo zoom como en un mapa.",
+        "giant_more_h2": "¿Más grande todavía, o con tus palabras?",
+        "giant_maker": "Crea una gigante con tus palabras",
+        "giant_play80": "Jugar una de 80×80 online",
+        "giant_info_h2": "Cómo imprimir una sopa de letras gigante",
+        "giant_info": ["La página abre la ventana de imprimir con hoja A3: la cuadrícula ocupa toda la hoja y cada "
+                       "casilla mide unos 4,5 mm. También se puede imprimir en A4, con letra pequeña; en una copistería te la "
+                       "imprimen en A3 o más grande desde un PDF.",
+                       "«Imprimir con solución» añade una página con las {count} palabras marcadas en color, para comprobar "
+                       "o dar pistas. Con {size}×{size} letras hay para horas: está pensada para la pared de clase, la mesa "
+                       "familiar o un viaje largo."],
         "maker_card": "Crea tu sopa de letras",
         "maker_card_text": "Con tus palabras, de pequeña a gigante.",
         "maker_title": "Crear sopa de letras gratis — Normal o gigante (80×80), para imprimir | Mega Word Search",
@@ -297,6 +337,24 @@ TEXT = {
     "de": {
         "print_solution": "Mit Lösung drucken",
         "solution_title": "Lösung: {0}",
+        "giant_card": "Riesiges Suchrätsel",
+        "giant_title": "Riesiges Suchrätsel zum Ausdrucken — {size}×{size} mit {count} Wörtern, kostenlos mit Lösung",
+        "giant_h1": "Riesiges Suchrätsel zum Ausdrucken",
+        "giant_description": "Ein kostenloses riesiges Suchrätsel zum Ausdrucken: {size}×{size} Buchstaben und {count} Wörter "
+                             "zu Tieren, Ländern, Obst, Sport und mehr. Auf A3 mit Lösung drucken oder online spielen.",
+        "giant_lead": "{count} Wörter zu Tieren, Ländern, Obst, Sport und mehr, versteckt in {size}×{size} Buchstaben: "
+                      "waagerecht, senkrecht und diagonal. Drucke es auf A3, mit der Lösung auf einer zweiten Seite, oder "
+                      "spiele es online und zoome wie in einer Karte.",
+        "giant_more_h2": "Noch größer, oder mit deinen Wörtern?",
+        "giant_maker": "Ein riesiges mit deinen Wörtern erstellen",
+        "giant_play80": "Ein 80×80 online spielen",
+        "giant_info_h2": "So druckst du ein riesiges Suchrätsel",
+        "giant_info": ["Die Seite öffnet das Druckfenster mit A3-Papier: Das Gitter füllt das Blatt, jedes Feld ist etwa "
+                       "4,5 mm groß. Auf A4 geht es auch, mit kleiner Schrift; ein Copyshop druckt es aus einem PDF auf A3 "
+                       "oder größer.",
+                       "«Mit Lösung drucken» fügt eine Seite mit den {count} markierten Wörtern hinzu, zum Prüfen oder als "
+                       "Hinweis. Mit {size}×{size} Buchstaben gibt es für Stunden zu suchen: gemacht für die "
+                       "Klassenzimmerwand, den Familientisch oder eine lange Reise."],
         "maker_card": "Eigenes Suchrätsel erstellen",
         "maker_card_text": "Mit deinen Wörtern, klein bis riesig.",
         "maker_title": "Suchrätsel erstellen — Kostenlos, zum Ausdrucken, auch riesig (80×80) | Mega Word Search",
@@ -595,9 +653,11 @@ def write(path, text):
 def generate_boards():
     """The topic boards, from play/js/core.js: {(lang, category): board}."""
     arguments = [f"{lang}:{category}:{seed}" for category, seed, _ in TOPICS for lang in LANGS]
+    arguments += [f"{lang}:-:{GIANT_SEED}:{GIANT_SIZE}" for lang in LANGS]
     output = subprocess.run([JSC, "-m", "tools/topic-boards.mjs", "--", *arguments],
                             cwd=ROOT, check=True, capture_output=True, text=True).stdout
-    boards = {(board["language"], board["category"]): board for board in json.loads(output)}
+    boards = {(board["language"], "giant" if board["category"] == "-" else board["category"]): board
+              for board in json.loads(output)}
     for board in boards.values():
         if len(board["words"]) != board["wanted"]:
             raise SystemExit(f"{board['language']}/{board['category']}: only {len(board['words'])} of "
@@ -624,9 +684,12 @@ def board_html(lang, board):
         for col, letter in enumerate(line):
             mark = solution.get((row, col))
             cells.append(f'<span data-s="{mark}">{letter}</span>' if mark is not None else f"<span>{letter}</span>")
-    rows = "\n".join("".join(cells[r * TOPIC_SIZE:(r + 1) * TOPIC_SIZE]) for r in range(len(board["rows"])))
+    side = board["size"]
+    rows = "\n".join("".join(cells[r * side:(r + 1) * side]) for r in range(len(board["rows"])))
     words = "\n".join(f'<li data-s="{i % 6}">{esc(word["text"])}</li>' for i, word in enumerate(board["words"]))
-    play = f"/play/?seed={board['seed']}&amp;lang={lang}&amp;{TOPIC_URL_OPTIONS.replace('&', '&amp;')}&amp;cats={board['category']}"
+    options = TOPIC_URL_OPTIONS.replace("size=20", f"size={side}").replace("&", "&amp;")
+    cats = f"&amp;cats={board['category']}" if board["category"] != "-" else ""
+    play = f"/play/?seed={board['seed']}&amp;lang={lang}&amp;{options}{cats}"
     return f"""<div class="ws">
   <div class="buttons ws-actions">
     <a class="button play" href="{play}">{t["play"]}</a>
@@ -635,7 +698,7 @@ def board_html(lang, board):
     <button class="button secondary" type="button" data-ws="solution" data-hide="{esc(t["hide_solution"])}">{t["solution"]}</button>
   </div>
   <div class="ws-board">
-    <div class="ws-grid" style="--n: {TOPIC_SIZE}">
+    <div class="ws-grid" style="--n: {side}">
 {indent(rows, 6)}
     </div>
     <div class="ws-list">
@@ -671,6 +734,12 @@ def topic_cards(lang, boards, skip=None):
         cards.append(f"""<a class="topic-card maker" href="{MAKER_PATH[lang]}">
   <strong>{t["maker_card"]}</strong>
   <span>{t["maker_card_text"]}</span>
+</a>""")
+    if skip != "giant":
+        giant = boards[(lang, "giant")]
+        cards.append(f"""<a class="topic-card giant" href="{GIANT_PATH[lang]}">
+  <strong>{t["giant_card"]}</strong>
+  <span>{t["topic_card_text"].format(count=len(giant["words"]), size=giant["size"])}</span>
 </a>""")
     for category, _, names in TOPICS:
         if category == skip:
@@ -872,6 +941,46 @@ def build_maker(boards):
                                                             data=data, scripts=scripts), main))
 
 
+def build_giant(boards):
+    """The giant word search to print: a 60×60 board of words of every topic, with the paper set to A3."""
+    for lang in LANGS:
+        t = TEXT[lang]
+        board = boards[(lang, "giant")]
+        fields = {"count": len(board["words"]), "size": board["size"]}
+        data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
+                                  (t["giant_h1"], GIANT_PATH[lang])])
+        bigger = (f"/play/?seed={GIANT_PLAY_SEED}&amp;lang={lang}&amp;"
+                  + TOPIC_URL_OPTIONS.replace("size=20", "size=80").replace("&", "&amp;"))
+        info = "\n".join(f"<p>{p.format(**fields)}</p>" for p in t["giant_info"])
+        main = f"""<div class="ws-page giant">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{t["giant_h1"]}</h1>
+  <p class="lead">{t["giant_lead"].format(**fields)}</p>
+{indent(board_html(lang, board), 2)}
+</div>
+
+<section class="maker-info">
+  <h2>{t["giant_more_h2"]}</h2>
+  <div class="buttons">
+    <a class="button" href="{MAKER_PATH[lang]}">{t["giant_maker"]}</a>
+    <a class="button play" href="{bigger}">{t["giant_play80"]}</a>
+  </div>
+  <h2>{t["giant_info_h2"]}</h2>
+{indent(info, 2)}
+</section>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip="giant"), 2)}
+</section>"""
+        scripts = ['<script src="/wordsearch.js" defer></script>', "<style>@page { size: A3 portrait; }</style>"]
+        write(GIANT_PATH[lang], page(lang, GIANT_PATH, head(lang, GIANT_PATH, t["giant_title"].format(**fields),
+                                                            t["giant_description"].format(**fields),
+                                                            data=data, scripts=scripts), main))
+
+
 # ---- Home page ----
 
 def build_home(boards):
@@ -923,8 +1032,9 @@ def main():
     build_hubs(boards)
     build_daily(boards)
     build_maker(boards)
+    build_giant(boards)
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, DAILY_PATH, *unique_topics], ["/play/", "/privacy.html"])
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *unique_topics], ["/play/", "/privacy.html"])
     print(f"Home, {len(unique_topics)} topics, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")
 

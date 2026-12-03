@@ -191,7 +191,7 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   border-radius: 14px;
   padding: clamp(6px, 2vw, 14px);
   /* The letters take about 60 % of a cell, whatever the number of columns (20×20, 40×40…). */
-  font: 700 min(21px, calc(min(100vw - 60px, 610px) / var(--n) * 0.6))/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font: 700 min(21px, calc(min(100vw - 60px, var(--grid-max, 610px)) / var(--n) * 0.6))/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   text-align: center;
   white-space: normal;
 }
@@ -322,3 +322,7 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .maker-info h3 { font-size: 18px; margin: 22px 0 4px; }
 .maker-info h3 + p { margin-top: 0; }
 @media print { .maker-info { display: none; } }
+
+/* The giant word search: the whole page width for its board on screen, the words below. */
+.ws-page.giant { --grid-max: 1000px; }
+.ws-page.giant .ws-board { grid-template-columns: 1fr; }
