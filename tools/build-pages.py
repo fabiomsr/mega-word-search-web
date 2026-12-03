@@ -131,7 +131,7 @@ TEXT = {
         "topic_lead": "Find the {count} {lname} hidden in this {size}×{size} grid: across, down and diagonally. "
                       "Print it, play it online or check the solution.",
         "words_heading": "Words to find",
-        "play": "Play it online",
+        "play": "Play",
         "print": "Print",
         "solution": "Show the solution",
         "hide_solution": "Hide the solution",
@@ -216,7 +216,7 @@ TEXT = {
         "topic_lead": "Encuentra las {count} palabras de {lname} escondidas en esta sopa de {size}×{size}: en horizontal, "
                       "vertical y diagonal. Imprímela, juégala online o mira la solución.",
         "words_heading": "Palabras que buscar",
-        "play": "Jugar online",
+        "play": "Jugar",
         "print": "Imprimir",
         "solution": "Ver la solución",
         "hide_solution": "Ocultar la solución",
@@ -301,7 +301,7 @@ TEXT = {
         "topic_lead": "Finde die {count} Wörter zum Thema {name} in diesem {size}×{size}-Gitter: waagerecht, senkrecht "
                       "und diagonal. Drucke es aus, spiele es online oder sieh dir die Lösung an.",
         "words_heading": "Gesuchte Wörter",
-        "play": "Online spielen",
+        "play": "Spielen",
         "print": "Drucken",
         "solution": "Lösung zeigen",
         "hide_solution": "Lösung verbergen",
