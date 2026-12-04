@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/style.css?v=3">
   <script src="/lang.js"></script>
   <script src="/wordsearch.js" defer></script>
+  <script type="module" src="/shuffle.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,52 +70,54 @@
         <nav class="crumbs"><a href="/">Mega Word Search</a> › <a href="/word-search/">Word searches</a></nav>
         <h1>Sports word search</h1>
         <p class="lead">Find the 12 sports hidden in this 20×20 grid: across, down and diagonally. Print it, play it online or check the solution.</p>
-        <div class="ws">
-          <div class="buttons ws-actions">
-            <a class="button play" href="/play/?seed=108&amp;lang=en&amp;size=20&amp;words=normal&amp;shapes=hvd&amp;board=letters&amp;cats=deportes">Play it online</a>
-            <button class="button secondary" type="button" data-ws="print">Print</button>
-            <button class="button secondary" type="button" data-ws="print-solution" data-title="Solution: {0}">Print with solution</button>
-            <button class="button secondary" type="button" data-ws="solution" data-hide="Hide the solution">Show the solution</button>
-          </div>
-          <div class="ws-board">
-            <div class="ws-grid" style="--n: 20">
-              <span>D</span><span>E</span><span>P</span><span>A</span><span>R</span><span>A</span><span>M</span><span>H</span><span>H</span><span>E</span><span>L</span><span>K</span><span>O</span><span>O</span><span>T</span><span>W</span><span>R</span><span>E</span><span>U</span><span>H</span>
-              <span>E</span><span>W</span><span>P</span><span>B</span><span>N</span><span>T</span><span>O</span><span>M</span><span>T</span><span>N</span><span>N</span><span>R</span><span>U</span><span>C</span><span>O</span><span>E</span><span>A</span><span>A</span><span>E</span><span>E</span>
-              <span>B</span><span>A</span><span>R</span><span>N</span><span>D</span><span>D</span><span>M</span><span>T</span><span>C</span><span>W</span><span data-s="4">K</span><span>R</span><span>N</span><span>E</span><span>E</span><span>I</span><span>U</span><span>E</span><span>V</span><span>U</span>
-              <span>N</span><span>F</span><span data-s="0">W</span><span data-s="0">A</span><span data-s="0">T</span><span data-s="0">E</span><span data-s="0">R</span><span data-s="0">P</span><span data-s="0">O</span><span data-s="0">L</span><span data-s="0">O</span><span data-s="4">A</span><span>E</span><span>N</span><span>E</span><span>S</span><span>E</span><span>T</span><span>S</span><span>X</span>
-              <span>E</span><span>H</span><span>I</span><span>E</span><span data-s="2">D</span><span>C</span><span>H</span><span>U</span><span>T</span><span>N</span><span>A</span><span>L</span><span data-s="4">Y</span><span>O</span><span>T</span><span>E</span><span>A</span><span>M</span><span>E</span><span>S</span>
-              <span>D</span><span>I</span><span>S</span><span>E</span><span>A</span><span data-s="2">I</span><span>N</span><span>S</span><span>T</span><span>B</span><span>L</span><span>S</span><span>B</span><span data-s="4">A</span><span>H</span><span>S</span><span>A</span><span>T</span><span>L</span><span>A</span>
-              <span>A</span><span>I</span><span>O</span><span>N</span><span>S</span><span>H</span><span data-s="2">V</span><span>R</span><span>D</span><span>E</span><span>E</span><span>D</span><span>B</span><span data-s="0">F</span><span data-s="4">K</span><span>T</span><span>A</span><span>S</span><span>H</span><span>N</span>
-              <span>T</span><span>N</span><span>E</span><span>I</span><span>Y</span><span>N</span><span>H</span><span data-s="2">I</span><span>R</span><span>E</span><span>R</span><span>N</span><span data-s="3">E</span><span>R</span><span data-s="0">E</span><span data-s="4">I</span><span>T</span><span>E</span><span>E</span><span>A</span>
-              <span data-s="3">S</span><span>E</span><span>H</span><span data-s="1">S</span><span>S</span><span>T</span><span>A</span><span>W</span><span data-s="2">N</span><span>F</span><span>O</span><span data-s="5">S</span><span>S</span><span>I</span><span>N</span><span data-s="0">N</span><span data-s="4">N</span><span>N</span><span>E</span><span>H</span>
-              <span data-s="3">K</span><span>A</span><span>N</span><span data-s="1">A</span><span>E</span><span>E</span><span>T</span><span>D</span><span>D</span><span data-s="2">G</span><span data-s="3">S</span><span>M</span><span data-s="5">N</span><span>O</span><span>B</span><span data-s="5">G</span><span data-s="0">C</span><span data-s="4">G</span><span>D</span><span>M</span>
-              <span data-s="3">I</span><span>N</span><span>P</span><span data-s="1">I</span><span>T</span><span>E</span><span>W</span><span>E</span><span>R</span><span data-s="3">O</span><span>R</span><span>E</span><span>R</span><span data-s="5">O</span><span>P</span><span>I</span><span data-s="5">O</span><span data-s="0">I</span><span>A</span><span>A</span>
-              <span data-s="3">I</span><span>H</span><span>R</span><span data-s="1">L</span><span>M</span><span>S</span><span>E</span><span>T</span><span data-s="3">R</span><span>R</span><span data-s="1">B</span><span>N</span><span>I</span><span>E</span><span data-s="5">O</span><span>R</span><span>E</span><span data-s="5">L</span><span data-s="0">N</span><span>Y</span>
-              <span data-s="3">N</span><span>O</span><span>S</span><span data-s="1">I</span><span>T</span><span>A</span><span>H</span><span data-s="3">C</span><span>N</span><span>I</span><span data-s="1">A</span><span>I</span><span>P</span><span>T</span><span>N</span><span data-s="5">K</span><span>S</span><span>I</span><span data-s="5">F</span><span data-s="0">G</span>
-              <span data-s="3">G</span><span>L</span><span>O</span><span data-s="1">N</span><span>N</span><span>S</span><span data-s="3">A</span><span>N</span><span>R</span><span>W</span><span data-s="1">D</span><span>M</span><span>E</span><span>E</span><span>E</span><span>C</span><span data-s="5">E</span><span>P</span><span data-s="2">O</span><span>S</span>
-              <span>T</span><span>E</span><span>S</span><span data-s="1">G</span><span>T</span><span data-s="3">L</span><span>I</span><span>L</span><span>E</span><span>I</span><span data-s="1">M</span><span>T</span><span>G</span><span>N</span><span>O</span><span>W</span><span>M</span><span data-s="5">R</span><span data-s="2">O</span><span>G</span>
-              <span>H</span><span>S</span><span>O</span><span>E</span><span>H</span><span>I</span><span>O</span><span>P</span><span>M</span><span>S</span><span data-s="1">I</span><span data-s="4">R</span><span>E</span><span>A</span><span>E</span><span>T</span><span>S</span><span>T</span><span data-s="2">T</span><span>N</span>
-              <span>R</span><span>B</span><span>T</span><span>O</span><span>I</span><span>E</span><span>E</span><span>L</span><span>A</span><span>O</span><span data-s="1">N</span><span data-s="4">U</span><span>T</span><span>S</span><span>E</span><span>T</span><span>L</span><span>E</span><span data-s="2">B</span><span>Y</span>
-              <span>N</span><span>N</span><span>R</span><span>C</span><span>O</span><span>E</span><span>W</span><span>E</span><span>R</span><span>H</span><span data-s="1">T</span><span data-s="4">G</span><span>I</span><span>N</span><span>E</span><span>T</span><span>H</span><span>L</span><span data-s="2">A</span><span>E</span>
-              <span>D</span><span>G</span><span>R</span><span>S</span><span>A</span><span>S</span><span>O</span><span>A</span><span>O</span><span>E</span><span data-s="1">O</span><span data-s="4">B</span><span>T</span><span>I</span><span>D</span><span>I</span><span>A</span><span>A</span><span data-s="2">L</span><span>T</span>
-              <span>D</span><span>E</span><span>S</span><span>R</span><span>A</span><span>M</span><span>A</span><span>A</span><span>D</span><span>O</span><span data-s="1">N</span><span data-s="4">Y</span><span>R</span><span>A</span><span>A</span><span>T</span><span>H</span><span>U</span><span data-s="2">L</span><span>E</span>
+        <div id="shuffle" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;label&quot;: &quot;Another puzzle&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Words to find&quot;, &quot;play&quot;: &quot;Play it online&quot;, &quot;print&quot;: &quot;Print&quot;, &quot;printSolution&quot;: &quot;Print with solution&quot;, &quot;solutionTitle&quot;: &quot;Solution: {0}&quot;, &quot;solution&quot;: &quot;Show the solution&quot;, &quot;hide&quot;: &quot;Hide the solution&quot;}, &quot;category&quot;: &quot;deportes&quot;, &quot;options&quot;: &quot;size=20&amp;words=normal&amp;shapes=hvd&amp;board=letters&quot;}">
+          <div class="ws">
+            <div class="buttons ws-actions">
+              <a class="button play" href="/play/?seed=108&amp;lang=en&amp;size=20&amp;words=normal&amp;shapes=hvd&amp;board=letters&amp;cats=deportes">Play it online</a>
+              <button class="button secondary" type="button" data-ws="print">Print</button>
+              <button class="button secondary" type="button" data-ws="print-solution" data-title="Solution: {0}">Print with solution</button>
+              <button class="button secondary" type="button" data-ws="solution" data-hide="Hide the solution">Show the solution</button>
             </div>
-            <div class="ws-list">
-              <h2>Words to find</h2>
-              <ul class="ws-words">
-                <li data-s="0">Water polo</li>
-                <li data-s="1">Badminton</li>
-                <li data-s="2">Football</li>
-                <li data-s="3">Lacrosse</li>
-                <li data-s="4">Kayaking</li>
-                <li data-s="5">Snooker</li>
-                <li data-s="0">Fencing</li>
-                <li data-s="1">Sailing</li>
-                <li data-s="2">Diving</li>
-                <li data-s="3">Skiing</li>
-                <li data-s="4">Rugby</li>
-                <li data-s="5">Golf</li>
-              </ul>
+            <div class="ws-board">
+              <div class="ws-grid" style="--n: 20">
+                <span>D</span><span>E</span><span>P</span><span>A</span><span>R</span><span>A</span><span>M</span><span>H</span><span>H</span><span>E</span><span>L</span><span>K</span><span>O</span><span>O</span><span>T</span><span>W</span><span>R</span><span>E</span><span>U</span><span>H</span>
+                <span>E</span><span>W</span><span>P</span><span>B</span><span>N</span><span>T</span><span>O</span><span>M</span><span>T</span><span>N</span><span>N</span><span>R</span><span>U</span><span>C</span><span>O</span><span>E</span><span>A</span><span>A</span><span>E</span><span>E</span>
+                <span>B</span><span>A</span><span>R</span><span>N</span><span>D</span><span>D</span><span>M</span><span>T</span><span>C</span><span>W</span><span data-s="4">K</span><span>R</span><span>N</span><span>E</span><span>E</span><span>I</span><span>U</span><span>E</span><span>V</span><span>U</span>
+                <span>N</span><span>F</span><span data-s="0">W</span><span data-s="0">A</span><span data-s="0">T</span><span data-s="0">E</span><span data-s="0">R</span><span data-s="0">P</span><span data-s="0">O</span><span data-s="0">L</span><span data-s="0">O</span><span data-s="4">A</span><span>E</span><span>N</span><span>E</span><span>S</span><span>E</span><span>T</span><span>S</span><span>X</span>
+                <span>E</span><span>H</span><span>I</span><span>E</span><span data-s="2">D</span><span>C</span><span>H</span><span>U</span><span>T</span><span>N</span><span>A</span><span>L</span><span data-s="4">Y</span><span>O</span><span>T</span><span>E</span><span>A</span><span>M</span><span>E</span><span>S</span>
+                <span>D</span><span>I</span><span>S</span><span>E</span><span>A</span><span data-s="2">I</span><span>N</span><span>S</span><span>T</span><span>B</span><span>L</span><span>S</span><span>B</span><span data-s="4">A</span><span>H</span><span>S</span><span>A</span><span>T</span><span>L</span><span>A</span>
+                <span>A</span><span>I</span><span>O</span><span>N</span><span>S</span><span>H</span><span data-s="2">V</span><span>R</span><span>D</span><span>E</span><span>E</span><span>D</span><span>B</span><span data-s="0">F</span><span data-s="4">K</span><span>T</span><span>A</span><span>S</span><span>H</span><span>N</span>
+                <span>T</span><span>N</span><span>E</span><span>I</span><span>Y</span><span>N</span><span>H</span><span data-s="2">I</span><span>R</span><span>E</span><span>R</span><span>N</span><span data-s="3">E</span><span>R</span><span data-s="0">E</span><span data-s="4">I</span><span>T</span><span>E</span><span>E</span><span>A</span>
+                <span data-s="3">S</span><span>E</span><span>H</span><span data-s="1">S</span><span>S</span><span>T</span><span>A</span><span>W</span><span data-s="2">N</span><span>F</span><span>O</span><span data-s="5">S</span><span>S</span><span>I</span><span>N</span><span data-s="0">N</span><span data-s="4">N</span><span>N</span><span>E</span><span>H</span>
+                <span data-s="3">K</span><span>A</span><span>N</span><span data-s="1">A</span><span>E</span><span>E</span><span>T</span><span>D</span><span>D</span><span data-s="2">G</span><span data-s="3">S</span><span>M</span><span data-s="5">N</span><span>O</span><span>B</span><span data-s="5">G</span><span data-s="0">C</span><span data-s="4">G</span><span>D</span><span>M</span>
+                <span data-s="3">I</span><span>N</span><span>P</span><span data-s="1">I</span><span>T</span><span>E</span><span>W</span><span>E</span><span>R</span><span data-s="3">O</span><span>R</span><span>E</span><span>R</span><span data-s="5">O</span><span>P</span><span>I</span><span data-s="5">O</span><span data-s="0">I</span><span>A</span><span>A</span>
+                <span data-s="3">I</span><span>H</span><span>R</span><span data-s="1">L</span><span>M</span><span>S</span><span>E</span><span>T</span><span data-s="3">R</span><span>R</span><span data-s="1">B</span><span>N</span><span>I</span><span>E</span><span data-s="5">O</span><span>R</span><span>E</span><span data-s="5">L</span><span data-s="0">N</span><span>Y</span>
+                <span data-s="3">N</span><span>O</span><span>S</span><span data-s="1">I</span><span>T</span><span>A</span><span>H</span><span data-s="3">C</span><span>N</span><span>I</span><span data-s="1">A</span><span>I</span><span>P</span><span>T</span><span>N</span><span data-s="5">K</span><span>S</span><span>I</span><span data-s="5">F</span><span data-s="0">G</span>
+                <span data-s="3">G</span><span>L</span><span>O</span><span data-s="1">N</span><span>N</span><span>S</span><span data-s="3">A</span><span>N</span><span>R</span><span>W</span><span data-s="1">D</span><span>M</span><span>E</span><span>E</span><span>E</span><span>C</span><span data-s="5">E</span><span>P</span><span data-s="2">O</span><span>S</span>
+                <span>T</span><span>E</span><span>S</span><span data-s="1">G</span><span>T</span><span data-s="3">L</span><span>I</span><span>L</span><span>E</span><span>I</span><span data-s="1">M</span><span>T</span><span>G</span><span>N</span><span>O</span><span>W</span><span>M</span><span data-s="5">R</span><span data-s="2">O</span><span>G</span>
+                <span>H</span><span>S</span><span>O</span><span>E</span><span>H</span><span>I</span><span>O</span><span>P</span><span>M</span><span>S</span><span data-s="1">I</span><span data-s="4">R</span><span>E</span><span>A</span><span>E</span><span>T</span><span>S</span><span>T</span><span data-s="2">T</span><span>N</span>
+                <span>R</span><span>B</span><span>T</span><span>O</span><span>I</span><span>E</span><span>E</span><span>L</span><span>A</span><span>O</span><span data-s="1">N</span><span data-s="4">U</span><span>T</span><span>S</span><span>E</span><span>T</span><span>L</span><span>E</span><span data-s="2">B</span><span>Y</span>
+                <span>N</span><span>N</span><span>R</span><span>C</span><span>O</span><span>E</span><span>W</span><span>E</span><span>R</span><span>H</span><span data-s="1">T</span><span data-s="4">G</span><span>I</span><span>N</span><span>E</span><span>T</span><span>H</span><span>L</span><span data-s="2">A</span><span>E</span>
+                <span>D</span><span>G</span><span>R</span><span>S</span><span>A</span><span>S</span><span>O</span><span>A</span><span>O</span><span>E</span><span data-s="1">O</span><span data-s="4">B</span><span>T</span><span>I</span><span>D</span><span>I</span><span>A</span><span>A</span><span data-s="2">L</span><span>T</span>
+                <span>D</span><span>E</span><span>S</span><span>R</span><span>A</span><span>M</span><span>A</span><span>A</span><span>D</span><span>O</span><span data-s="1">N</span><span data-s="4">Y</span><span>R</span><span>A</span><span>A</span><span>T</span><span>H</span><span>U</span><span data-s="2">L</span><span>E</span>
+              </div>
+              <div class="ws-list">
+                <h2>Words to find</h2>
+                <ul class="ws-words">
+                  <li data-s="0">Water polo</li>
+                  <li data-s="1">Badminton</li>
+                  <li data-s="2">Football</li>
+                  <li data-s="3">Lacrosse</li>
+                  <li data-s="4">Kayaking</li>
+                  <li data-s="5">Snooker</li>
+                  <li data-s="0">Fencing</li>
+                  <li data-s="1">Sailing</li>
+                  <li data-s="2">Diving</li>
+                  <li data-s="3">Skiing</li>
+                  <li data-s="4">Rugby</li>
+                  <li data-s="5">Golf</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

@@ -78,7 +78,8 @@ GIANT_PATH = {"en": "/giant-word-search/", "es": "/es/sopa-de-letras-gigante/", 
 TOPIC_URL_OPTIONS = "size=20&words=normal&shapes=hvd&board=letters"  # tools/topic-boards.mjs's TOPIC_CUSTOM
 
 # The seasonal word searches: boards of their own words (not a category of the game), made as the word search maker
-# makes them, so their «play» link carries the words (w=…).
+# makes them, so their «play» link carries the words (w=…). The page's board has `words`; «Another puzzle» (shuffle.js)
+# picks as many of `words` and `more`.
 SEASONS = [
     ("christmas", 1225, {
         "en": {"slug": "christmas", "card": "Christmas word search",
@@ -89,7 +90,11 @@ SEASONS = [
                        "or the family table, with its solution on a second page (or save it as a PDF), or play it online.",
                "words": ["Santa", "Reindeer", "Rudolph", "Snowman", "Sleigh", "Elves", "Presents", "Stocking", "Candy cane",
                          "Mistletoe", "Holly", "Wreath", "Tinsel", "Ornament", "Chimney", "Gingerbread", "Carols", "Star",
-                         "Angel", "Bells", "Snowflake", "Cookies", "North Pole", "Eggnog"]},
+                         "Angel", "Bells", "Snowflake", "Cookies", "North Pole", "Eggnog"],
+               "more": ["Nativity", "Manger", "Bethlehem", "Wise Men", "Shepherd", "Advent", "Candles", "Ribbon",
+                        "Wrapping paper", "Pudding", "Turkey", "Fireplace", "Snowball", "Sledding", "Mittens",
+                        "Scarf", "Garland", "Poinsettia", "Nutcracker", "Workshop", "Jingle bells", "Lights",
+                        "Christmas tree", "Hot cocoa"]},
         "es": {"slug": "navidad", "card": "Sopa de letras de Navidad",
                "title": "Sopa de letras de Navidad para imprimir — Gratis, con solución y online",
                "description": "Sopa de letras de Navidad gratis para imprimir: {count} palabras como belén, turrón y villancico "
@@ -98,7 +103,10 @@ SEASONS = [
                        "los niños, la clase o la sobremesa, con la solución en otra hoja (o guárdala en PDF), o juégala online.",
                "words": ["Belén", "Reyes Magos", "Papá Noel", "Villancico", "Turrón", "Polvorón", "Mazapán", "Roscón",
                          "Estrella", "Ángel", "Pastor", "Camello", "Regalos", "Árbol", "Espumillón", "Campanas", "Nochebuena",
-                         "Zambomba", "Nieve", "Reno", "Trineo", "Duende", "Vela", "Guirnalda"]},
+                         "Zambomba", "Nieve", "Reno", "Trineo", "Duende", "Vela", "Guirnalda"],
+               "more": ["Pesebre", "Nacimiento", "Melchor", "Gaspar", "Baltasar", "Pandereta", "Calcetín",
+                        "Chimenea", "Muérdago", "Acebo", "Copos", "Bolas", "Luces", "Cabalgata", "Carbón", "Lotería",
+                        "Cena", "Familia", "Mantecado", "Pavo", "Sidra", "Abeto", "Muñeco de nieve", "Belén viviente"]},
         "de": {"slug": "weihnachten", "card": "Suchrätsel Weihnachten",
                "title": "Suchrätsel Weihnachten zum Ausdrucken — Kostenlos, mit Lösung und online",
                "description": "Ein kostenloses Weihnachts-Suchrätsel zum Ausdrucken: {count} Wörter wie Lebkuchen, Krippe und "
@@ -107,7 +115,11 @@ SEASONS = [
                        "Klasse oder die Familie aus, mit der Lösung auf einer zweiten Seite (oder speichere es als PDF), oder spiel es online.",
                "words": ["Tannenbaum", "Lebkuchen", "Stollen", "Plätzchen", "Adventskranz", "Kerze", "Stern", "Engel",
                          "Krippe", "Geschenke", "Nikolaus", "Christkind", "Rentier", "Schlitten", "Schneemann", "Glocke",
-                         "Lametta", "Glühwein", "Zimt", "Kugel", "Wichtel", "Advent", "Bescherung", "Krampus"]},
+                         "Lametta", "Glühwein", "Zimt", "Kugel", "Wichtel", "Advent", "Bescherung", "Krampus"],
+               "more": ["Weihnachtsmann", "Adventskalender", "Nussknacker", "Mistelzweig", "Spekulatius",
+                        "Zimtstern", "Vanillekipferl", "Bratapfel", "Gans", "Heiligabend", "Weihnachtslied",
+                        "Schneeflocke", "Lichterkette", "Strohstern", "Hirten", "Esel", "Ochse", "Bethlehem",
+                        "Tanne", "Rute", "Stiefel", "Schnee", "Weihnachtsmarkt", "Christbaum"]},
     }),
     ("new-year", 2027, {
         "en": {"slug": "new-year", "card": "New Year word search",
@@ -118,7 +130,10 @@ SEASONS = [
                        "Print it, with its solution on a second page (or save it as a PDF), or play it online.",
                "words": ["Midnight", "Countdown", "Fireworks", "Confetti", "Champagne", "Resolution", "Party", "Celebrate",
                          "January", "Calendar", "Toast", "Cheers", "Balloons", "Clock", "Sparkler", "Streamers",
-                         "Auld Lang Syne", "Ball drop", "Noisemaker", "Goals", "Fresh start", "Hats", "Dance", "Kiss"]},
+                         "Auld Lang Syne", "Ball drop", "Noisemaker", "Goals", "Fresh start", "Hats", "Dance", "Kiss"],
+               "more": ["Firecracker", "Party hat", "Horn", "Glitter", "Sequins", "Hugs", "Wishes", "Hope", "Joy",
+                        "Friends", "Family", "Beginning", "Twelve", "Bubbles", "Times Square", "Planner", "Winter",
+                        "Snow", "Cake", "Punch", "Gold", "Silver", "Disco", "Fresh snow"]},
         "es": {"slug": "ano-nuevo", "card": "Sopa de letras de Año Nuevo",
                "title": "Sopa de letras de Año Nuevo para imprimir — Gratis, con solución y online",
                "description": "Sopa de letras de Año Nuevo y Nochevieja gratis para imprimir: {count} palabras como uvas, "
@@ -127,7 +142,10 @@ SEASONS = [
                        "antes o después de las uvas. Imprímela, con la solución en otra hoja (o guárdala en PDF), o juégala online.",
                "words": ["Nochevieja", "Año Nuevo", "Uvas", "Campanadas", "Medianoche", "Brindis", "Cava", "Petardos",
                          "Confeti", "Cotillón", "Propósitos", "Enero", "Calendario", "Fiesta", "Reloj", "Serpentinas",
-                         "Matasuegras", "Deseos", "Abrazos", "Baile", "Puerta del Sol", "Globos", "Gorros", "Bengalas"]},
+                         "Matasuegras", "Deseos", "Abrazos", "Baile", "Puerta del Sol", "Globos", "Gorros", "Bengalas"],
+               "more": ["Doce", "Lentejas", "Maleta", "Rojo", "Amigos", "Familia", "Cena", "Champán", "Burbujas",
+                        "Purpurina", "Antifaz", "Música", "Esperanza", "Alegría", "Felicidad", "Agenda", "Invierno",
+                        "Fin de año", "Cuenta atrás", "Velas", "Dorado", "Plateado", "Bailar", "Sorpresa"]},
         "de": {"slug": "silvester", "card": "Suchrätsel Silvester",
                "title": "Suchrätsel Silvester und Neujahr zum Ausdrucken — Kostenlos, mit Lösung und online",
                "description": "Ein kostenloses Suchrätsel zu Silvester und Neujahr: {count} Wörter wie Feuerwerk, Countdown und "
@@ -137,7 +155,11 @@ SEASONS = [
                "words": ["Silvester", "Neujahr", "Mitternacht", "Countdown", "Feuerwerk", "Raketen", "Sekt", "Anstoßen",
                          "Konfetti", "Luftschlangen", "Bleigießen", "Glücksbringer", "Kleeblatt", "Glücksschwein",
                          "Schornsteinfeger", "Vorsätze", "Januar", "Kalender", "Party", "Wunderkerze", "Berliner",
-                         "Raclette", "Fondue", "Dinner for One"]},
+                         "Raclette", "Fondue", "Dinner for One"],
+               "more": ["Böller", "Hufeisen", "Marienkäfer", "Fliegenpilz", "Glückspfennig", "Feier", "Freunde",
+                        "Familie", "Prost", "Gläser", "Champagner", "Luftballons", "Tanzen", "Musik", "Zwölf",
+                        "Neuanfang", "Wünsche", "Winter", "Schnee", "Partyhut", "Sternspritzer", "Glitzer",
+                        "Jahreswechsel", "Glück"]},
     }),
 ]
 
@@ -241,6 +263,7 @@ TEXT = {
                       "Print it, play it online or check the solution.",
         "words_heading": "Words to find",
         "play": "Play it online",
+        "shuffle": "Another puzzle",
         "print": "Print",
         "solution": "Show the solution",
         "hide_solution": "Hide the solution",
@@ -368,6 +391,7 @@ TEXT = {
                       "vertical y diagonal. Imprímela, juégala online o mira la solución.",
         "words_heading": "Palabras que buscar",
         "play": "Jugar online",
+        "shuffle": "Otra sopa",
         "print": "Imprimir",
         "solution": "Ver la solución",
         "hide_solution": "Ocultar la solución",
@@ -496,6 +520,7 @@ TEXT = {
                       "und diagonal. Drucke es aus, spiele es online oder sieh dir die Lösung an.",
         "words_heading": "Gesuchte Wörter",
         "play": "Online spielen",
+        "shuffle": "Neues Rätsel",
         "print": "Drucken",
         "solution": "Lösung zeigen",
         "hide_solution": "Lösung verbergen",
@@ -786,6 +811,17 @@ def board_html(lang, board):
 </div>"""
 
 
+SHUFFLE_SCRIPTS = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/shuffle.js"></script>']
+
+
+def shuffle_html(lang, board, config):
+    """The page's board, which /shuffle.js gives an «Another puzzle» button (and replaces with a link's ?seed=…)."""
+    config = {"lang": lang, "label": TEXT[lang]["shuffle"], "labels": labels(lang), **config}
+    return f"""<div id="shuffle" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+{indent(board_html(lang, board), 2)}
+</div>"""
+
+
 def promo_html(lang):
     t = TEXT[lang]
     return f"""<section class="promo">
@@ -853,7 +889,7 @@ def build_topics(boards):
   <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
   <h1>{esc(h1)}</h1>
   <p class="lead">{t["topic_lead"].format(**fields)}</p>
-{indent(board_html(lang, board), 2)}
+{indent(shuffle_html(lang, board, {"category": category, "options": TOPIC_URL_OPTIONS}), 2)}
 </div>
 
 {promo_html(lang)}
@@ -863,7 +899,7 @@ def build_topics(boards):
 {indent(topic_cards(lang, boards, skip=category), 2)}
 </section>"""
             write(paths[lang], page(lang, paths, head(lang, paths, title, description, data=data,
-                                                       scripts=['<script src="/wordsearch.js" defer></script>']), main))
+                                                       scripts=SHUFFLE_SCRIPTS), main))
             pages.append(paths)
     return pages
 
@@ -883,7 +919,8 @@ def build_seasons(boards):
   <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
   <h1>{esc(text["card"])}</h1>
   <p class="lead">{text["lead"].format(**fields)}</p>
-{indent(board_html(lang, board), 2)}
+{indent(shuffle_html(lang, board, {"words": text["words"] + text["more"], "count": len(text["words"]),
+                                    "title": board["title"]}), 2)}
 </div>
 
 {promo_html(lang)}
@@ -893,7 +930,7 @@ def build_seasons(boards):
 {indent(topic_cards(lang, boards, skip=season), 2)}
 </section>"""
             write(paths[lang], page(lang, paths, head(lang, paths, text["title"], text["description"].format(**fields),
-                                                       data=data, scripts=['<script src="/wordsearch.js" defer></script>']),
+                                                       data=data, scripts=SHUFFLE_SCRIPTS),
                                     main))
         pages.append(paths)
     return pages
