@@ -107,6 +107,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/daily-word-search/"/>
   </url>
   <url>
+    <loc>https://sglora.com/word-search/christmas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/navidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/weihnachten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/christmas/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/navidad/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/navidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/weihnachten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/christmas/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/weihnachten/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/navidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/weihnachten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/christmas/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/new-year/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/new-year/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ano-nuevo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/silvester/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/new-year/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/ano-nuevo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/new-year/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ano-nuevo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/silvester/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/new-year/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/silvester/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/new-year/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/ano-nuevo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/silvester/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/new-year/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/word-search/animals/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/animals/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/animales/"/>

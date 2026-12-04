@@ -232,6 +232,7 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .topic-card:hover { box-shadow: inset 0 0 0 2px var(--accent); }
 .topic-card span { color: var(--muted); font-size: 14px; }
 .topic-card.daily { box-shadow: inset 0 0 0 2px var(--accent-2); }
+.topic-card.season { box-shadow: inset 0 0 0 2px #e5484d; }
 
 .promo { background: var(--panel); border-radius: var(--radius); padding: 24px; margin: 24px 0; }
 .promo h2 { margin-bottom: 8px; }

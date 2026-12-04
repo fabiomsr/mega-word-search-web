@@ -17,6 +17,7 @@ python3 tools/build-pages.py
 import html
 import json
 import subprocess
+from urllib.parse import quote
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -75,6 +76,70 @@ GIANT_SEED = 2026
 GIANT_PLAY_SEED = 8080
 GIANT_PATH = {"en": "/giant-word-search/", "es": "/es/sopa-de-letras-gigante/", "de": "/de/riesiges-suchraetsel/"}
 TOPIC_URL_OPTIONS = "size=20&words=normal&shapes=hvd&board=letters"  # tools/topic-boards.mjs's TOPIC_CUSTOM
+
+# The seasonal word searches: boards of their own words (not a category of the game), made as the word search maker
+# makes them, so their «play» link carries the words (w=…).
+SEASONS = [
+    ("christmas", 1225, {
+        "en": {"slug": "christmas", "card": "Christmas word search",
+               "title": "Christmas Word Search Free Printable — with Answer Key, or Play Online",
+               "description": "A free Christmas word search to print: {count} words like Santa, reindeer and gingerbread "
+                              "hidden in a {size}×{size} grid, with its answer key. Print it, save it as a PDF or play it online.",
+               "lead": "Find the {count} Christmas words hidden across, down and diagonally. Print it for the kids, the class "
+                       "or the family table, with its solution on a second page (or save it as a PDF), or play it online.",
+               "words": ["Santa", "Reindeer", "Rudolph", "Snowman", "Sleigh", "Elves", "Presents", "Stocking", "Candy cane",
+                         "Mistletoe", "Holly", "Wreath", "Tinsel", "Ornament", "Chimney", "Gingerbread", "Carols", "Star",
+                         "Angel", "Bells", "Snowflake", "Cookies", "North Pole", "Eggnog"]},
+        "es": {"slug": "navidad", "card": "Sopa de letras de Navidad",
+               "title": "Sopa de letras de Navidad para imprimir — Gratis, con solución y online",
+               "description": "Sopa de letras de Navidad gratis para imprimir: {count} palabras como belén, turrón y villancico "
+                              "escondidas en una cuadrícula de {size}×{size}, con su solución. Imprímela, guárdala en PDF o juégala online.",
+               "lead": "Encuentra las {count} palabras navideñas escondidas en horizontal, vertical y diagonal. Imprímela para "
+                       "los niños, la clase o la sobremesa, con la solución en otra hoja (o guárdala en PDF), o juégala online.",
+               "words": ["Belén", "Reyes Magos", "Papá Noel", "Villancico", "Turrón", "Polvorón", "Mazapán", "Roscón",
+                         "Estrella", "Ángel", "Pastor", "Camello", "Regalos", "Árbol", "Espumillón", "Campanas", "Nochebuena",
+                         "Zambomba", "Nieve", "Reno", "Trineo", "Duende", "Vela", "Guirnalda"]},
+        "de": {"slug": "weihnachten", "card": "Suchrätsel Weihnachten",
+               "title": "Suchrätsel Weihnachten zum Ausdrucken — Kostenlos, mit Lösung und online",
+               "description": "Ein kostenloses Weihnachts-Suchrätsel zum Ausdrucken: {count} Wörter wie Lebkuchen, Krippe und "
+                              "Christkind in einem {size}×{size}-Gitter, mit Lösung. Ausdrucken, als PDF speichern oder online spielen.",
+               "lead": "Finde die {count} Weihnachtswörter waagerecht, senkrecht und diagonal. Drucke es für die Kinder, die "
+                       "Klasse oder die Familie aus, mit der Lösung auf einer zweiten Seite (oder speichere es als PDF), oder spiel es online.",
+               "words": ["Tannenbaum", "Lebkuchen", "Stollen", "Plätzchen", "Adventskranz", "Kerze", "Stern", "Engel",
+                         "Krippe", "Geschenke", "Nikolaus", "Christkind", "Rentier", "Schlitten", "Schneemann", "Glocke",
+                         "Lametta", "Glühwein", "Zimt", "Kugel", "Wichtel", "Advent", "Bescherung", "Krampus"]},
+    }),
+    ("new-year", 2027, {
+        "en": {"slug": "new-year", "card": "New Year word search",
+               "title": "New Year Word Search Free Printable — with Answer Key, or Play Online",
+               "description": "A free New Year's word search to print: {count} words like countdown, fireworks and resolution "
+                              "hidden in a {size}×{size} grid, with its answer key. For kids and adults: print it or play it online.",
+               "lead": "Find the {count} New Year's Eve words hidden across, down and diagonally, before or after midnight. "
+                       "Print it, with its solution on a second page (or save it as a PDF), or play it online.",
+               "words": ["Midnight", "Countdown", "Fireworks", "Confetti", "Champagne", "Resolution", "Party", "Celebrate",
+                         "January", "Calendar", "Toast", "Cheers", "Balloons", "Clock", "Sparkler", "Streamers",
+                         "Auld Lang Syne", "Ball drop", "Noisemaker", "Goals", "Fresh start", "Hats", "Dance", "Kiss"]},
+        "es": {"slug": "ano-nuevo", "card": "Sopa de letras de Año Nuevo",
+               "title": "Sopa de letras de Año Nuevo para imprimir — Gratis, con solución y online",
+               "description": "Sopa de letras de Año Nuevo y Nochevieja gratis para imprimir: {count} palabras como uvas, "
+                              "campanadas y brindis en una cuadrícula de {size}×{size}, con su solución. Para niños y mayores: imprímela o juégala online.",
+               "lead": "Encuentra las {count} palabras de Nochevieja y Año Nuevo escondidas en horizontal, vertical y diagonal, "
+                       "antes o después de las uvas. Imprímela, con la solución en otra hoja (o guárdala en PDF), o juégala online.",
+               "words": ["Nochevieja", "Año Nuevo", "Uvas", "Campanadas", "Medianoche", "Brindis", "Cava", "Petardos",
+                         "Confeti", "Cotillón", "Propósitos", "Enero", "Calendario", "Fiesta", "Reloj", "Serpentinas",
+                         "Matasuegras", "Deseos", "Abrazos", "Baile", "Puerta del Sol", "Globos", "Gorros", "Bengalas"]},
+        "de": {"slug": "silvester", "card": "Suchrätsel Silvester",
+               "title": "Suchrätsel Silvester und Neujahr zum Ausdrucken — Kostenlos, mit Lösung und online",
+               "description": "Ein kostenloses Suchrätsel zu Silvester und Neujahr: {count} Wörter wie Feuerwerk, Countdown und "
+                              "Glücksschwein in einem {size}×{size}-Gitter, mit Lösung. Für Kinder und Erwachsene: ausdrucken oder online spielen.",
+               "lead": "Finde die {count} Wörter zu Silvester und Neujahr waagerecht, senkrecht und diagonal, vor oder nach "
+                       "Mitternacht. Drucke es aus, mit der Lösung auf einer zweiten Seite (oder speichere es als PDF), oder spiel es online.",
+               "words": ["Silvester", "Neujahr", "Mitternacht", "Countdown", "Feuerwerk", "Raketen", "Sekt", "Anstoßen",
+                         "Konfetti", "Luftschlangen", "Bleigießen", "Glücksbringer", "Kleeblatt", "Glücksschwein",
+                         "Schornsteinfeger", "Vorsätze", "Januar", "Kalender", "Party", "Wunderkerze", "Berliner",
+                         "Raclette", "Fondue", "Dinner for One"]},
+    }),
+]
 
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
 MAKER_PATH = {"en": "/word-search-maker/", "es": "/es/crear-sopa-de-letras/", "de": "/de/suchraetsel-erstellen/"}
@@ -654,13 +719,18 @@ def generate_boards():
     """The topic boards, from play/js/core.js: {(lang, category): board}."""
     arguments = [f"{lang}:{category}:{seed}" for category, seed, _ in TOPICS for lang in LANGS]
     arguments += [f"{lang}:-:{GIANT_SEED}:{GIANT_SIZE}" for lang in LANGS]
+    keys = [(lang, category) for category, _, _ in TOPICS for lang in LANGS] + [(lang, "giant") for lang in LANGS]
+    for season, seed, texts in SEASONS:
+        for lang in LANGS:
+            arguments.append(json.dumps({"language": lang, "seed": seed, "size": TOPIC_SIZE,
+                                         "title": texts[lang]["card"], "words": texts[lang]["words"]}))  # ASCII: jsc misreads UTF-8 arguments
+            keys.append((lang, season))
     output = subprocess.run([JSC, "-m", "tools/topic-boards.mjs", "--", *arguments],
                             cwd=ROOT, check=True, capture_output=True, text=True).stdout
-    boards = {(board["language"], "giant" if board["category"] == "-" else board["category"]): board
-              for board in json.loads(output)}
+    boards = dict(zip(keys, json.loads(output)))
     for board in boards.values():
         if len(board["words"]) != board["wanted"]:
-            raise SystemExit(f"{board['language']}/{board['category']}: only {len(board['words'])} of "
+            raise SystemExit(f"{board['language']}/{board['category']}/{board['seed']}: only {len(board['words'])} of "
                              f"{board['wanted']} words placed; pick another seed")
     return boards
 
@@ -687,9 +757,14 @@ def board_html(lang, board):
     side = board["size"]
     rows = "\n".join("".join(cells[r * side:(r + 1) * side]) for r in range(len(board["rows"])))
     words = "\n".join(f'<li data-s="{i % 6}">{esc(word["text"])}</li>' for i, word in enumerate(board["words"]))
-    options = TOPIC_URL_OPTIONS.replace("size=20", f"size={side}").replace("&", "&amp;")
-    cats = f"&amp;cats={board['category']}" if board["category"] != "-" else ""
-    play = f"/play/?seed={board['seed']}&amp;lang={lang}&amp;{options}{cats}"
+    if "own" in board:
+        # Own words, as the word search maker's links carry them.
+        play = (f"/play/?seed={board['seed']}&amp;size={side}&amp;shapes=hvd&amp;w={quote(','.join(board['own']), safe=',')}"
+                f"&amp;title={quote(board['title'])}&amp;lang={lang}")
+    else:
+        options = TOPIC_URL_OPTIONS.replace("size=20", f"size={side}").replace("&", "&amp;")
+        cats = f"&amp;cats={board['category']}" if board["category"] != "-" else ""
+        play = f"/play/?seed={board['seed']}&amp;lang={lang}&amp;{options}{cats}"
     return f"""<div class="ws">
   <div class="buttons ws-actions">
     <a class="button play" href="{play}">{t["play"]}</a>
@@ -724,12 +799,18 @@ def promo_html(lang):
 
 
 def topic_cards(lang, boards, skip=None):
-    """Links to the daily word search and to every topic (but `skip`)."""
+    """Links to the daily word search, the seasonal ones, the maker, the giant one and every topic (but `skip`)."""
     t = TEXT[lang]
     cards = [f"""<a class="topic-card daily" href="{DAILY_PATH[lang]}">
   <strong>{t["daily_card"]}</strong>
   <span>{t["daily_card_text"]}</span>
 </a>"""] if skip != "daily" else []
+    for season, _, texts in SEASONS:
+        if season != skip:
+            cards.append(f"""<a class="topic-card season" href="{HUB_PATH[lang]}{texts[lang]["slug"]}/">
+  <strong>{esc(texts[lang]["card"])}</strong>
+  <span>{t["topic_card_text"].format(count=len(boards[(lang, season)]["words"]), size=TOPIC_SIZE)}</span>
+</a>""")
     if skip != "maker":
         cards.append(f"""<a class="topic-card maker" href="{MAKER_PATH[lang]}">
   <strong>{t["maker_card"]}</strong>
@@ -784,6 +865,37 @@ def build_topics(boards):
             write(paths[lang], page(lang, paths, head(lang, paths, title, description, data=data,
                                                        scripts=['<script src="/wordsearch.js" defer></script>']), main))
             pages.append(paths)
+    return pages
+
+
+def build_seasons(boards):
+    pages = []
+    for season, _, texts in SEASONS:
+        paths = {lang: f"{HUB_PATH[lang]}{texts[lang]['slug']}/" for lang in LANGS}
+        for lang in LANGS:
+            t = TEXT[lang]
+            text = texts[lang]
+            board = boards[(lang, season)]
+            fields = {"count": len(board["words"]), "size": TOPIC_SIZE}
+            data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
+                                      (text["card"], paths[lang])])
+            main = f"""<div class="ws-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{esc(text["card"])}</h1>
+  <p class="lead">{text["lead"].format(**fields)}</p>
+{indent(board_html(lang, board), 2)}
+</div>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip=season), 2)}
+</section>"""
+            write(paths[lang], page(lang, paths, head(lang, paths, text["title"], text["description"].format(**fields),
+                                                       data=data, scripts=['<script src="/wordsearch.js" defer></script>']),
+                                    main))
+        pages.append(paths)
     return pages
 
 
@@ -1033,9 +1145,11 @@ def main():
     build_daily(boards)
     build_maker(boards)
     build_giant(boards)
+    seasons = build_seasons(boards)
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *unique_topics], ["/play/", "/privacy.html"])
-    print(f"Home, {len(unique_topics)} topics, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *unique_topics],
+                  ["/play/", "/privacy.html"])
+    print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")
 
 
