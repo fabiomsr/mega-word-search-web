@@ -544,13 +544,85 @@ function frequentLetter(random, language) {
   return letters[Math.min(low, letters.length - 1)];
 }
 
+// Letters with the frequencies of the language, or the board's own characters, evenly; then, if they spell a blocked
+// word by chance, some drawn again (see cleanBlocked).
 function fill(grid, alphabet, random, language) {
+  const next = () => (isInvented(alphabet) ? alphabet.characters[random.next(alphabet.characters.length)] : frequentLetter(random, language));
+  const filled = new Set();
   for (let row = 0; row < grid.height; row++) {
     for (let col = 0; col < grid.width; col++) {
       const cell = { row, col };
       if (grid.get(cell) !== EMPTY) continue;
-      grid.set(cell, isInvented(alphabet) ? alphabet.characters[random.next(alphabet.characters.length)] : frequentLetter(random, language));
+      grid.set(cell, next());
+      filled.add(row * grid.width + col);
     }
+  }
+  cleanBlocked(grid, (cell) => filled.has(cell.row * grid.width + cell.col), next);
+}
+
+// ---- Blocked words ----
+
+/**
+ * Words a board must not spell by chance with its random letters, in any language and any of the 8 directions, as
+ * the board writes them: the same list, in the same order, as the game's Model/BlockedWords.cs.
+ */
+export const BLOCKED_WORDS = [
+  // English
+  "ANAL", "ANUS", "BITCH", "BOOB", "BOOBS", "CLIT", "COCK", "CUM", "CUNT", "DICK", "DILDO", "FAG", "FUCK",
+  "HITLER", "ISIS", "JIZZ", "KKK", "NAZI", "NIGGA", "NIGGER", "PENIS", "PISS", "PORN", "PUSSY", "RAPE", "RAPIST",
+  "SEX", "SEXY", "SHIT", "SLUT", "TITS", "TWAT", "VAGINA", "WANK", "WHORE",
+  // Spanish
+  "CABRON", "CACA", "CULO", "FOLLAR", "JODER", "MARICA", "MARICON", "MIERDA", "PENE", "POLLA", "PUTA", "PUTO",
+  "SUDACA", "TETA", "TETAS", "VIOLAR", "VIOLADOR", "ZORRA",
+  // German
+  "ARSCH", "FICK", "FICKEN", "FOTZE", "HURE", "SCHEISSE",
+];
+
+// The words by their first letter, in the list's order (as the game's GroupBy).
+const BLOCKED_BY_FIRST = new Map();
+for (const word of BLOCKED_WORDS) {
+  if (!BLOCKED_BY_FIRST.has(word[0])) BLOCKED_BY_FIRST.set(word[0], []);
+  BLOCKED_BY_FIRST.get(word[0]).push(word);
+}
+const BLOCKED_PASSES = 50;
+
+/** The blocked words the grid spells, with their cells, in the game's order (cells, words, then steps). */
+export function findBlocked(grid) {
+  const hits = [];
+  for (let row = 0; row < grid.height; row++) {
+    for (let col = 0; col < grid.width; col++) {
+      const words = BLOCKED_BY_FIRST.get(grid.at(row, col));
+      if (!words) continue;
+      for (const word of words) {
+        for (const [, dr, dc] of STEPS) {
+          const lastRow = row + dr * (word.length - 1), lastCol = col + dc * (word.length - 1);
+          if (lastRow < 0 || lastRow >= grid.height || lastCol < 0 || lastCol >= grid.width) continue;
+          let spells = true;
+          for (let i = 1; i < word.length && spells; i++) spells = grid.at(row + dr * i, col + dc * i) === word[i];
+          if (spells) hits.push({ word, cells: Array.from({ length: word.length }, (_, i) => ({ row: row + dr * i, col: col + dc * i })) });
+        }
+      }
+    }
+  }
+  return hits;
+}
+
+/**
+ * Draws again, with letter(), a letter of each blocked word the grid spells until it spells none: the first of its
+ * cells that isRandom says is a random one. A grid that spells none is left as it is (and letter() is not called).
+ */
+function cleanBlocked(grid, isRandom, letter) {
+  for (let pass = 0; pass < BLOCKED_PASSES; pass++) {
+    let changed = false;
+    for (const { word, cells } of findBlocked(grid)) {
+      // Another word's new letter may have cleared this one already.
+      if (cells.some((cell, i) => grid.get(cell) !== word[i])) continue;
+      const cell = cells.find(isRandom);
+      if (!cell) continue;
+      grid.set(cell, letter());
+      changed = true;
+    }
+    if (!changed) return;
   }
 }
 
