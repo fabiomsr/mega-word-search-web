@@ -5,8 +5,13 @@
 // diagonal, 20×20 unless a size (40, 60, 80) follows the seed.
 // An argument in JSON, {"language", "seed", "size", "title", "words": [...]}, is a board of own words instead (the seasonal
 // pages), made as the word search maker and a shared link with w=… make it.
+// {"special": "few" | "symbols" | "emoji" | "numbers" | "letters", "language", "seed", "shapes": "hvd"…} is a special board
+// (a shared link's board=… and shapes=…; "letters" of every category, for the snakes), 20×20 with «normal» words; and
+// {"count": "few" | "numbers", "seed", "labels"} a count puzzle (count.js), as its markup.
+// JSON arguments go in ASCII (\u escapes): jsc misreads UTF-8 ones.
 import * as core from "../play/js/core.js";
 import * as own from "../play/js/own-words.js";
+import { countPuzzle, countMarkup } from "../count.js";
 
 export const TOPIC_CUSTOM = { size: 0, amount: 1, horizontal: true, vertical: true, diagonal: true };
 
@@ -24,9 +29,29 @@ function ownBoard({ language, seed, size, title, words }) {
   return { category: "own", seed, custom, puzzle: core.generate(own.ownSpec(custom, bank, seed), bank, seed) };
 }
 
+const SHAPE_LETTERS = [["h", "horizontal"], ["v", "vertical"], ["d", "diagonal"], ["r", "reversed"], ["o", "snakeOrthogonal"],
+                       ["s", "snake"]];
+let emoji = null;
+
+function specialBoard({ special, language, seed, shapes }) {
+  emoji ??= core.makeEmojiCatalog(JSON.parse(read("play/content/emoji.json")));
+  const bank = bankOf(language);
+  const custom = {
+    ...core.defaultCustom(), size: 0, amount: 1, board: special,
+    ...Object.fromEntries(SHAPE_LETTERS.map(([letter, field]) => [field, shapes.includes(letter)])),
+  };
+  return describe(language, special, seed, core.generate(core.customSpec(custom, bank, seed, emoji), bank, seed));
+}
+
 const boards = globalThis.arguments.map((argument) => {
   if (argument.startsWith("{")) {
-    const { category, seed, custom, puzzle } = ownBoard(JSON.parse(argument));
+    const options = JSON.parse(argument);
+    if (options.count) {
+      const puzzle = countPuzzle(options.count, options.seed);
+      return { category: "count", seed: options.seed, html: countMarkup(puzzle, options.labels) };
+    }
+    if (options.special) return specialBoard(options);
+    const { category, seed, custom, puzzle } = ownBoard(options);
     return describe(custom.own.lang, category, seed, puzzle, custom.own);
   }
   const [language, category, seedText, sizeText = "20"] = argument.split(":");

@@ -25,9 +25,14 @@
       key.appendChild(puzzle.querySelector(".ws-grid").cloneNode(true));
       puzzle.after(key);
     }
+    // Only this puzzle, should the page have more than one (the count puzzles).
+    document.body.classList.add("ws-printing");
+    puzzle.classList.add("ws-print");
     cleanup = function () {
       if (solved) puzzle.classList.add("solved");
       if (key) key.remove();
+      document.body.classList.remove("ws-printing");
+      puzzle.classList.remove("ws-print");
     };
     // Undone on afterprint (the copy is hidden on screen anyway, should a browser not send it).
     window.print();

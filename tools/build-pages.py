@@ -163,6 +163,152 @@ SEASONS = [
     }),
 ]
 
+# The special boards, one page each: a custom game of another kind of board (a shared link's board=…, shapes=…), 20×20
+# with «normal» words. "letters" with snake shapes takes words of every category.
+SPECIALS = [
+    # id, board, shapes, seed, {lang: texts}
+    ("few", "few", "hvd", 201, {
+        "en": {"slug": "three-letters", "card": "Three-letter word search",
+               "title": "Hard Word Search Printable — Only 3 Letters, with Answer Key",
+               "description": "A really hard word search: the whole {size}×{size} grid is made of just three letters, and so "
+                              "are the {count} words to find. Print it with its answer key or play it online.",
+               "lead": "The whole grid has only three letters, and so do the {count} words: every line looks like one of "
+                       "them. Find them across, down and diagonally. Print it, play it online or check the solution."},
+        "es": {"slug": "tres-letras", "card": "Sopa de letras de tres letras",
+               "title": "Sopa de letras difícil para imprimir — Solo 3 letras, con solución",
+               "description": "Una sopa de letras muy difícil: toda la cuadrícula de {size}×{size} tiene solo tres letras, y "
+                              "las {count} palabras que buscar también. Imprímela con su solución o juégala online.",
+               "lead": "Toda la sopa tiene solo tres letras, y las {count} palabras también: cualquier línea parece una de "
+                       "ellas. Búscalas en horizontal, vertical y diagonal. Imprímela, juégala online o mira la solución."},
+        "de": {"slug": "drei-buchstaben", "card": "Suchrätsel mit drei Buchstaben",
+               "title": "Schweres Suchrätsel zum Ausdrucken — Nur 3 Buchstaben, mit Lösung",
+               "description": "Ein richtig schweres Suchrätsel: Das ganze {size}×{size}-Gitter hat nur drei Buchstaben, und "
+                              "die {count} Wörter auch. Mit Lösung ausdrucken oder online spielen.",
+               "lead": "Das ganze Gitter hat nur drei Buchstaben, und die {count} Wörter auch: Jede Zeile sieht wie eins "
+                       "davon aus. Finde sie waagerecht, senkrecht und diagonal. Ausdrucken, online spielen oder die Lösung ansehen."},
+    }),
+    ("symbols", "symbols", "hvd", 202, {
+        "en": {"slug": "symbols", "card": "Symbol word search",
+               "title": "Symbol Search Printable — Find the Shapes, with Answer Key",
+               "description": "A word search without letters: find {count} rows of symbols in a {size}×{size} grid. A visual "
+                              "puzzle for kids and adults, to print with its answer key or play online.",
+               "lead": "No letters here: each «word» is a row of symbols. Find the {count} of them across, down and "
+                       "diagonally. Print it, play it online or check the solution."},
+        "es": {"slug": "simbolos", "card": "Sopa de símbolos",
+               "title": "Sopa de símbolos para imprimir — Busca las figuras, con solución",
+               "description": "Una sopa sin letras: encuentra {count} filas de símbolos en una cuadrícula de {size}×{size}. Un "
+                              "pasatiempo visual para niños y mayores, para imprimir con su solución o jugar online.",
+               "lead": "Aquí no hay letras: cada «palabra» es una fila de símbolos. Encuentra las {count} en horizontal, "
+                       "vertical y diagonal. Imprímela, juégala online o mira la solución."},
+        "de": {"slug": "symbole", "card": "Symbol-Suchrätsel",
+               "title": "Symbol-Suchrätsel zum Ausdrucken — Finde die Formen, mit Lösung",
+               "description": "Ein Suchrätsel ohne Buchstaben: Finde {count} Reihen von Symbolen in einem {size}×{size}-Gitter. "
+                              "Ein Bilderrätsel für Kinder und Erwachsene, mit Lösung zum Ausdrucken oder online.",
+               "lead": "Hier gibt es keine Buchstaben: Jedes „Wort“ ist eine Reihe von Symbolen. Finde alle {count} "
+                       "waagerecht, senkrecht und diagonal. Ausdrucken, online spielen oder die Lösung ansehen."},
+    }),
+    ("emoji", "emoji", "hvd", 203, {
+        "en": {"slug": "emoji", "card": "Emoji word search",
+               "title": "Emoji Word Search Printable — a Picture Puzzle with Answer Key",
+               "description": "A word search of emoji: find {count} rows of pictures in a {size}×{size} grid, great for kids "
+                              "who can't read yet. Print it in colour with its answer key or play it online.",
+               "lead": "Each «word» is a row of emoji: find the {count} of them across, down and diagonally. Print it in "
+                       "colour, play it online or check the solution."},
+        "es": {"slug": "emojis", "card": "Sopa de emojis",
+               "title": "Sopa de emojis para imprimir — Sopa de letras con dibujos, con solución",
+               "description": "Una sopa de letras de emojis: encuentra {count} filas de dibujos en una cuadrícula de "
+                              "{size}×{size}, ideal para niños que aún no leen. Imprímela en color con su solución o juégala online.",
+               "lead": "Cada «palabra» es una fila de emojis: encuentra las {count} en horizontal, vertical y diagonal. "
+                       "Imprímela en color, juégala online o mira la solución."},
+        "de": {"slug": "emojis", "card": "Emoji-Suchrätsel",
+               "title": "Emoji-Suchrätsel zum Ausdrucken — Bilderrätsel mit Lösung",
+               "description": "Ein Suchrätsel mit Emojis: Finde {count} Reihen von Bildern in einem {size}×{size}-Gitter, "
+                              "ideal für Kinder, die noch nicht lesen. Farbig mit Lösung ausdrucken oder online spielen.",
+               "lead": "Jedes „Wort“ ist eine Reihe von Emojis: Finde alle {count} waagerecht, senkrecht und diagonal. "
+                       "Farbig ausdrucken, online spielen oder die Lösung ansehen."},
+    }),
+    ("numbers", "numbers", "hvd", 204, {
+        "en": {"slug": "number-search", "card": "Number search",
+               "title": "Number Search Printable — Find the Numbers, with Answer Key",
+               "description": "A free number search: {count} numbers hidden in a {size}×{size} grid of digits, across, down "
+                              "and diagonally. Print it with its answer key or play it online.",
+               "lead": "Find the {count} numbers hidden in this grid of digits: across, down and diagonally. Print it, "
+                       "play it online or check the solution."},
+        "es": {"slug": "numeros", "card": "Sopa de números",
+               "title": "Sopa de números para imprimir — Busca los números, con solución",
+               "description": "Sopa de números gratis: {count} números escondidos en una cuadrícula de cifras de "
+                              "{size}×{size}, en horizontal, vertical y diagonal. Imprímela con su solución o juégala online.",
+               "lead": "Encuentra los {count} números escondidos en esta cuadrícula de cifras: en horizontal, vertical y "
+                       "diagonal. Imprímela, juégala online o mira la solución."},
+        "de": {"slug": "zahlen", "card": "Zahlensuchrätsel",
+               "title": "Zahlensuchrätsel zum Ausdrucken — Finde die Zahlen, mit Lösung",
+               "description": "Ein kostenloses Zahlensuchrätsel: {count} Zahlen in einem {size}×{size}-Gitter aus Ziffern, "
+                              "waagerecht, senkrecht und diagonal. Mit Lösung ausdrucken oder online spielen.",
+               "lead": "Finde die {count} Zahlen in diesem Gitter aus Ziffern: waagerecht, senkrecht und diagonal. "
+                       "Ausdrucken, online spielen oder die Lösung ansehen."},
+    }),
+    ("snake", "letters", "o", 205, {
+        "en": {"slug": "snake-word-search", "card": "Snake word search",
+               "title": "Snake Word Search Printable — Words that Turn Corners, with Answer Key",
+               "description": "A word search where the words bend: {count} words snake through a {size}×{size} grid, turning "
+                              "up, down, left and right. Print it with its answer key or play it online.",
+               "lead": "Here the words don't go in a straight line: they snake through the grid, turning corners up, "
+                       "down, left and right. Find the {count} of them. Print it, play it online or check the solution."},
+        "es": {"slug": "serpiente", "card": "Sopa de letras serpiente",
+               "title": "Sopa de letras serpiente para imprimir — Palabras que giran, con solución",
+               "description": "Una sopa de letras en la que las palabras tuercen: {count} palabras serpentean por una "
+                              "cuadrícula de {size}×{size}, girando arriba, abajo, a izquierda y derecha. Imprímela con su "
+                              "solución o juégala online.",
+               "lead": "Aquí las palabras no van en línea recta: serpentean por la sopa, girando arriba, abajo, a "
+                       "izquierda y derecha. Encuentra las {count}. Imprímela, juégala online o mira la solución."},
+        "de": {"slug": "schlangen", "card": "Schlangen-Suchrätsel",
+               "title": "Schlangen-Suchrätsel zum Ausdrucken — Wörter um die Ecke, mit Lösung",
+               "description": "Ein Suchrätsel, in dem die Wörter abbiegen: {count} Wörter schlängeln sich durch ein "
+                              "{size}×{size}-Gitter, nach oben, unten, links und rechts. Mit Lösung ausdrucken oder online spielen.",
+               "lead": "Hier laufen die Wörter nicht gerade: Sie schlängeln sich durchs Gitter und biegen nach oben, "
+                       "unten, links und rechts ab. Finde alle {count}. Ausdrucken, online spielen oder die Lösung ansehen."},
+    }),
+]
+# The emoji atlas's layout (play/content/emoji.json): a board's emoji are chars U+E000 + their place in it.
+_EMOJI = json.loads((ROOT / "play" / "content" / "emoji.json").read_text(encoding="utf-8"))
+EMOJI_LAYOUT = {"columns": _EMOJI["columns"],
+                "rows": -(-sum(len(theme["emoji"]) for theme in _EMOJI["themes"]) // _EMOJI["columns"])}
+
+# The count puzzles (count.js), as in the TikTok videos: a page with one of letters and one of numbers.
+COUNT_SEEDS = {"few": 1, "numbers": 1}
+COUNT = {
+    "en": {"slug": "how-many", "card": "How many can you find?", "card_text": "Count the times a word is there.",
+           "title": "How Many Can You Find? Count Word Search Puzzles, Printable with Answers",
+           "description": "Count puzzles like the ones on TikTok: how many times is the word on the board? Two 9×9 "
+                          "puzzles, one of three letters and one of numbers, to print with the answer or make another.",
+           "lead": "Not one word, but the same one again and again: count how many times it is on the board, in any of "
+                   "the eight directions, crossing and overlapping. Print them, check the answer or make another one.",
+           "question": {"few": "How many times is {word} there?", "numbers": "Find all {n}: {word}"},
+           "answer": "{word} is there {n} times.", "ways": "They count in all eight directions:", "another": "Another one"},
+    "es": {"slug": "cuantas-hay", "card": "¿Cuántas encuentras?", "card_text": "Cuenta las veces que está una palabra.",
+           "title": "¿Cuántas encuentras? Sopas de letras para contar, para imprimir con solución",
+           "description": "Sopas para contar como las de TikTok: ¿cuántas veces está la palabra en el tablero? Dos de 9×9, "
+                          "una de tres letras y otra de números, para imprimir con la respuesta o hacer otra.",
+           "lead": "No es una palabra, sino la misma una y otra vez: cuenta cuántas veces está en el tablero, en "
+                   "cualquiera de las ocho direcciones, cruzándose y montándose. Imprímelas, mira la respuesta o haz otra.",
+           "question": {"few": "¿Cuántas veces está {word}?", "numbers": "Encuentra las {n} veces que está {word}"},
+           "answer": "{word} está {n} veces.", "ways": "Cuentan en las ocho direcciones:", "another": "Otra"},
+    "de": {"slug": "wie-viele", "card": "Wie viele findest du?", "card_text": "Zähle, wie oft ein Wort vorkommt.",
+           "title": "Wie viele findest du? Zähl-Suchrätsel zum Ausdrucken, mit Lösung",
+           "description": "Zählrätsel wie auf TikTok: Wie oft steht das Wort im Gitter? Zwei 9×9-Rätsel, eins mit drei "
+                          "Buchstaben und eins mit Zahlen, mit Lösung zum Ausdrucken oder als neues Rätsel.",
+           "lead": "Nicht ein Wort, sondern immer dasselbe: Zähle, wie oft es im Gitter steht, in allen acht Richtungen, "
+                   "auch überkreuzt und überlappend. Ausdrucken, die Lösung ansehen oder ein neues machen.",
+           "question": {"few": "Wie oft steht {word} im Gitter?", "numbers": "Finde alle {n}: {word}"},
+           "answer": "{word} steht {n}-mal im Gitter.", "ways": "Es zählen alle acht Richtungen:", "another": "Ein neues"},
+}
+# The directory's sections (the hub page).
+SECTIONS = {
+    "en": ["Today and holidays", "Topics", "Giant and your own", "Special boards", "Count puzzles"],
+    "es": ["Del día y de fiestas", "Temas", "Gigantes y a tu medida", "Tableros especiales", "Para contar"],
+    "de": ["Heute und Feiertage", "Themen", "Riesig und eigene", "Besondere Gitter", "Zählrätsel"],
+}
+
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
 MAKER_PATH = {"en": "/word-search-maker/", "es": "/es/crear-sopa-de-letras/", "de": "/de/suchraetsel-erstellen/"}
 DAILY_PATH = {"en": "/daily-word-search/", "es": "/es/sopa-de-letras-del-dia/", "de": "/de/suchraetsel-des-tages/"}
@@ -269,9 +415,9 @@ TEXT = {
         "hide_solution": "Hide the solution",
         "hub_title": "Free Word Search Puzzles — Printable and Online | Mega Word Search",
         "hub_h1": "Free word search puzzles",
-        "hub_description": "Free word search puzzles to print or play online: animals, fruit, countries, sports and more, "
-                           "each with its solution. And a new word search every day.",
-        "hub_lead": "Pick a topic: each word search can be printed, played online or checked with its solution.",
+        "hub_description": "Free word search puzzles to print or play online, each with its answer key: topics, Christmas, a "
+                           "daily one, giant ones, emoji, numbers, symbols, snakes and count puzzles.",
+        "hub_lead": "Every word search here can be printed with its answer key, played online or made again with others.",
         "daily_card": "Daily word search",
         "daily_card_text": "A new puzzle every day.",
         "topic_card_text": "{count} words, {size}×{size}",
@@ -397,9 +543,9 @@ TEXT = {
         "hide_solution": "Ocultar la solución",
         "hub_title": "Sopas de letras gratis — Para imprimir y jugar online | Mega Word Search",
         "hub_h1": "Sopas de letras gratis",
-        "hub_description": "Sopas de letras gratis para imprimir o jugar online: animales, frutas, países, deportes y más, "
-                           "cada una con su solución. Y una sopa de letras nueva cada día.",
-        "hub_lead": "Elige un tema: cada sopa de letras se puede imprimir, jugar online o comprobar con su solución.",
+        "hub_description": "Sopas de letras gratis para imprimir o jugar online, todas con solución: por temas, de Navidad, "
+                           "la del día, gigantes, de emojis, de números, de símbolos, serpiente y para contar.",
+        "hub_lead": "Cada sopa de letras se puede imprimir con su solución, jugar online o hacer de nuevo con otras.",
         "daily_card": "Sopa de letras del día",
         "daily_card_text": "Una nueva cada día.",
         "topic_card_text": "{count} palabras, {size}×{size}",
@@ -526,9 +672,9 @@ TEXT = {
         "hide_solution": "Lösung verbergen",
         "hub_title": "Kostenlose Suchrätsel — Zum Ausdrucken und online | Mega Word Search",
         "hub_h1": "Kostenlose Suchrätsel",
-        "hub_description": "Kostenlose Suchrätsel zum Ausdrucken oder online Spielen: Tiere, Obst, Länder, Sport und mehr, "
-                           "jedes mit Lösung. Und jeden Tag ein neues Suchrätsel.",
-        "hub_lead": "Wähle ein Thema: Jedes Suchrätsel kannst du ausdrucken, online spielen oder mit der Lösung prüfen.",
+        "hub_description": "Kostenlose Suchrätsel zum Ausdrucken oder online Spielen, alle mit Lösung: nach Themen, zu "
+                           "Weihnachten, des Tages, riesige, mit Emojis, Zahlen, Symbolen, Schlangen und Zählrätsel.",
+        "hub_lead": "Jedes Suchrätsel kannst du mit Lösung ausdrucken, online spielen oder mit anderen neu machen.",
         "daily_card": "Suchrätsel des Tages",
         "daily_card_text": "Jeden Tag ein neues.",
         "topic_card_text": "{count} Wörter, {size}×{size}",
@@ -750,14 +896,48 @@ def generate_boards():
             arguments.append(json.dumps({"language": lang, "seed": seed, "size": TOPIC_SIZE,
                                          "title": texts[lang]["card"], "words": texts[lang]["words"]}))  # ASCII: jsc misreads UTF-8 arguments
             keys.append((lang, season))
+    for special, kind, shapes, seed, _ in SPECIALS:
+        for lang in LANGS:
+            arguments.append(json.dumps({"special": kind, "language": lang, "seed": seed, "shapes": shapes}))
+            keys.append((lang, special))
+    for kind, seed in COUNT_SEEDS.items():
+        for lang in LANGS:
+            arguments.append(json.dumps({"count": kind, "seed": seed, "labels": count_labels(lang)}))
+            keys.append((lang, f"count-{kind}"))
     output = subprocess.run([JSC, "-m", "tools/topic-boards.mjs", "--", *arguments],
                             cwd=ROOT, check=True, capture_output=True, text=True).stdout
     boards = dict(zip(keys, json.loads(output)))
+    for special, kind, shapes, _, _ in SPECIALS:
+        for lang in LANGS:
+            boards[(lang, special)].update(board=kind, shapes=shapes)
     for board in boards.values():
-        if len(board["words"]) != board["wanted"]:
+        if "words" in board and len(board["words"]) != board["wanted"]:
             raise SystemExit(f"{board['language']}/{board['category']}/{board['seed']}: only {len(board['words'])} of "
                              f"{board['wanted']} words placed; pick another seed")
     return boards
+
+
+def count_labels(lang):
+    """The texts of a count puzzle (count.js)."""
+    t, c = TEXT[lang], COUNT[lang]
+    return {"print": t["print"], "printSolution": t["print_solution"], "solutionTitle": t["solution_title"],
+            "solution": t["solution"], "hide": t["hide_solution"], "question": c["question"], "answer": c["answer"],
+            "ways": c["ways"]}
+
+
+def board_text(text):
+    """A board's text for HTML: its emoji (chars U+E000 + their place in the atlas) as pictures of it (as wsboard.js)."""
+    out = []
+    for ch in text:
+        index = ord(ch) - 0xE000
+        if not 0 <= index <= 0x18FF:
+            out.append(esc(ch))
+            continue
+        columns, rows = EMOJI_LAYOUT["columns"], EMOJI_LAYOUT["rows"]
+        x = round(index % columns / (columns - 1) * 100, 3)
+        y = round(index // columns / max(1, rows - 1) * 100, 3)
+        out.append(f'<i class="emo" style="background-position:{x:g}% {y:g}%;background-size:{columns * 100}% {rows * 100}%"></i>')
+    return "".join(out)
 
 
 def labels(lang):
@@ -778,14 +958,19 @@ def board_html(lang, board):
     for row, line in enumerate(board["rows"]):
         for col, letter in enumerate(line):
             mark = solution.get((row, col))
+            letter = board_text(letter)
             cells.append(f'<span data-s="{mark}">{letter}</span>' if mark is not None else f"<span>{letter}</span>")
     side = board["size"]
     rows = "\n".join("".join(cells[r * side:(r + 1) * side]) for r in range(len(board["rows"])))
-    words = "\n".join(f'<li data-s="{i % 6}">{esc(word["text"])}</li>' for i, word in enumerate(board["words"]))
+    words = "\n".join(f'<li data-s="{i % 6}">{board_text(word["text"])}</li>' for i, word in enumerate(board["words"]))
+    symbols = " sym" if board.get("board") == "symbols" else ""
     if "own" in board:
         # Own words, as the word search maker's links carry them.
         play = (f"/play/?seed={board['seed']}&amp;size={side}&amp;shapes=hvd&amp;w={quote(','.join(board['own']), safe=',')}"
                 f"&amp;title={quote(board['title'])}&amp;lang={lang}")
+    elif "board" in board:
+        play = (f"/play/?seed={board['seed']}&amp;lang={lang}&amp;size={side}&amp;words=normal&amp;shapes={board['shapes']}"
+                f"&amp;board={board['board']}")
     else:
         options = TOPIC_URL_OPTIONS.replace("size=20", f"size={side}").replace("&", "&amp;")
         cats = f"&amp;cats={board['category']}" if board["category"] != "-" else ""
@@ -798,12 +983,12 @@ def board_html(lang, board):
     <button class="button secondary" type="button" data-ws="solution" data-hide="{esc(t["hide_solution"])}">{t["solution"]}</button>
   </div>
   <div class="ws-board">
-    <div class="ws-grid" style="--n: {side}">
+    <div class="ws-grid{symbols}" style="--n: {side}">
 {indent(rows, 6)}
     </div>
     <div class="ws-list">
       <h2>{t["words_heading"]}</h2>
-      <ul class="ws-words">
+      <ul class="ws-words{symbols}">
 {indent(words, 8)}
       </ul>
     </div>
@@ -834,41 +1019,48 @@ def promo_html(lang):
 </section>"""
 
 
-def topic_cards(lang, boards, skip=None):
-    """Links to the daily word search, the seasonal ones, the maker, the giant one and every topic (but `skip`)."""
-    t = TEXT[lang]
-    cards = [f"""<a class="topic-card daily" href="{DAILY_PATH[lang]}">
-  <strong>{t["daily_card"]}</strong>
-  <span>{t["daily_card_text"]}</span>
-</a>"""] if skip != "daily" else []
-    for season, _, texts in SEASONS:
-        if season != skip:
-            cards.append(f"""<a class="topic-card season" href="{HUB_PATH[lang]}{texts[lang]["slug"]}/">
-  <strong>{esc(texts[lang]["card"])}</strong>
-  <span>{t["topic_card_text"].format(count=len(boards[(lang, season)]["words"]), size=TOPIC_SIZE)}</span>
-</a>""")
-    if skip != "maker":
-        cards.append(f"""<a class="topic-card maker" href="{MAKER_PATH[lang]}">
-  <strong>{t["maker_card"]}</strong>
-  <span>{t["maker_card_text"]}</span>
-</a>""")
-    if skip != "giant":
-        giant = boards[(lang, "giant")]
-        cards.append(f"""<a class="topic-card giant" href="{GIANT_PATH[lang]}">
-  <strong>{t["giant_card"]}</strong>
-  <span>{t["topic_card_text"].format(count=len(giant["words"]), size=giant["size"])}</span>
-</a>""")
-    for category, _, names in TOPICS:
-        if category == skip:
-            continue
-        slug, name = names[lang]
-        count = len(boards[(lang, category)]["words"])
-        title = t["topic_h1"].format(name=name)
-        cards.append(f"""<a class="topic-card" href="{HUB_PATH[lang]}{slug}/">
+def card(cls, href, title, text):
+    return f"""<a class="topic-card{" " + cls if cls else ""}" href="{href}">
   <strong>{esc(title)}</strong>
-  <span>{t["topic_card_text"].format(count=count, size=TOPIC_SIZE)}</span>
-</a>""")
+  <span>{esc(text)}</span>
+</a>"""
+
+
+def card_groups(lang, boards, skip=None):
+    """The links to every word search (but `skip`), in the directory's sections: today and holidays, topics, giant
+    and the maker, special boards and count puzzles."""
+    t = TEXT[lang]
+    words = lambda key: t["topic_card_text"].format(count=len(boards[(lang, key)]["words"]), size=boards[(lang, key)]["size"])
+    today = [card("daily", DAILY_PATH[lang], t["daily_card"], t["daily_card_text"])] if skip != "daily" else []
+    today += [card("season", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(season))
+              for season, _, texts in SEASONS if season != skip]
+    topics = [card("", f"{HUB_PATH[lang]}{names[lang][0]}/", t["topic_h1"].format(name=names[lang][1]), words(category))
+              for category, _, names in TOPICS if category != skip]
+    big = [card("giant", GIANT_PATH[lang], t["giant_card"], words("giant"))] if skip != "giant" else []
+    big += [card("maker", MAKER_PATH[lang], t["maker_card"], t["maker_card_text"])] if skip != "maker" else []
+    special = [card("special", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(key))
+               for key, _, _, _, texts in SPECIALS if key != skip]
+    count = ([card("count", f"{HUB_PATH[lang]}{COUNT[lang]['slug']}/", COUNT[lang]["card"], COUNT[lang]["card_text"])]
+             if skip != "count" else [])
+    return list(zip(SECTIONS[lang], [today, topics, big, special, count]))
+
+
+def topic_cards(lang, boards, skip=None):
+    """Links to every word search (but `skip`), all together."""
+    order = [0, 2, 3, 4, 1]  # the topics last: there are many of them
+    groups = card_groups(lang, boards, skip)
+    cards = [c for i in order for c in groups[i][1]]
     return '<div class="topics">\n' + indent("\n".join(cards), 2) + "\n</div>"
+
+
+def directory(lang, boards):
+    """Links to every word search, a section each."""
+    return "\n".join(f"""<section class="directory">
+  <h2>{esc(name)}</h2>
+  <div class="topics">
+{indent(chr(10).join(cards), 4)}
+  </div>
+</section>""" for name, cards in card_groups(lang, boards) if cards)
 
 
 def build_topics(boards):
@@ -889,7 +1081,7 @@ def build_topics(boards):
   <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
   <h1>{esc(h1)}</h1>
   <p class="lead">{t["topic_lead"].format(**fields)}</p>
-{indent(shuffle_html(lang, board, {"category": category, "options": TOPIC_URL_OPTIONS}), 2)}
+{indent(shuffle_html(lang, board, {"category": category}), 2)}
 </div>
 
 {promo_html(lang)}
@@ -936,6 +1128,64 @@ def build_seasons(boards):
     return pages
 
 
+def build_specials(boards):
+    pages = []
+    for key, kind, shapes, _, texts in SPECIALS:
+        paths = {lang: f"{HUB_PATH[lang]}{texts[lang]['slug']}/" for lang in LANGS}
+        for lang in LANGS:
+            t = TEXT[lang]
+            text = texts[lang]
+            board = boards[(lang, key)]
+            fields = {"count": len(board["words"]), "size": board["size"]}
+            data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
+                                      (text["card"], paths[lang])])
+            config = {"board": kind, "shapes": shapes, **({"emoji": EMOJI_LAYOUT} if kind == "emoji" else {})}
+            main = f"""<div class="ws-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{esc(text["card"])}</h1>
+  <p class="lead">{text["lead"].format(**fields)}</p>
+{indent(shuffle_html(lang, board, config), 2)}
+</div>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip=key), 2)}
+</section>"""
+            write(paths[lang], page(lang, paths, head(lang, paths, text["title"], text["description"].format(**fields),
+                                                       data=data, scripts=SHUFFLE_SCRIPTS), main))
+        pages.append(paths)
+    return pages
+
+
+def build_count(boards):
+    paths = {lang: f"{HUB_PATH[lang]}{COUNT[lang]['slug']}/" for lang in LANGS}
+    for lang in LANGS:
+        t, c = TEXT[lang], COUNT[lang]
+        data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]), (c["card"], paths[lang])])
+        puzzles = "\n".join(
+            f"""<div class="count-box" data-config="{esc(json.dumps({"kind": kind, "another": c["another"], "labels": count_labels(lang)}, ensure_ascii=False))}">
+{indent(boards[(lang, f"count-{kind}")]["html"].strip(), 2)}
+</div>""" for kind in COUNT_SEEDS)
+        main = f"""<div class="ws-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{esc(c["card"])}</h1>
+  <p class="lead">{c["lead"]}</p>
+{indent(puzzles, 2)}
+</div>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip="count"), 2)}
+</section>"""
+        scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/count-page.js"></script>']
+        write(paths[lang], page(lang, paths, head(lang, paths, c["title"], c["description"], data=data, scripts=scripts), main))
+    return paths
+
+
 def build_hubs(boards):
     for lang in LANGS:
         t = TEXT[lang]
@@ -943,7 +1193,7 @@ def build_hubs(boards):
         main = f"""<div class="ws-page">
   <h1>{t["hub_h1"]}</h1>
   <p class="lead">{t["hub_lead"]}</p>
-{indent(topic_cards(lang, boards), 2)}
+{indent(directory(lang, boards), 2)}
 </div>
 
 {promo_html(lang)}"""
@@ -1183,10 +1433,12 @@ def main():
     build_maker(boards)
     build_giant(boards)
     seasons = build_seasons(boards)
+    specials = build_specials(boards)
+    count = build_count(boards)
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *unique_topics],
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics],
                   ["/play/", "/privacy.html"])
-    print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
+    print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, {len(specials)} special, count, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")
 
 

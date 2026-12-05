@@ -149,6 +149,132 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/new-year/"/>
   </url>
   <url>
+    <loc>https://sglora.com/word-search/three-letters/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/three-letters/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/tres-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/drei-buchstaben/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/three-letters/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/tres-letras/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/three-letters/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/tres-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/drei-buchstaben/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/three-letters/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/drei-buchstaben/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/three-letters/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/tres-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/drei-buchstaben/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/three-letters/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/symbols/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/symbols/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/simbolos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/symbole/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/symbols/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/simbolos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/symbols/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/simbolos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/symbole/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/symbols/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/symbole/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/symbols/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/simbolos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/symbole/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/symbols/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/emoji/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/emoji/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/emojis/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/emojis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/emoji/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/emojis/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/emoji/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/emojis/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/emojis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/emoji/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/emojis/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/emoji/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/emojis/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/emojis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/emoji/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/number-search/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/number-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/numeros/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/zahlen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/number-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/numeros/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/number-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/numeros/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/zahlen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/number-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/zahlen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/number-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/numeros/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/zahlen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/number-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/snake-word-search/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/snake-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/serpiente/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/schlangen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/snake-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/serpiente/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/snake-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/serpiente/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/schlangen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/snake-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/schlangen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/snake-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/serpiente/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/schlangen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/snake-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/how-many/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/how-many/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/cuantas-hay/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/wie-viele/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/how-many/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/cuantas-hay/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/how-many/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/cuantas-hay/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/wie-viele/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/how-many/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/wie-viele/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/how-many/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/cuantas-hay/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/wie-viele/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/how-many/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/word-search/animals/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/animals/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/animales/"/>

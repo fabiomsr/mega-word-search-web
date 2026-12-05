@@ -1,6 +1,7 @@
 // «Another puzzle» on the topic and seasonal pages: a new board in the browser, with the web game's generator, beside
 // the page's own (the one search engines read, which stays as tools/build-pages.py wrote it).
-// A topic's board takes other words of its category (the game picks them by the seed, as a shared link does); a seasonal
+// A topic's board takes other words of its category (the game picks them by the seed, as a shared link does), a special
+// board is another of its kind (config.board, config.shapes: a shared link's board=…, shapes=…); a seasonal
 // one picks `count` of its longer list of own words, so its «play» link carries them (w=…).
 // The new board's seed goes in the page's link (?seed=…), which gives the same board again.
 import * as core from "/play/js/core.js";
@@ -10,16 +11,21 @@ import { boardMarkup } from "/wsboard.js";
 const box = document.getElementById("shuffle");
 const config = JSON.parse(box.getAttribute("data-config"));
 let bank = null;
+let emoji = null;
+const SHAPES = [["h", "horizontal"], ["v", "vertical"], ["d", "diagonal"], ["r", "reversed"], ["o", "snakeOrthogonal"], ["s", "snake"]];
 
 const newSeed = () => 100000 + Math.floor(Math.random() * 900000);
 
 async function topicBoard(seed) {
   bank ??= core.makeWordBank(await (await fetch(`/play/content/words-${config.lang}.json`)).json(), (name) => name);
-  const custom = { ...core.defaultCustom(), size: 0, amount: 1, horizontal: true, vertical: true, diagonal: true,
-                   categories: [config.category] };
+  if (config.board === "emoji") emoji ??= core.makeEmojiCatalog(await (await fetch("/play/content/emoji.json")).json());
+  const board = config.board || "letters", shapes = config.shapes || "hvd";
+  const custom = { ...core.defaultCustom(), size: 0, amount: 1, board, categories: config.category ? [config.category] : [],
+                   ...Object.fromEntries(SHAPES.map(([letter, field]) => [field, shapes.includes(letter)])) };
   return {
-    puzzle: core.generate(core.customSpec(custom, bank, seed, null), bank, seed),
-    play: `/play/?seed=${seed}&lang=${config.lang}&${config.options}&cats=${config.category}`,
+    puzzle: core.generate(core.customSpec(custom, bank, seed, emoji), bank, seed),
+    play: `/play/?seed=${seed}&lang=${config.lang}&size=20&words=normal&shapes=${shapes}&board=${board}`
+      + (config.category ? `&cats=${config.category}` : ""),
   };
 }
 
@@ -57,7 +63,7 @@ function addButton() {
 
 async function show(seed) {
   const { puzzle, play } = config.words ? ownBoard(seed) : await topicBoard(seed);
-  box.innerHTML = boardMarkup(puzzle, config.labels, play);
+  box.innerHTML = boardMarkup(puzzle, config.labels, play, "", config.emoji);
   addButton();
   history.replaceState(null, "", `${location.pathname}?seed=${seed}`);
 }
