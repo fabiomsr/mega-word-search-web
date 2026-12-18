@@ -421,3 +421,11 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws-version + .ws-version { break-before: page; }
   .ws-name { font-size: 14pt; margin: 0 0 12pt; padding-bottom: 4pt; border-bottom: 1pt solid #000; width: 60%; }
 }
+
+/* The word search solver (solver.js) */
+.solver textarea[name="grid"] { font-family: "Ubuntu Mono", ui-monospace, monospace; font-size: 18px; min-height: 220px; text-transform: uppercase; }
+.solver-summary { font-size: 20px; font-weight: 700; margin: 8px 0 16px; }
+.solver-note { color: var(--accent-2); }
+.solver-words li { display: block; }
+.solver-words small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+.solver-missing { color: var(--muted); padding-left: 20px; }

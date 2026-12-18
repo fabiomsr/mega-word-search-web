@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Search Solver — Paste Your Puzzle and Find Every Word, Free</title>
+  <meta name="description" content="Free word search solver: paste the grid and the word list and see every word marked, in all eight directions (backwards and diagonal too). No list? It finds the words it knows. Nothing is uploaded.">
+  <link rel="canonical" href="https://sglora.com/word-search-solver/">
+  <link rel="alternate" hreflang="en" href="https://sglora.com/word-search-solver/">
+  <link rel="alternate" hreflang="es" href="https://sglora.com/es/solucionador-sopa-de-letras/">
+  <link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-loeser/">
+  <link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-solver/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mega Word Search">
+  <meta property="og:title" content="Word Search Solver — Paste Your Puzzle and Find Every Word, Free">
+  <meta property="og:description" content="Free word search solver: paste the grid and the word list and see every word marked, in all eight directions (backwards and diagonal too). No list? It finds the words it knows. Nothing is uploaded.">
+  <meta property="og:url" content="https://sglora.com/word-search-solver/">
+  <meta property="og:image" content="https://sglora.com/img/feature-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script src="/lang.js"></script>
+  <script type="module" src="/solver.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mega Word Search",
+            "item": "https://sglora.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Word searches",
+            "item": "https://sglora.com/word-search/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Word search solver",
+            "item": "https://sglora.com/word-search-solver/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the word search solver work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste the grid with one row per line and write the words, separated by commas. It looks for each word from every letter in the eight straight directions, across, down, diagonally and backwards, and marks all the places it is."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I don't have the word list?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Leave the words empty: the solver looks for the words of the 50 topics of Mega Word Search (animals, food, countries…) that are four letters or longer, and shows the ones it finds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my puzzle uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything happens in your browser; the grid and the words never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it find words that bend or go round corners?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, only straight lines, like most word searches. Accents don't matter, and in Spanish the Ñ counts as a letter of its own."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Word search solver",
+        "url": "https://sglora.com/word-search-solver/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/img/icon.png" alt="">Mega Word Search</a>
+      <nav class="langs" aria-label="Language">
+        <a href="/es/solucionador-sopa-de-letras/" hreflang="es" data-set="es">ES</a>
+        <a href="/word-search-solver/" hreflang="en" data-set="en">EN</a>
+        <a href="/de/suchraetsel-loeser/" hreflang="de" data-set="de">DE</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="ws-page">
+        <nav class="crumbs"><a href="/">Mega Word Search</a> › <a href="/word-search/">Word searches</a></nav>
+        <h1>Word search solver</h1>
+        <p class="lead">Stuck on a word? Paste the grid and the words, and the solver marks where each one is: across, down, diagonally and backwards. It works in your browser and nothing is sent anywhere.</p>
+        <form id="solver" class="maker solver" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;example&quot;: {&quot;rows&quot;: [&quot;LAOKTIYBGTUFANHNHOEA&quot;, &quot;HHAOOTEPEVROSDOIUOMT&quot;, &quot;DAEWUTEHRIIMDEXAHATS&quot;, &quot;WECENFKACATGFFECLENH&quot;, &quot;LSDITPAHOSRFOTULOAEA&quot;, &quot;FPOOHICTFSAILOICOHLA&quot;, &quot;ONEIEGRDTRLYAMSOIEER&quot;, &quot;TULEEEVOICMUSTSETEID&quot;, &quot;ELELCOCGBAHTMWBEABDO&quot;, &quot;ETLIVNTOSUDHAUAETCTN&quot;, &quot;HIOZVWISTYTTEILHMCMN&quot;, &quot;YOIASRAOTSNTITREFUSR&quot;, &quot;SIORABISONUAEUTLTIOH&quot;, &quot;WRBDITCDMUEELROEHDAM&quot;, &quot;ELCSESTRPAINTWFEETHO&quot;, &quot;NMEAFWNBOVGTVNHLEUOL&quot;, &quot;SVTEIHROAWLRDREEYDSL&quot;, &quot;DNRAAAHIPNHUUHHMHDON&quot;, &quot;EDDEPLSYUNTARCTCPAIN&quot;, &quot;AEYSEETEESAHENTPOTYV&quot;], &quot;words&quot;: [&quot;Butterfly&quot;, &quot;Cheetah&quot;, &quot;Giraffe&quot;, &quot;Lizard&quot;, &quot;Pigeon&quot;, &quot;Whale&quot;, &quot;Goose&quot;, &quot;Bison&quot;, &quot;Llama&quot;, &quot;Crow&quot;, &quot;Wolf&quot;, &quot;Ant&quot;]}, &quot;noGrid&quot;: &quot;Paste the grid first: a row of letters per line.&quot;, &quot;uneven&quot;: &quot;The rows are not all the same length: check that no letter is missing.&quot;, &quot;found&quot;: &quot;Found {0} of {1} words.&quot;, &quot;foundKnown&quot;: &quot;{0} words found from the game&#x27;s topics.&quot;, &quot;foundHeading&quot;: &quot;Found&quot;, &quot;missingHeading&quot;: &quot;Not found&quot;, &quot;none&quot;: &quot;None&quot;, &quot;missingHint&quot;: &quot;Check the spelling, or that the grid has no typo: the solver looks in straight lines only.&quot;, &quot;where&quot;: &quot;row {0}, column {1} {2}&quot;}">
+          <label class="maker-field">
+            <span>The grid</span>
+            <textarea name="grid" rows="10" spellcheck="false" autocapitalize="characters" placeholder="C A T X
+      O W L D
+      D O G E"></textarea>
+            <small class="maker-hint">A row per line. Spaces or commas between the letters don&#x27;t matter.</small>
+          </label>
+          <label class="maker-field">
+            <span>The words to find</span>
+            <textarea name="words" rows="3" placeholder="cat, owl, dog"></textarea>
+            <small class="maker-hint">Separated by commas or one per line. Leave it empty to look for the words the game knows.</small>
+          </label>
+          <div class="buttons">
+            <button class="button" type="submit">Find the words</button>
+            <button class="button secondary" type="button" data-solver="example">Try an example</button>
+            <button class="button secondary" type="button" data-solver="clear">Clear</button>
+          </div>
+        </form>
+        <div id="solver-result" aria-live="polite"></div>
+      </div>
+
+      <section class="maker-info">
+        <h2>Frequently asked questions</h2>
+        <h3>How does the word search solver work?</h3>
+        <p>Paste the grid with one row per line and write the words, separated by commas. It looks for each word from every letter in the eight straight directions, across, down, diagonally and backwards, and marks all the places it is.</p>
+        <h3>What if I don&#x27;t have the word list?</h3>
+        <p>Leave the words empty: the solver looks for the words of the 50 topics of Mega Word Search (animals, food, countries…) that are four letters or longer, and shows the ones it finds.</p>
+        <h3>Is my puzzle uploaded anywhere?</h3>
+        <p>No. Everything happens in your browser; the grid and the words never leave your device.</p>
+        <h3>Does it find words that bend or go round corners?</h3>
+        <p>No, only straight lines, like most word searches. Accents don&#x27;t matter, and in Spanish the Ñ counts as a letter of its own.</p>
+      </section>
+
+      <section class="promo">
+        <h2>Want a bigger challenge?</h2>
+        <p>Mega Word Search has boards up to 80×80, bigger than the screen: drag and zoom them like a map. Words that snake around corners, emoji boards and 105 Wordittos to collect. Free and with no ads.</p>
+        <div class="buttons">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.sglora.megawordsearch">Get it on Google Play</a>
+          <a class="button" href="https://apps.apple.com/app/id6826357808">Download on the App Store</a>
+        </div>
+      </section>
+
+      <section class="more">
+        <h2>More word searches</h2>
+        <div class="topics">
+          <a class="topic-card daily" href="/daily-word-search/">
+            <strong>Daily word search</strong>
+            <span>A new puzzle every day.</span>
+          </a>
+          <a class="topic-card season" href="/word-search/christmas/">
+            <strong>Christmas word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/new-year/">
+            <strong>New Year word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card giant" href="/giant-word-search/">
+            <strong>Giant word search</strong>
+            <span>50 words, 60×60</span>
+          </a>
+          <a class="topic-card maker" href="/word-search-maker/">
+            <strong>Make your own word search</strong>
+            <span>With your words, from small to giant.</span>
+          </a>
+          <a class="topic-card special" href="/word-search/three-letters/">
+            <strong>Three-letter word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/symbols/">
+            <strong>Symbol word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/emoji/">
+            <strong>Emoji word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/number-search/">
+            <strong>Number search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/snake-word-search/">
+            <strong>Snake word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card count" href="/word-search/how-many/">
+            <strong>How many can you find?</strong>
+            <span>Count the times a word is there.</span>
+          </a>
+          <a class="topic-card" href="/word-search/animals/">
+            <strong>Animals word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/fruit/">
+            <strong>Fruit word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/vegetables/">
+            <strong>Vegetables word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/colors/">
+            <strong>Colors word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/countries/">
+            <strong>Countries word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/cities/">
+            <strong>Cities word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/jobs/">
+            <strong>Jobs word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/sports/">
+            <strong>Sports word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/musical-instruments/">
+            <strong>Musical instruments word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/clothes/">
+            <strong>Clothes word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/food/">
+            <strong>Food word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/drinks/">
+            <strong>Drinks word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Fabio Santana</span>
+      <span>
+        <a href="/">Home</a> ·
+        <a href="/blog/">Blog</a> ·
+        <a href="/privacy.html?lang=en">Privacy policy</a>
+        · <a href="mailto:contact@sglora.com">contact@sglora.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

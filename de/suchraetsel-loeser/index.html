@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suchrätsel-Löser — Rätsel einfügen und alle Wörter finden, kostenlos</title>
+  <meta name="description" content="Kostenloser Suchrätsel-Löser: Füge das Gitter und die Wortliste ein und sieh jedes Wort markiert, in allen acht Richtungen (auch rückwärts und diagonal). Keine Liste? Er sucht die Wörter, die er kennt. Es wird nichts hochgeladen.">
+  <link rel="canonical" href="https://sglora.com/de/suchraetsel-loeser/">
+  <link rel="alternate" hreflang="en" href="https://sglora.com/word-search-solver/">
+  <link rel="alternate" hreflang="es" href="https://sglora.com/es/solucionador-sopa-de-letras/">
+  <link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-loeser/">
+  <link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-solver/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mega Word Search">
+  <meta property="og:title" content="Suchrätsel-Löser — Rätsel einfügen und alle Wörter finden, kostenlos">
+  <meta property="og:description" content="Kostenloser Suchrätsel-Löser: Füge das Gitter und die Wortliste ein und sieh jedes Wort markiert, in allen acht Richtungen (auch rückwärts und diagonal). Keine Liste? Er sucht die Wörter, die er kennt. Es wird nichts hochgeladen.">
+  <meta property="og:url" content="https://sglora.com/de/suchraetsel-loeser/">
+  <meta property="og:image" content="https://sglora.com/img/feature-de.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script src="/lang.js"></script>
+  <script type="module" src="/solver.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mega Word Search",
+            "item": "https://sglora.com/de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Suchrätsel",
+            "item": "https://sglora.com/de/suchraetsel/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Suchrätsel-Löser",
+            "item": "https://sglora.com/de/suchraetsel-loeser/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Wie funktioniert der Suchrätsel-Löser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Füge das Gitter mit einer Reihe pro Zeile ein und schreibe die Wörter mit Kommas getrennt. Er sucht jedes Wort von jedem Buchstaben aus in den acht geraden Richtungen, waagerecht, senkrecht, diagonal und rückwärts, und markiert alle Stellen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Und wenn ich die Wortliste nicht habe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lass die Wörter leer: Der Löser sucht die Wörter der 50 Themen von Mega Word Search (Tiere, Essen, Länder…) mit vier oder mehr Buchstaben und zeigt die gefundenen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wird mein Rätsel irgendwo hochgeladen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nein. Alles passiert in deinem Browser; Gitter und Wörter verlassen dein Gerät nicht."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Findet er Wörter, die um die Ecke gehen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nein, nur gerade Linien, wie in den meisten Suchrätseln. Ä, Ö und Ü dürfen im Gitter als ein Buchstabe stehen oder als AE, OE und UE."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Suchrätsel-Löser",
+        "url": "https://sglora.com/de/suchraetsel-loeser/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "de",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/de/"><img src="/img/icon.png" alt="">Mega Word Search</a>
+      <nav class="langs" aria-label="Language">
+        <a href="/es/solucionador-sopa-de-letras/" hreflang="es" data-set="es">ES</a>
+        <a href="/word-search-solver/" hreflang="en" data-set="en">EN</a>
+        <a href="/de/suchraetsel-loeser/" hreflang="de" data-set="de">DE</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="ws-page">
+        <nav class="crumbs"><a href="/de/">Mega Word Search</a> › <a href="/de/suchraetsel/">Suchrätsel</a></nav>
+        <h1>Suchrätsel-Löser</h1>
+        <p class="lead">Hängst du an einem Wort fest? Füge das Gitter und die Wörter ein, und der Löser markiert, wo jedes steht: waagerecht, senkrecht, diagonal und rückwärts. Er läuft in deinem Browser, es wird nichts gesendet.</p>
+        <form id="solver" class="maker solver" data-config="{&quot;lang&quot;: &quot;de&quot;, &quot;example&quot;: {&quot;rows&quot;: [&quot;ZHNHZMESPUGWENEHSEOD&quot;, &quot;EGUSOAWWXSSRSNUHLNRP&quot;, &quot;ERWKWEGONADIDECREDTN&quot;, &quot;RSNEFEZDRAURHAIGRNUN&quot;, &quot;ESCHAFOGEETELHIRGHWJ&quot;, &quot;STEAMECEIOAVNLSNOEOC&quot;, &quot;EEIDLAHINRSTRAHEFRLN&quot;, &quot;ENIOKSRDKENOTRLRJCFR&quot;, &quot;TUNDRAEIEHUNLWNMASRE&quot;, &quot;EHNGELEEVRCMGANTGEER&quot;, &quot;UEUECCCSTEMMKENZUURE&quot;, &quot;NLVERAHUDNGNENCEAITR&quot;, &quot;SVORHAESWNERLTMCRGIW&quot;, &quot;SRTHANREEAIREDECTDRT&quot;, &quot;RRNAMEISEGPINGUINNEG&quot;, &quot;NNRSSMDZINUFMGEBEUHE&quot;, &quot;DUGETLCAETNUFSRIANEE&quot;, &quot;TRAGEESOAZZCBNVADEGS&quot;, &quot;UAVEREIHSLDHHHEHAURU&quot;, &quot;AHNNTIKTCCTSGTUSIEUH&quot;], &quot;words&quot;: [&quot;Eidechse&quot;, &quot;Pinguin&quot;, &quot;Hamster&quot;, &quot;Krähe&quot;, &quot;Ameise&quot;, &quot;Jaguar&quot;, &quot;Schaf&quot;, &quot;Lachs&quot;, &quot;Fuchs&quot;, &quot;Bär&quot;, &quot;Wolf&quot;, &quot;Reh&quot;]}, &quot;noGrid&quot;: &quot;Füge zuerst das Gitter ein: eine Buchstabenreihe pro Zeile.&quot;, &quot;uneven&quot;: &quot;Die Reihen sind nicht gleich lang: Prüfe, ob ein Buchstabe fehlt.&quot;, &quot;found&quot;: &quot;{0} von {1} Wörtern gefunden.&quot;, &quot;foundKnown&quot;: &quot;{0} Wörter aus den Themen des Spiels gefunden.&quot;, &quot;foundHeading&quot;: &quot;Gefunden&quot;, &quot;missingHeading&quot;: &quot;Nicht gefunden&quot;, &quot;none&quot;: &quot;Keine&quot;, &quot;missingHint&quot;: &quot;Prüfe die Schreibweise oder ob das Gitter einen Tippfehler hat: Der Löser sucht nur in geraden Linien.&quot;, &quot;where&quot;: &quot;Reihe {0}, Spalte {1} {2}&quot;}">
+          <label class="maker-field">
+            <span>Das Gitter</span>
+            <textarea name="grid" rows="10" spellcheck="false" autocapitalize="characters" placeholder="H U N D
+      K A T Z
+      M A U S"></textarea>
+            <small class="maker-hint">Eine Zeile pro Reihe. Leerzeichen oder Kommas zwischen den Buchstaben sind egal.</small>
+          </label>
+          <label class="maker-field">
+            <span>Die gesuchten Wörter</span>
+            <textarea name="words" rows="3" placeholder="Hund, Maus"></textarea>
+            <small class="maker-hint">Mit Kommas getrennt oder eins pro Zeile. Leer lassen, um die Wörter zu suchen, die das Spiel kennt.</small>
+          </label>
+          <div class="buttons">
+            <button class="button" type="submit">Wörter finden</button>
+            <button class="button secondary" type="button" data-solver="example">Beispiel ausprobieren</button>
+            <button class="button secondary" type="button" data-solver="clear">Leeren</button>
+          </div>
+        </form>
+        <div id="solver-result" aria-live="polite"></div>
+      </div>
+
+      <section class="maker-info">
+        <h2>Häufige Fragen</h2>
+        <h3>Wie funktioniert der Suchrätsel-Löser?</h3>
+        <p>Füge das Gitter mit einer Reihe pro Zeile ein und schreibe die Wörter mit Kommas getrennt. Er sucht jedes Wort von jedem Buchstaben aus in den acht geraden Richtungen, waagerecht, senkrecht, diagonal und rückwärts, und markiert alle Stellen.</p>
+        <h3>Und wenn ich die Wortliste nicht habe?</h3>
+        <p>Lass die Wörter leer: Der Löser sucht die Wörter der 50 Themen von Mega Word Search (Tiere, Essen, Länder…) mit vier oder mehr Buchstaben und zeigt die gefundenen.</p>
+        <h3>Wird mein Rätsel irgendwo hochgeladen?</h3>
+        <p>Nein. Alles passiert in deinem Browser; Gitter und Wörter verlassen dein Gerät nicht.</p>
+        <h3>Findet er Wörter, die um die Ecke gehen?</h3>
+        <p>Nein, nur gerade Linien, wie in den meisten Suchrätseln. Ä, Ö und Ü dürfen im Gitter als ein Buchstabe stehen oder als AE, OE und UE.</p>
+      </section>
+
+      <section class="promo">
+        <h2>Lust auf eine größere Herausforderung?</h2>
+        <p>Mega Word Search hat Spielfelder bis 80×80, größer als der Bildschirm: Verschiebe und zoome sie wie eine Karte. Wörter als Schlangen, Emoji-Felder und 105 Wordittos zum Sammeln. Kostenlos und ohne Werbung.</p>
+        <div class="buttons">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.sglora.megawordsearch">Jetzt bei Google Play</a>
+          <a class="button" href="https://apps.apple.com/app/id6826357808">Laden im App Store</a>
+        </div>
+      </section>
+
+      <section class="more">
+        <h2>Weitere Suchrätsel</h2>
+        <div class="topics">
+          <a class="topic-card daily" href="/de/suchraetsel-des-tages/">
+            <strong>Suchrätsel des Tages</strong>
+            <span>Jeden Tag ein neues.</span>
+          </a>
+          <a class="topic-card season" href="/de/suchraetsel/weihnachten/">
+            <strong>Suchrätsel Weihnachten</strong>
+            <span>24 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/de/suchraetsel/silvester/">
+            <strong>Suchrätsel Silvester</strong>
+            <span>24 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card giant" href="/de/riesiges-suchraetsel/">
+            <strong>Riesiges Suchrätsel</strong>
+            <span>50 Wörter, 60×60</span>
+          </a>
+          <a class="topic-card maker" href="/de/suchraetsel-erstellen/">
+            <strong>Eigenes Suchrätsel erstellen</strong>
+            <span>Mit deinen Wörtern, klein bis riesig.</span>
+          </a>
+          <a class="topic-card special" href="/de/suchraetsel/drei-buchstaben/">
+            <strong>Suchrätsel mit drei Buchstaben</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/de/suchraetsel/symbole/">
+            <strong>Symbol-Suchrätsel</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/de/suchraetsel/emojis/">
+            <strong>Emoji-Suchrätsel</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/de/suchraetsel/zahlen/">
+            <strong>Zahlensuchrätsel</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/de/suchraetsel/schlangen/">
+            <strong>Schlangen-Suchrätsel</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card count" href="/de/suchraetsel/wie-viele/">
+            <strong>Wie viele findest du?</strong>
+            <span>Zähle, wie oft ein Wort vorkommt.</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/tiere/">
+            <strong>Suchrätsel: Tiere</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/obst/">
+            <strong>Suchrätsel: Obst</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/gemuese/">
+            <strong>Suchrätsel: Gemüse</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/farben/">
+            <strong>Suchrätsel: Farben</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/laender/">
+            <strong>Suchrätsel: Länder</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/staedte/">
+            <strong>Suchrätsel: Städte</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/berufe/">
+            <strong>Suchrätsel: Berufe</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/sport/">
+            <strong>Suchrätsel: Sport</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/musikinstrumente/">
+            <strong>Suchrätsel: Musikinstrumente</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/kleidung/">
+            <strong>Suchrätsel: Kleidung</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/essen/">
+            <strong>Suchrätsel: Essen</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+          <a class="topic-card" href="/de/suchraetsel/getraenke/">
+            <strong>Suchrätsel: Getränke</strong>
+            <span>12 Wörter, 20×20</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Fabio Santana</span>
+      <span>
+        <a href="/de/">Startseite</a> ·
+        <a href="/de/blog/">Blog</a> ·
+        <a href="/privacy.html?lang=de">Datenschutzerklärung</a>
+        · <a href="mailto:contact@sglora.com">contact@sglora.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

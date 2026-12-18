@@ -356,6 +356,7 @@ SECTIONS = {
 
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
 MAKER_PATH = {"en": "/word-search-maker/", "es": "/es/crear-sopa-de-letras/", "de": "/de/suchraetsel-erstellen/"}
+SOLVER_PATH = {"en": "/word-search-solver/", "es": "/es/solucionador-sopa-de-letras/", "de": "/de/suchraetsel-loeser/"}
 DAILY_PATH = {"en": "/daily-word-search/", "es": "/es/sopa-de-letras-del-dia/", "de": "/de/suchraetsel-des-tages/"}
 BLOG_PATH = {"en": "/blog/", "es": "/es/blog/", "de": "/de/blog/"}
 
@@ -380,6 +381,7 @@ TEXT = {
                        "«Print with solution» adds a page with the {count} words marked in colour, to check the answers or "
                        "to give a hint. With {size}×{size} letters, expect hours of searching: it is made for a classroom "
                        "wall, a family table or a long trip."],
+        "solver": {'card': 'Word search solver', 'card_text': 'Paste a puzzle and see where its words are.', 'title': 'Word Search Solver — Paste Your Puzzle and Find Every Word, Free', 'description': 'Free word search solver: paste the grid and the word list and see every word marked, in all eight directions (backwards and diagonal too). No list? It finds the words it knows. Nothing is uploaded.', 'h1': 'Word search solver', 'lead': 'Stuck on a word? Paste the grid and the words, and the solver marks where each one is: across, down, diagonally and backwards. It works in your browser and nothing is sent anywhere.', 'grid': 'The grid', 'grid_hint': "A row per line. Spaces or commas between the letters don't matter.", 'grid_placeholder': 'C A T X\nO W L D\nD O G E', 'words': 'The words to find', 'words_hint': 'Separated by commas or one per line. Leave it empty to look for the words the game knows.', 'words_placeholder': 'cat, owl, dog', 'solve': 'Find the words', 'example': 'Try an example', 'clear': 'Clear', 'noGrid': 'Paste the grid first: a row of letters per line.', 'uneven': 'The rows are not all the same length: check that no letter is missing.', 'found': 'Found {0} of {1} words.', 'foundKnown': "{0} words found from the game's topics.", 'foundHeading': 'Found', 'missingHeading': 'Not found', 'none': 'None', 'missingHint': 'Check the spelling, or that the grid has no typo: the solver looks in straight lines only.', 'where': 'row {0}, column {1} {2}', 'faq_h': 'Frequently asked questions', 'faq': [['How does the word search solver work?', 'Paste the grid with one row per line and write the words, separated by commas. It looks for each word from every letter in the eight straight directions, across, down, diagonally and backwards, and marks all the places it is.'], ["What if I don't have the word list?", 'Leave the words empty: the solver looks for the words of the 50 topics of Mega Word Search (animals, food, countries…) that are four letters or longer, and shows the ones it finds.'], ['Is my puzzle uploaded anywhere?', 'No. Everything happens in your browser; the grid and the words never leave your device.'], ['Does it find words that bend or go round corners?', "No, only straight lines, like most word searches. Accents don't matter, and in Spanish the Ñ counts as a letter of its own."]]},
         "maker_card": "Make your own word search",
         "maker_card_text": "With your words, from small to giant.",
         "maker_title": "Word Search Maker — Free and Printable, up to Giant 80×80 | Mega Word Search",
@@ -521,6 +523,7 @@ TEXT = {
                        "«Imprimir con solución» añade una página con las {count} palabras marcadas en color, para comprobar "
                        "o dar pistas. Con {size}×{size} letras hay para horas: está pensada para la pared de clase, la mesa "
                        "familiar o un viaje largo."],
+        "solver": {'card': 'Solucionador de sopas de letras', 'card_text': 'Pega una sopa y mira dónde están sus palabras.', 'title': 'Solucionador de sopas de letras — Pega la tuya y encuentra todas las palabras, gratis', 'description': 'Solucionador de sopas de letras gratis: pega la cuadrícula y la lista de palabras y verás cada palabra marcada, en las ocho direcciones (también al revés y en diagonal). ¿Sin lista? Busca las palabras que conoce. No se sube nada.', 'h1': 'Solucionador de sopas de letras', 'lead': '¿Atascado con una palabra? Pega la cuadrícula y las palabras, y el solucionador marca dónde está cada una: en horizontal, vertical, diagonal y al revés. Funciona en tu navegador y no se envía nada.', 'grid': 'La cuadrícula', 'grid_hint': 'Una fila por línea. Da igual que haya espacios o comas entre las letras.', 'grid_placeholder': 'G A T O\nB U H O\nP E Z X', 'words': 'Las palabras que buscar', 'words_hint': 'Separadas por comas o una por línea. Déjalo vacío para buscar las palabras que conoce el juego.', 'words_placeholder': 'gato, búho, pez', 'solve': 'Buscar las palabras', 'example': 'Probar con un ejemplo', 'clear': 'Borrar', 'noGrid': 'Pega primero la cuadrícula: una fila de letras por línea.', 'uneven': 'Las filas no tienen todas la misma longitud: comprueba que no falte ninguna letra.', 'found': 'Encontradas {0} de {1} palabras.', 'foundKnown': '{0} palabras encontradas de los temas del juego.', 'foundHeading': 'Encontradas', 'missingHeading': 'No encontradas', 'none': 'Ninguna', 'missingHint': 'Revisa cómo están escritas o que la cuadrícula no tenga una errata: el solucionador solo busca en línea recta.', 'where': 'fila {0}, columna {1} {2}', 'faq_h': 'Preguntas frecuentes', 'faq': [['¿Cómo funciona el solucionador de sopas de letras?', 'Pega la cuadrícula con una fila por línea y escribe las palabras separadas por comas. Busca cada palabra desde cada letra en las ocho direcciones en línea recta, horizontal, vertical, diagonal y al revés, y marca todos los sitios donde está.'], ['¿Y si no tengo la lista de palabras?', 'Deja las palabras vacías: el solucionador busca las palabras de los 50 temas de Mega Word Search (animales, comida, países…) de cuatro letras o más y te enseña las que encuentra.'], ['¿Se sube mi sopa de letras a algún sitio?', 'No. Todo ocurre en tu navegador; la cuadrícula y las palabras no salen de tu dispositivo.'], ['¿Encuentra palabras que giran o hacen curvas?', 'No, solo en línea recta, como la mayoría de las sopas de letras. Los acentos dan igual, y la Ñ cuenta como una letra propia.']]},
         "maker_card": "Crea tu sopa de letras",
         "maker_card_text": "Con tus palabras, de pequeña a gigante.",
         "maker_title": "Crear sopa de letras gratis — Normal o gigante (80×80), para imprimir | Mega Word Search",
@@ -662,6 +665,7 @@ TEXT = {
                        "«Mit Lösung drucken» fügt eine Seite mit den {count} markierten Wörtern hinzu, zum Prüfen oder als "
                        "Hinweis. Mit {size}×{size} Buchstaben gibt es für Stunden zu suchen: gemacht für die "
                        "Klassenzimmerwand, den Familientisch oder eine lange Reise."],
+        "solver": {'card': 'Suchrätsel-Löser', 'card_text': 'Rätsel einfügen und sehen, wo die Wörter stehen.', 'title': 'Suchrätsel-Löser — Rätsel einfügen und alle Wörter finden, kostenlos', 'description': 'Kostenloser Suchrätsel-Löser: Füge das Gitter und die Wortliste ein und sieh jedes Wort markiert, in allen acht Richtungen (auch rückwärts und diagonal). Keine Liste? Er sucht die Wörter, die er kennt. Es wird nichts hochgeladen.', 'h1': 'Suchrätsel-Löser', 'lead': 'Hängst du an einem Wort fest? Füge das Gitter und die Wörter ein, und der Löser markiert, wo jedes steht: waagerecht, senkrecht, diagonal und rückwärts. Er läuft in deinem Browser, es wird nichts gesendet.', 'grid': 'Das Gitter', 'grid_hint': 'Eine Zeile pro Reihe. Leerzeichen oder Kommas zwischen den Buchstaben sind egal.', 'grid_placeholder': 'H U N D\nK A T Z\nM A U S', 'words': 'Die gesuchten Wörter', 'words_hint': 'Mit Kommas getrennt oder eins pro Zeile. Leer lassen, um die Wörter zu suchen, die das Spiel kennt.', 'words_placeholder': 'Hund, Maus', 'solve': 'Wörter finden', 'example': 'Beispiel ausprobieren', 'clear': 'Leeren', 'noGrid': 'Füge zuerst das Gitter ein: eine Buchstabenreihe pro Zeile.', 'uneven': 'Die Reihen sind nicht gleich lang: Prüfe, ob ein Buchstabe fehlt.', 'found': '{0} von {1} Wörtern gefunden.', 'foundKnown': '{0} Wörter aus den Themen des Spiels gefunden.', 'foundHeading': 'Gefunden', 'missingHeading': 'Nicht gefunden', 'none': 'Keine', 'missingHint': 'Prüfe die Schreibweise oder ob das Gitter einen Tippfehler hat: Der Löser sucht nur in geraden Linien.', 'where': 'Reihe {0}, Spalte {1} {2}', 'faq_h': 'Häufige Fragen', 'faq': [['Wie funktioniert der Suchrätsel-Löser?', 'Füge das Gitter mit einer Reihe pro Zeile ein und schreibe die Wörter mit Kommas getrennt. Er sucht jedes Wort von jedem Buchstaben aus in den acht geraden Richtungen, waagerecht, senkrecht, diagonal und rückwärts, und markiert alle Stellen.'], ['Und wenn ich die Wortliste nicht habe?', 'Lass die Wörter leer: Der Löser sucht die Wörter der 50 Themen von Mega Word Search (Tiere, Essen, Länder…) mit vier oder mehr Buchstaben und zeigt die gefundenen.'], ['Wird mein Rätsel irgendwo hochgeladen?', 'Nein. Alles passiert in deinem Browser; Gitter und Wörter verlassen dein Gerät nicht.'], ['Findet er Wörter, die um die Ecke gehen?', 'Nein, nur gerade Linien, wie in den meisten Suchrätseln. Ä, Ö und Ü dürfen im Gitter als ein Buchstabe stehen oder als AE, OE und UE.']]},
         "maker_card": "Eigenes Suchrätsel erstellen",
         "maker_card_text": "Mit deinen Wörtern, klein bis riesig.",
         "maker_title": "Suchrätsel erstellen — Kostenlos, zum Ausdrucken, auch riesig (80×80) | Mega Word Search",
@@ -1137,6 +1141,7 @@ def card_groups(lang, boards, skip=None):
               for category, _, names in TOPICS if category != skip]
     big = [card("giant", GIANT_PATH[lang], t["giant_card"], words("giant"))] if skip != "giant" else []
     big += [card("maker", MAKER_PATH[lang], t["maker_card"], t["maker_card_text"])] if skip != "maker" else []
+    big += [card("maker", SOLVER_PATH[lang], t["solver"]["card"], t["solver"]["card_text"])] if skip != "solver" else []
     special = [card("special", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(key))
                for key, _, _, _, texts in SPECIALS if key != skip]
     count = ([card("count", f"{HUB_PATH[lang]}{COUNT[lang]['slug']}/", COUNT[lang]["card"], COUNT[lang]["card_text"])]
@@ -1465,6 +1470,63 @@ def build_maker(boards):
                                                             data=data, scripts=scripts), main))
 
 
+def build_solver(boards):
+    """The word search solver: a grid and words pasted, the words marked (solver.js). Its example, the animals page."""
+    for lang in LANGS:
+        t = TEXT[lang]
+        x = t["solver"]
+        crumbs = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]), (x["h1"], SOLVER_PATH[lang])])
+        faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                                  for q, a in x["faq"]]}
+        app = {"@type": "WebApplication", "name": x["h1"], "url": SITE + SOLVER_PATH[lang], "applicationCategory": "GameApplication",
+               "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": lang,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+        data = {"@context": "https://schema.org", "@graph": [{k: v for k, v in crumbs.items() if k != "@context"}, faq, app]}
+        example = boards[(lang, "animales")]
+        config = {"lang": lang, "example": {"rows": example["rows"], "words": [w["text"] for w in example["words"]]},
+                  **{k: x[k] for k in ("noGrid", "uneven", "found", "foundKnown", "foundHeading", "missingHeading", "none",
+                                       "missingHint", "where")}}
+        faq_html = "\n".join(f"<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>" for q, a in x["faq"])
+        main = f"""<div class="ws-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{esc(x["h1"])}</h1>
+  <p class="lead">{esc(x["lead"])}</p>
+  <form id="solver" class="maker solver" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+    <label class="maker-field">
+      <span>{esc(x["grid"])}</span>
+      <textarea name="grid" rows="10" spellcheck="false" autocapitalize="characters" placeholder="{esc(x["grid_placeholder"])}"></textarea>
+      <small class="maker-hint">{esc(x["grid_hint"])}</small>
+    </label>
+    <label class="maker-field">
+      <span>{esc(x["words"])}</span>
+      <textarea name="words" rows="3" placeholder="{esc(x["words_placeholder"])}"></textarea>
+      <small class="maker-hint">{esc(x["words_hint"])}</small>
+    </label>
+    <div class="buttons">
+      <button class="button" type="submit">{esc(x["solve"])}</button>
+      <button class="button secondary" type="button" data-solver="example">{esc(x["example"])}</button>
+      <button class="button secondary" type="button" data-solver="clear">{esc(x["clear"])}</button>
+    </div>
+  </form>
+  <div id="solver-result" aria-live="polite"></div>
+</div>
+
+<section class="maker-info">
+  <h2>{esc(x["faq_h"])}</h2>
+{indent(faq_html, 2)}
+</section>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip="solver"), 2)}
+</section>"""
+        scripts = ['<script type="module" src="/solver.js"></script>']
+        write(SOLVER_PATH[lang], page(lang, SOLVER_PATH, head(lang, SOLVER_PATH, x["title"], x["description"], data=data,
+                                                              scripts=scripts), main))
+
+
 def build_giant(boards):
     """The giant word search to print: a 60×60 board of words of every topic, with the paper set to A3."""
     for lang in LANGS:
@@ -1775,13 +1837,14 @@ def main():
     build_hubs(boards)
     build_daily(boards)
     build_maker(boards)
+    build_solver(boards)
     build_giant(boards)
     seasons = build_seasons(boards)
     specials = build_specials(boards)
     count = build_count(boards)
     posts = build_blog()
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, SOLVER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
                   ["/play/", "/privacy.html"])
     print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, {len(specials)} special, count, {len(posts)} posts, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")

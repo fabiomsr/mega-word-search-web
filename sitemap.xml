@@ -65,6 +65,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-maker/"/>
   </url>
   <url>
+    <loc>https://sglora.com/word-search-solver/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search-solver/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/solucionador-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-loeser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-solver/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/solucionador-sopa-de-letras/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search-solver/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/solucionador-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-loeser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-solver/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel-loeser/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search-solver/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/solucionador-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-loeser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search-solver/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/giant-word-search/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/giant-word-search/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-gigante/"/>
