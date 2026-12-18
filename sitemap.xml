@@ -170,6 +170,174 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/new-year/"/>
   </url>
   <url>
+    <loc>https://sglora.com/word-search/valentines-day/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/valentines-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/san-valentin/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/valentinstag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/valentines-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/san-valentin/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/valentines-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/san-valentin/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/valentinstag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/valentines-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/valentinstag/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/valentines-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/san-valentin/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/valentinstag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/valentines-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/carnival/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/carnival/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/carnaval/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/fasching/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/carnival/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/carnaval/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/carnival/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/carnaval/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/fasching/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/carnival/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/fasching/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/carnival/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/carnaval/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/fasching/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/carnival/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/easter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/easter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/semana-santa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/ostern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/easter/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/semana-santa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/easter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/semana-santa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/ostern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/easter/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/ostern/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/easter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/semana-santa/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/ostern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/easter/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/mothers-day/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/mothers-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/dia-de-la-madre/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/muttertag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/mothers-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/dia-de-la-madre/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/mothers-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/dia-de-la-madre/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/muttertag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/mothers-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/muttertag/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/mothers-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/dia-de-la-madre/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/muttertag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/mothers-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/fathers-day/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/fathers-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/dia-del-padre/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/vatertag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/fathers-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/dia-del-padre/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/fathers-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/dia-del-padre/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/vatertag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/fathers-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/vatertag/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/fathers-day/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/dia-del-padre/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/vatertag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/fathers-day/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/summer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/summer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/verano/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/sommer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/summer/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/verano/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/summer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/verano/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/sommer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/summer/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/sommer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/summer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/verano/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/sommer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/summer/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/back-to-school/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/back-to-school/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/vuelta-al-cole/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/schulanfang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/back-to-school/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/vuelta-al-cole/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/back-to-school/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/vuelta-al-cole/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/schulanfang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/back-to-school/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/schulanfang/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/back-to-school/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/vuelta-al-cole/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/schulanfang/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/back-to-school/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/word-search/halloween/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/halloween/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras/halloween/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/halloween/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel/halloween/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel/halloween/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/halloween/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/word-search/three-letters/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/word-search/three-letters/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras/tres-letras/"/>

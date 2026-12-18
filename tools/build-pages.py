@@ -23,6 +23,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from topic_texts import TOPIC_TEXTS  # tools/topic_texts.py: a paragraph of its own for each topic page
+from seasons import MORE_SEASONS, days_until, season_date  # tools/seasons.py: the year's other dates
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sglora.com"
@@ -207,6 +208,13 @@ SEASONS = [
                         "Jahreswechsel", "Glück"]},
     }),
 ]
+SEASONS += MORE_SEASONS
+
+
+def upcoming(lang):
+    """SEASONS from the next to come (upcoming.js keeps the order as the days go by)."""
+    today = date.today()
+    return sorted(SEASONS, key=lambda season: days_until(season_date(season[0], lang), today))
 
 # The special boards, one page each: a custom game of another kind of board (a shared link's board=…, shapes=…), 20×20
 # with «normal» words. "letters" with snake shapes takes words of every category.
@@ -910,6 +918,7 @@ def head(lang, paths, title, description, image=None, data=None, scripts=(), og_
         '<link rel="icon" type="image/png" href="/favicon.png">',
         '<link rel="stylesheet" href="/style.css?v=3">',
         '<script src="/lang.js"></script>',
+        '<script src="/upcoming.js" defer></script>',
         *scripts,
     ]
     if data:
@@ -1155,8 +1164,8 @@ def promo_html(lang):
 </section>"""
 
 
-def card(cls, href, title, text):
-    return f"""<a class="topic-card{" " + cls if cls else ""}" href="{href}">
+def card(cls, href, title, text, date=None):
+    return f"""<a class="topic-card{" " + cls if cls else ""}" href="{href}"{f' data-date="{date}"' if date else ""}>
   <strong>{esc(title)}</strong>
   <span>{esc(text)}</span>
 </a>"""
@@ -1168,8 +1177,9 @@ def card_groups(lang, boards, skip=None):
     t = TEXT[lang]
     words = lambda key: t["topic_card_text"].format(count=len(boards[(lang, key)]["words"]), size=boards[(lang, key)]["size"])
     today = [card("daily", DAILY_PATH[lang], t["daily_card"], t["daily_card_text"])] if skip != "daily" else []
-    today += [card("season", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(season))
-              for season, _, texts in SEASONS if season != skip]
+    today += [card("season", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(season),
+                   season_date(season, lang))
+              for season, _, texts in upcoming(lang) if season != skip]
     topics = [card("", f"{HUB_PATH[lang]}{names[lang][0]}/", t["topic_h1"].format(name=names[lang][1]), words(category))
               for category, _, names in TOPICS if category != skip]
     big = [card("giant", GIANT_PATH[lang], t["giant_card"], words("giant"))] if skip != "giant" else []
@@ -1193,7 +1203,8 @@ def topic_cards(lang, boards, skip=None):
     pick = {ids[(at + i) % len(ids)] for i in range(MORE_TOPICS)}
     topics = [c for (category, _, _), c in zip([x for x in TOPICS if x[0] != skip], groups[1][1]) if category in pick]
     cards = [c for i in order[:-1] for c in groups[i][1]] + topics
-    return '<div class="topics">\n' + indent("\n".join(cards), 2) + "\n</div>"
+    # Of the dates, the next three (upcoming.js).
+    return '<div class="topics" data-upcoming="3">\n' + indent("\n".join(cards), 2) + "\n</div>"
 
 
 def directory(lang, boards):
