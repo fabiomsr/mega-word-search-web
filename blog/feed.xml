@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Mega Word Search Blog — Tips, Game Modes and News</title>
+  <link>https://sglora.com/blog/</link>
+  <description>Word search tips and strategies, guides to every game mode of Mega Word Search, and what&#x27;s new in each version.</description>
+  <language>en</language>
+  <item>
+    <title>Every Way to Play Mega Word Search: a Guide to the Game Modes</title>
+    <link>https://sglora.com/blog/game-modes/</link>
+    <guid>https://sglora.com/blog/game-modes/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Challenges, Wordittos, Beat the Kitten, Guess It, custom games of up to 80×80 and special boards of emoji, numbers and symbols. Everything Mega Word Search has, and what&#x27;s coming next.</description>
+  </item>
+  <item>
+    <title>What&#x27;s New in Mega Word Search 1.6: Guess It</title>
+    <link>https://sglora.com/blog/version-1-6/</link>
+    <guid>https://sglora.com/blog/version-1-6/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Version 1.6 brings Guess It, a new mode where you work out a country from its hints and find it on the board, plus letters that fly off the board, the directions under it and a guided first game.</description>
+  </item>
+  <item>
+    <title>How to Solve a Word Search Fast: 8 Tips (Tested by a Kitten)</title>
+    <link>https://sglora.com/blog/how-to-solve-word-search-fast/</link>
+    <guid>https://sglora.com/blog/how-to-solve-word-search-fast/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Word search tips that really work: rare letters, reading row by row, double letters, working by areas and counting without missing any. We raced four ways of searching over 300 boards.</description>
+  </item>
+</channel>
+</rss>

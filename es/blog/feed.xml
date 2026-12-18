@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Blog de Mega Word Search — Trucos, modos de juego y novedades</title>
+  <link>https://sglora.com/es/blog/</link>
+  <description>Trucos y estrategias para sopas de letras, guías de todos los modos de juego de Mega Word Search y las novedades de cada versión.</description>
+  <language>es</language>
+  <item>
+    <title>Todas las formas de jugar a Mega Word Search: guía de los modos de juego</title>
+    <link>https://sglora.com/es/blog/modos-de-juego/</link>
+    <guid>https://sglora.com/es/blog/modos-de-juego/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Desafíos, Wordittos, Gánale al gatito, Adivina, partidas custom de hasta 80×80 y tableros especiales de emojis, números y símbolos. Todo lo que tiene Mega Word Search y lo que llega.</description>
+  </item>
+  <item>
+    <title>Novedades de Mega Word Search 1.6: Adivina</title>
+    <link>https://sglora.com/es/blog/version-1-6/</link>
+    <guid>https://sglora.com/es/blog/version-1-6/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>La versión 1.6 trae Adivina, un modo nuevo en el que descubres el país con sus pistas y lo encuentras en el tablero, además de letras que vuelan del tablero, las direcciones debajo y una primera partida guiada.</description>
+  </item>
+  <item>
+    <title>Cómo resolver una sopa de letras rápido: 8 trucos (probados por un gatito)</title>
+    <link>https://sglora.com/es/blog/trucos-sopa-de-letras/</link>
+    <guid>https://sglora.com/es/blog/trucos-sopa-de-letras/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Trucos para sopas de letras que funcionan de verdad: letras raras, leer por filas, letras dobles, ir por zonas y contar sin saltarte ninguna. Enfrentamos cuatro formas de buscar en 300 tableros.</description>
+  </item>
+</channel>
+</rss>

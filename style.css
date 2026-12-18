@@ -376,3 +376,25 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws-key .count-key { display: block; }
   .count-arrows b { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Blog (tools/blog): the list of posts and each post, at a width easy to read. */
+.blog, .post { max-width: 760px; }
+.post-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.post-item { background: var(--panel); border-radius: 14px; padding: 16px 20px; }
+.post-item a { font-size: 20px; font-weight: 700; color: var(--text); text-decoration: none; }
+.post-item a:hover { color: var(--accent); }
+.post-item time, .post-date { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.post-item p { margin: 8px 0 0; color: var(--muted); }
+.post-other { margin-top: 28px; color: var(--muted); }
+.post h1 { margin-bottom: 4px; }
+.post-date { margin: 0 0 24px; }
+.post h2 { font-size: 24px; margin: 36px 0 10px; }
+.post h3 { font-size: 19px; margin: 24px 0 8px; }
+.post p, .post li { line-height: 1.65; }
+.post li { margin-bottom: 6px; }
+.post a { color: var(--accent-2); }
+.post figure { margin: 24px 0; text-align: center; }
+.post figure img { width: 100%; max-width: 300px; border-radius: 18px; }
+.post figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.post blockquote { margin: 20px 0; padding: 4px 18px; border-left: 4px solid var(--accent); color: var(--muted); }
+.post-back { margin-top: 36px; }

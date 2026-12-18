@@ -485,6 +485,72 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/word-search/clothes/"/>
   </url>
   <url>
+    <loc>https://sglora.com/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/blog/game-modes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/game-modes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/modos-de-juego/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/game-modes/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/blog/modos-de-juego/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/game-modes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/modos-de-juego/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/game-modes/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/blog/version-1-6/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/version-1-6/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/blog/version-1-6/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/version-1-6/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/blog/version-1-6/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/version-1-6/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/version-1-6/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/blog/how-to-solve-word-search-fast/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/how-to-solve-word-search-fast/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/trucos-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/how-to-solve-word-search-fast/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/blog/trucos-sopa-de-letras/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/how-to-solve-word-search-fast/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/trucos-sopa-de-letras/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/how-to-solve-word-search-fast/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/play/</loc>
   </url>
   <url>

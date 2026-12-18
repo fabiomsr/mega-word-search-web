@@ -312,6 +312,7 @@ SECTIONS = {
 HUB_PATH = {"en": "/word-search/", "es": "/es/sopa-de-letras/", "de": "/de/suchraetsel/"}
 MAKER_PATH = {"en": "/word-search-maker/", "es": "/es/crear-sopa-de-letras/", "de": "/de/suchraetsel-erstellen/"}
 DAILY_PATH = {"en": "/daily-word-search/", "es": "/es/sopa-de-letras-del-dia/", "de": "/de/suchraetsel-des-tages/"}
+BLOG_PATH = {"en": "/blog/", "es": "/es/blog/", "de": "/de/blog/"}
 
 TEXT = {
     "en": {
@@ -762,8 +763,8 @@ def indent(text, spaces):
     return "\n".join((" " * spaces + line) if line else line for line in text.split("\n"))
 
 
-def head(lang, paths, title, description, image=None, data=None, scripts=()):
-    """The <head> of a page whose URL in each language is paths[lang]."""
+def head(lang, paths, title, description, image=None, data=None, scripts=(), og_type="website"):
+    """The <head> of a page whose URL in each language is paths[lang] (only the languages it is in)."""
     url = SITE + paths[lang]
     image = image or f"{SITE}/img/feature-{lang}.png"
     lines = [
@@ -772,9 +773,9 @@ def head(lang, paths, title, description, image=None, data=None, scripts=()):
         f"<title>{esc(title)}</title>",
         f'<meta name="description" content="{esc(description)}">',
         f'<link rel="canonical" href="{url}">',
-        *(f'<link rel="alternate" hreflang="{other}" href="{SITE}{paths[other]}">' for other in LANGS),
-        f'<link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}">',
-        '<meta property="og:type" content="website">',
+        *(f'<link rel="alternate" hreflang="{other}" href="{SITE}{paths[other]}">' for other in LANGS if other in paths),
+        f'<link rel="alternate" hreflang="x-default" href="{SITE}{paths.get("en", paths[lang])}">',
+        f'<meta property="og:type" content="{og_type}">',
         '<meta property="og:site_name" content="Mega Word Search">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(description)}">',
@@ -783,7 +784,7 @@ def head(lang, paths, title, description, image=None, data=None, scripts=()):
         '<meta property="og:image:width" content="1024">',
         '<meta property="og:image:height" content="500">',
         f'<meta property="og:locale" content="{LOCALES[lang]}">',
-        *(f'<meta property="og:locale:alternate" content="{LOCALES[other]}">' for other in LANGS if other != lang),
+        *(f'<meta property="og:locale:alternate" content="{LOCALES[other]}">' for other in LANGS if other != lang and other in paths),
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="icon" type="image/png" href="/favicon.png">',
         '<link rel="stylesheet" href="/style.css?v=3">',
@@ -839,11 +840,13 @@ def breadcrumbs(lang, items):
     }
 
 
-def page(lang, paths, head_html, main_html):
-    """A whole page in the site's layout: header (with the language links), main and footer."""
+def page(lang, paths, head_html, main_html, fallback=None):
+    """A whole page in the site's layout: header (with the language links), main and footer. A language the page is not
+    in links to fallback[lang] (or its home page)."""
     t = TEXT[lang]
+    target = lambda other: paths.get(other) or (fallback or HOMES)[other]
     links = "\n".join(
-        f'<a href="{paths[other]}" hreflang="{other}" data-set="{other}">{other.upper()}</a>' for other in ["es", "en", "de"])
+        f'<a href="{target(other)}" hreflang="{other}" data-set="{other}">{other.upper()}</a>' for other in ["es", "en", "de"])
     return f"""<!doctype html>
 <html lang="{lang}" data-lang="{lang}">
 <head>
@@ -866,6 +869,7 @@ def page(lang, paths, head_html, main_html):
       <span>© 2026 Fabio Santana</span>
       <span>
         <a href="{HOMES[lang]}">{t["home"]}</a> ·
+        <a href="{BLOG_PATH[lang]}">Blog</a> ·
         <a href="/privacy.html?lang={lang}">{t["privacy"]}</a>
         · <a href="mailto:contact@sglora.com">contact@sglora.com</a>
       </span>
@@ -1380,6 +1384,220 @@ def build_giant(boards):
                                                             data=data, scripts=scripts), main))
 
 
+# ---- Blog ----
+
+BLOG_DIR = ROOT / "tools" / "blog"
+BLOG = {
+    "en": {"title": "Mega Word Search Blog — Tips, Game Modes and News",
+           "h1": "Blog",
+           "description": "Word search tips and strategies, guides to every game mode of Mega Word Search, and what's new "
+                          "in each version.",
+           "lead": "Tips to find words faster, guides to every way to play, and what's new in Mega Word Search.",
+           "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                      "November", "December"],
+           "date": "{month} {day}, {year}", "read": "Read more →", "back": "← All posts",
+           "other": "Not in English yet:"},
+    "es": {"title": "Blog de Mega Word Search — Trucos, modos de juego y novedades",
+           "h1": "Blog",
+           "description": "Trucos y estrategias para sopas de letras, guías de todos los modos de juego de Mega Word Search "
+                          "y las novedades de cada versión.",
+           "lead": "Trucos para encontrar palabras más rápido, guías de cada forma de jugar y las novedades de Mega Word Search.",
+           "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+                      "noviembre", "diciembre"],
+           "date": "{day} de {month} de {year}", "read": "Leer más →", "back": "← Todas las entradas",
+           "other": "Aún no en español:"},
+    "de": {"title": "Mega Word Search Blog — Neuigkeiten, Tipps und Spielmodi",
+           "h1": "Blog",
+           "description": "Neuigkeiten jeder Version von Mega Word Search, Tipps für Suchrätsel und die Spielmodi.",
+           "lead": "Was es Neues in Mega Word Search gibt. Weitere Beiträge findest du auf Englisch und Spanisch.",
+           "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+                      "November", "Dezember"],
+           "date": "{day}. {month} {year}", "read": "Weiterlesen →", "back": "← Alle Beiträge",
+           "other": "Noch nicht auf Deutsch:"},
+}
+
+
+def date_text(lang, day):
+    b = BLOG[lang]
+    return b["date"].format(day=day.day, month=b["months"][day.month - 1], year=day.year)
+
+
+def inline_md(text):
+    """Markdown within a line: links, images, bold, italics and code (the rest escaped)."""
+    import re
+    out = esc(text)
+    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+    out = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", r'<img src="\2" alt="\1" loading="lazy">', out)
+    out = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', out)
+    out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
+    out = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])", r"<em>\1</em>", out)
+    return out
+
+
+def markdown(text):
+    """The Markdown of the blog's posts: headings (## and ###), paragraphs, lists (- and 1.), images alone on a line
+    (a figure), quotes (>) and the inline marks of inline_md."""
+    import re
+    html, block, kind = [], [], None
+
+    def close():
+        nonlocal block, kind
+        if not block:
+            return
+        if kind == "p":
+            html.append(f"<p>{inline_md(' '.join(block))}</p>")
+        elif kind == "quote":
+            html.append(f"<blockquote><p>{inline_md(' '.join(block))}</p></blockquote>")
+        else:
+            items = "".join(f"<li>{inline_md(item)}</li>" for item in block)
+            html.append(f"<{kind}>{items}</{kind}>")
+        block, kind = [], None
+
+    for line in text.strip().split("\n"):
+        stripped = line.strip()
+        if not stripped:
+            close()
+            continue
+        heading = re.match(r"(#{2,3}) (.+)", stripped)
+        figure = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]+)\)", stripped)
+        bullet = re.match(r"- (.+)", stripped)
+        number = re.match(r"\d+\. (.+)", stripped)
+        if heading:
+            close()
+            level = len(heading.group(1))
+            html.append(f"<h{level}>{inline_md(heading.group(2))}</h{level}>")
+        elif figure:
+            close()
+            html.append(f'<figure><img src="{figure.group(2)}" alt="{esc(figure.group(1))}" loading="lazy">'
+                        f"<figcaption>{inline_md(figure.group(1))}</figcaption></figure>")
+        elif bullet or number:
+            wanted = "ul" if bullet else "ol"
+            if kind != wanted:
+                close()
+                kind = wanted
+            block.append((bullet or number).group(1))
+        elif stripped.startswith("> "):
+            if kind != "quote":
+                close()
+                kind = "quote"
+            block.append(stripped[2:])
+        elif kind in ("ul", "ol") and line.startswith("  "):
+            block[-1] += " " + stripped
+        else:
+            if kind != "p":
+                close()
+                kind = "p"
+            block.append(stripped)
+    close()
+    return "\n".join(html)
+
+
+def load_posts():
+    """The posts in tools/blog/<id>.<lang>.md: {id: {lang: post}}, a post being its front matter (title, description,
+    slug, date) and its body."""
+    posts = {}
+    for path in sorted(BLOG_DIR.glob("*.md")):
+        post_id, lang = path.stem.rsplit(".", 1)
+        text = path.read_text(encoding="utf-8")
+        _, front, body = text.split("---\n", 2)
+        meta = dict(line.split(": ", 1) for line in front.strip().split("\n"))
+        meta["date"] = date.fromisoformat(meta["date"])
+        meta["body"] = body
+        posts.setdefault(post_id, {})[lang] = meta
+    return posts
+
+
+def build_blog():
+    """Each post at <blog>/<slug>/ in the languages it is written in, each language's list of posts and its RSS feed.
+    Returns the posts' paths (for the sitemap)."""
+    posts = load_posts()
+    pages = []
+    for post_id, versions in posts.items():
+        paths = {lang: f"{BLOG_PATH[lang]}{post['slug']}/" for lang, post in versions.items()}
+        for lang, post in versions.items():
+            b = BLOG[lang]
+            url = SITE + paths[lang]
+            data = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {k: v for k, v in breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), ("Blog", BLOG_PATH[lang]),
+                                                         (post["title"], paths[lang])]).items() if k != "@context"},
+                    {"@type": "BlogPosting", "headline": post["title"], "description": post["description"],
+                     "datePublished": post["date"].isoformat(), "inLanguage": lang, "url": url,
+                     "mainEntityOfPage": url, "image": f"{SITE}/img/feature-{lang}.png",
+                     "author": {"@type": "Person", "name": "Fabio Santana"},
+                     "publisher": {"@type": "Organization", "name": "Mega Word Search", "url": SITE + HOMES[lang]}},
+                ],
+            }
+            main = f"""<article class="post">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{BLOG_PATH[lang]}">Blog</a></nav>
+  <h1>{esc(post["title"])}</h1>
+  <p class="post-date"><time datetime="{post["date"].isoformat()}">{date_text(lang, post["date"])}</time></p>
+{indent(markdown(post["body"]), 2)}
+  <p class="post-back"><a href="{BLOG_PATH[lang]}">{b["back"]}</a></p>
+</article>
+
+{promo_html(lang)}"""
+            feed = f'<link rel="alternate" type="application/rss+xml" title="{esc(b["title"])}" href="{BLOG_PATH[lang]}feed.xml">'
+            write(paths[lang], page(lang, paths, head(lang, paths, post["title"], post["description"], data=data,
+                                                       scripts=[feed], og_type="article"), main, fallback=BLOG_PATH))
+        pages.append(paths)
+
+    for lang in LANGS:
+        b = BLOG[lang]
+        mine = sorted((versions[lang] for versions in posts.values() if lang in versions),
+                      key=lambda post: post["date"], reverse=True)
+        others = [next(v for l, v in versions.items() if l in ("en", "es")) | {"lang": next(l for l in versions if l in ("en", "es"))}
+                  for versions in posts.values() if lang not in versions]
+        items = "\n".join(f"""<li class="post-item">
+  <a href="{BLOG_PATH[lang]}{post["slug"]}/">{esc(post["title"])}</a>
+  <time datetime="{post["date"].isoformat()}">{date_text(lang, post["date"])}</time>
+  <p>{esc(post["description"])}</p>
+</li>""" for post in mine)
+        more = ""
+        if others:
+            links = "\n".join(f'<li><a href="{BLOG_PATH[post["lang"]]}{post["slug"]}/" hreflang="{post["lang"]}">'
+                              f'{esc(post["title"])}</a></li>' for post in others)
+            more = f"""<p class="post-other">{b["other"]}</p>
+<ul class="post-other-list">
+{indent(links, 2)}
+</ul>"""
+        main = f"""<div class="blog">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a></nav>
+  <h1>{b["h1"]}</h1>
+  <p class="lead">{b["lead"]}</p>
+  <ul class="post-list">
+{indent(items, 4)}
+  </ul>
+{indent(more, 2)}
+</div>
+
+{promo_html(lang)}"""
+        feed = f'<link rel="alternate" type="application/rss+xml" title="{esc(b["title"])}" href="{BLOG_PATH[lang]}feed.xml">'
+        data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), ("Blog", BLOG_PATH[lang])])
+        write(BLOG_PATH[lang], page(lang, BLOG_PATH, head(lang, BLOG_PATH, b["title"], b["description"], data=data,
+                                                          scripts=[feed]), main))
+        entries = "\n".join(f"""  <item>
+    <title>{esc(post["title"])}</title>
+    <link>{SITE}{BLOG_PATH[lang]}{post["slug"]}/</link>
+    <guid>{SITE}{BLOG_PATH[lang]}{post["slug"]}/</guid>
+    <pubDate>{post["date"].strftime("%a, %d %b %Y")} 00:00:00 +0000</pubDate>
+    <description>{esc(post["description"])}</description>
+  </item>""" for post in mine)
+        (ROOT / BLOG_PATH[lang].lstrip("/") / "feed.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>{esc(b["title"])}</title>
+  <link>{SITE}{BLOG_PATH[lang]}</link>
+  <description>{esc(b["description"])}</description>
+  <language>{lang}</language>
+{entries}
+</channel>
+</rss>
+""", encoding="utf-8")
+    return pages
+
+
 # ---- Home page ----
 
 def build_home(boards):
@@ -1412,9 +1630,10 @@ def build_home(boards):
 def build_sitemap(alternated, single):
     entries = []
     for paths in alternated:
-        links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{lang}" href="{SITE}{paths[lang]}"/>' for lang in LANGS)
-        links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}"/>'
-        for lang in LANGS:
+        langs = [lang for lang in LANGS if lang in paths]
+        links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{lang}" href="{SITE}{paths[lang]}"/>' for lang in langs)
+        links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{paths.get("en", paths[langs[0]])}"/>'
+        for lang in langs:
             entries.append(f"  <url>\n    <loc>{SITE}{paths[lang]}</loc>{links}\n  </url>")
     entries += [f"  <url>\n    <loc>{SITE}{path}</loc>\n  </url>" for path in single]
     (ROOT / "sitemap.xml").write_text(
@@ -1435,10 +1654,11 @@ def main():
     seasons = build_seasons(boards)
     specials = build_specials(boards)
     count = build_count(boards)
+    posts = build_blog()
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics],
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
                   ["/play/", "/privacy.html"])
-    print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, {len(specials)} special, count, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
+    print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, {len(specials)} special, count, {len(posts)} posts, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")
 
 
