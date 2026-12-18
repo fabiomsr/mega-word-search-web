@@ -68,10 +68,11 @@ def main():
 
     for language in LANGUAGES:
         folder = os.path.join(CONTENT, "words", language)
-        ids = read_json(os.path.join(folder, "categories.json"))["categories"]
+        index = read_json(os.path.join(folder, "categories.json"))
         write_json(f"words-{language}.json", {
             "language": language,
-            "categories": [read_json(os.path.join(folder, f"{id}.json")) for id in ids],
+            "categories": [read_json(os.path.join(folder, f"{id}.json")) for id in index["categories"]],
+            "more": [read_json(os.path.join(folder, f"{id}.json")) for id in index.get("more", [])],
         })
     write_json("worlds.json", read_json(os.path.join(CONTENT, "worlds", "worlds.json")))
     write_json("emoji.json", read_json(os.path.join(CONTENT, "emoji", "emoji.json")))

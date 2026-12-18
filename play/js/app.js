@@ -748,7 +748,7 @@ function customScreen() {
             custom.categories = [];
             custom.board = core.BoardKind.Letters;
           }],
-          ...bank.categories.map((category) => [category.name, () => custom.categories.includes(category.id), () => toggleCategory(category.id)]),
+          ...bank.allCategories.map((category) => [category.name, () => custom.categories.includes(category.id), () => toggleCategory(category.id)]),
           ...[[tr("Pocas letras"), core.BoardKind.FewLetters], [tr("Símbolos"), core.BoardKind.Symbols], [tr("Emojis"), core.BoardKind.Emoji],
             [tr("Números"), core.BoardKind.Numbers]].map(([label, kind]) => [label, () => custom.board === kind, () => {
             custom.categories = [];
@@ -797,7 +797,7 @@ function toggleCategory(id) {
   const at = custom.categories.indexOf(id);
   if (at >= 0) custom.categories.splice(at, 1);
   else custom.categories.push(id);
-  const order = bank.categories.map((category) => category.id);
+  const order = bank.allCategories.map((category) => category.id);
   custom.categories.sort((a, b) => order.indexOf(a) - order.indexOf(b));
 }
 
@@ -904,7 +904,7 @@ function parseShared(params) {
   const board = params.get("board") ?? core.BoardKind.Letters;
   if (Object.values(core.BoardKind).includes(board)) result.board = board;
   if (result.board === core.BoardKind.Letters && params.get("cats")) {
-    const order = bank.categories.map((category) => category.id);
+    const order = bank.allCategories.map((category) => category.id);
     result.categories = order.filter((id) => params.get("cats").split(",").includes(id));
   }
   const time = core.TIME_LIMITS.indexOf(Number(params.get("time") ?? 0));

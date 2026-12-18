@@ -55,21 +55,64 @@ HOME = {
 # Topic pages: the word categories of play/content/words-<lang>.json, with each language's URL and names.
 # The seed fixes the board; changing it (or the words, or the generator) changes the page's puzzle.
 TOPICS = [
-    # category id, seed, {lang: (slug, name in titles)}
-    ("animales", 101, {"en": ("animals", "Animals"), "es": ("animales", "animales"), "de": ("tiere", "Tiere")}),
-    ("frutas", 102, {"en": ("fruit", "Fruit"), "es": ("frutas", "frutas"), "de": ("obst", "Obst")}),
-    ("verduras", 103, {"en": ("vegetables", "Vegetables"), "es": ("verduras", "verduras"), "de": ("gemuese", "Gemüse")}),
-    ("colores", 104, {"en": ("colors", "Colors"), "es": ("colores", "colores"), "de": ("farben", "Farben")}),
-    ("paises", 105, {"en": ("countries", "Countries"), "es": ("paises", "países"), "de": ("laender", "Länder")}),
-    ("ciudades", 106, {"en": ("cities", "Cities"), "es": ("ciudades", "ciudades"), "de": ("staedte", "Städte")}),
-    ("profesiones", 107, {"en": ("jobs", "Jobs"), "es": ("profesiones", "profesiones"), "de": ("berufe", "Berufe")}),
-    ("deportes", 108, {"en": ("sports", "Sports"), "es": ("deportes", "deportes"), "de": ("sport", "Sport")}),
+    # category id, seed, {lang: (slug, name in titles)}; in Spanish, the name with its «de» (Sopa de letras del mar).
+    # The first ten are the game's first categories (WordBank.Categories); the rest, its other ones (play/content's
+    # "more", in the game's categories.json order), with seeds from 111.
+    ("animales", 101, {"en": ("animals", "Animals"), "es": ("animales", "de animales"), "de": ("tiere", "Tiere")}),
+    ("frutas", 102, {"en": ("fruit", "Fruit"), "es": ("frutas", "de frutas"), "de": ("obst", "Obst")}),
+    ("verduras", 103, {"en": ("vegetables", "Vegetables"), "es": ("verduras", "de verduras"), "de": ("gemuese", "Gemüse")}),
+    ("colores", 104, {"en": ("colors", "Colors"), "es": ("colores", "de colores"), "de": ("farben", "Farben")}),
+    ("paises", 105, {"en": ("countries", "Countries"), "es": ("paises", "de países"), "de": ("laender", "Länder")}),
+    ("ciudades", 106, {"en": ("cities", "Cities"), "es": ("ciudades", "de ciudades"), "de": ("staedte", "Städte")}),
+    ("profesiones", 107, {"en": ("jobs", "Jobs"), "es": ("profesiones", "de profesiones"), "de": ("berufe", "Berufe")}),
+    ("deportes", 108, {"en": ("sports", "Sports"), "es": ("deportes", "de deportes"), "de": ("sport", "Sport")}),
     ("instrumentos", 109, {"en": ("musical-instruments", "Musical instruments"),
-                           "es": ("instrumentos-musicales", "instrumentos musicales"),
+                           "es": ("instrumentos-musicales", "de instrumentos musicales"),
                            "de": ("musikinstrumente", "Musikinstrumente")}),
-    ("ropa", 110, {"en": ("clothes", "Clothes"), "es": ("ropa", "ropa"), "de": ("kleidung", "Kleidung")}),
+    ("ropa", 110, {"en": ("clothes", "Clothes"), "es": ("ropa", "de ropa"), "de": ("kleidung", "Kleidung")}),
+    ("comida", 111, {"en": ("food", "Food"), "es": ("comida", "de comida"), "de": ("essen", "Essen")}),
+    ("bebidas", 112, {"en": ("drinks", "Drinks"), "es": ("bebidas", "de bebidas"), "de": ("getraenke", "Getränke")}),
+    ("postres", 113, {"en": ("desserts", "Desserts"), "es": ("postres", "de postres"), "de": ("desserts", "Desserts")}),
+    ("transporte", 114, {"en": ("transportation", "Transportation"), "es": ("transporte", "de transporte"), "de": ("verkehrsmittel", "Verkehrsmittel")}),
+    ("cuerpo", 115, {"en": ("body-parts", "Body Parts"), "es": ("partes-del-cuerpo", "de partes del cuerpo"), "de": ("koerperteile", "Körperteile")}),
+    ("muebles", 116, {"en": ("furniture", "Furniture"), "es": ("muebles", "de muebles"), "de": ("moebel", "Möbel")}),
+    ("hogar", 117, {"en": ("household-items", "Household Items"), "es": ("objetos-del-hogar", "de objetos del hogar"), "de": ("haushalt", "Haushalt")}),
+    ("herramientas", 118, {"en": ("tools", "Tools"), "es": ("herramientas", "de herramientas"), "de": ("werkzeuge", "Werkzeuge")}),
+    ("tecnologia", 119, {"en": ("technology", "Technology"), "es": ("tecnologia", "de tecnología"), "de": ("technik", "Technik")}),
+    ("electronica", 120, {"en": ("electronics", "Electronics"), "es": ("electronica", "de electrónica"), "de": ("elektronik", "Elektronik")}),
+    ("naturaleza", 121, {"en": ("nature", "Nature"), "es": ("naturaleza", "de la naturaleza"), "de": ("natur", "Natur")}),
+    ("plantas", 122, {"en": ("plants", "Plants"), "es": ("plantas", "de plantas"), "de": ("pflanzen", "Pflanzen")}),
+    ("arboles", 123, {"en": ("trees", "Trees"), "es": ("arboles", "de árboles"), "de": ("baeume", "Bäume")}),
+    ("flores", 124, {"en": ("flowers", "Flowers"), "es": ("flores", "de flores"), "de": ("blumen", "Blumen")}),
+    ("insectos", 125, {"en": ("insects", "Insects"), "es": ("insectos", "de insectos"), "de": ("insekten", "Insekten")}),
+    ("aves", 126, {"en": ("birds", "Birds"), "es": ("aves", "de aves"), "de": ("voegel", "Vögel")}),
+    ("peces", 127, {"en": ("fish", "Fish"), "es": ("peces", "de peces"), "de": ("fische", "Fische")}),
+    ("reptiles", 128, {"en": ("reptiles-and-amphibians", "Reptiles and Amphibians"), "es": ("reptiles-y-anfibios", "de reptiles y anfibios"), "de": ("reptilien-und-amphibien", "Reptilien und Amphibien")}),
+    ("espacio", 129, {"en": ("space", "Space"), "es": ("espacio", "del espacio"), "de": ("weltall", "Weltall")}),
+    ("clima", 130, {"en": ("weather", "Weather"), "es": ("tiempo-y-clima", "del tiempo y el clima"), "de": ("wetter", "Wetter")}),
+    ("familia", 131, {"en": ("family", "Family"), "es": ("familia", "de la familia"), "de": ("familie", "Familie")}),
+    ("emociones", 132, {"en": ("feelings", "Feelings"), "es": ("emociones", "de emociones"), "de": ("gefuehle", "Gefühle")}),
+    ("musica", 133, {"en": ("music", "Music"), "es": ("musica", "de música"), "de": ("musik", "Musik")}),
+    ("cine", 134, {"en": ("movies", "Movies"), "es": ("cine", "de cine"), "de": ("kino", "Kino")}),
+    ("literatura", 135, {"en": ("literature", "Literature"), "es": ("literatura", "de literatura"), "de": ("literatur", "Literatur")}),
+    ("juegos", 136, {"en": ("games", "Games"), "es": ("juegos", "de juegos"), "de": ("spiele", "Spiele")}),
+    ("escuela", 137, {"en": ("school", "School"), "es": ("escuela", "de la escuela"), "de": ("schule", "Schule")}),
+    ("ciencia", 138, {"en": ("science", "Science"), "es": ("ciencia", "de ciencia"), "de": ("wissenschaft", "Wissenschaft")}),
+    ("arquitectura", 139, {"en": ("architecture", "Architecture"), "es": ("arquitectura", "de arquitectura"), "de": ("architektur", "Architektur")}),
+    ("mitologia", 140, {"en": ("mythology", "Mythology"), "es": ("mitologia", "de mitología"), "de": ("mythologie", "Mythologie")}),
+    ("materiales", 141, {"en": ("materials", "Materials"), "es": ("materiales", "de materiales"), "de": ("materialien", "Materialien")}),
+    ("joyas", 142, {"en": ("jewels-and-gems", "Jewels and Gems"), "es": ("joyas-y-gemas", "de joyas y gemas"), "de": ("schmuck-und-edelsteine", "Schmuck und Edelsteine")}),
+    ("accesorios", 143, {"en": ("accessories", "Accessories"), "es": ("accesorios", "de accesorios"), "de": ("accessoires", "Accessoires")}),
+    ("lugares", 144, {"en": ("places", "Places"), "es": ("lugares", "de lugares"), "de": ("orte", "Orte")}),
+    ("mar", 145, {"en": ("ocean", "Ocean"), "es": ("mar", "del mar"), "de": ("meer", "Meer")}),
+    ("montanas", 146, {"en": ("mountains", "Mountains"), "es": ("montanas", "de montañas"), "de": ("berge", "Berge")}),
+    ("hobbies", 147, {"en": ("hobbies", "Hobbies"), "es": ("aficiones", "de aficiones"), "de": ("hobbys", "Hobbys")}),
+    ("adjetivos", 148, {"en": ("adjectives", "Adjectives"), "es": ("adjetivos", "de adjetivos"), "de": ("adjektive", "Adjektive")}),
+    ("verbos", 149, {"en": ("verbs", "Verbs"), "es": ("verbos", "de verbos"), "de": ("verben", "Verben")}),
+    ("adverbios", 150, {"en": ("adverbs", "Adverbs"), "es": ("adverbios", "de adverbios"), "de": ("adverbien", "Adverbien")}),
 ]
 TOPIC_SIZE = 20
+MORE_TOPICS = 12  # topics linked from the foot of each word search page
 # The giant word search: one board of words of every topic, to print on A3 (and an 80×80 to play).
 GIANT_SIZE = 60
 GIANT_SEED = 2026
@@ -406,7 +449,7 @@ TEXT = {
         "topic_h1": "{name} word search",
         "topic_description": "A free {lname} word search: {count} words hidden in a {size}×{size} grid, across, "
                              "down and diagonally. Print it, check the solution or play it online.",
-        "topic_lead": "Find the {count} {lname} hidden in this {size}×{size} grid: across, down and diagonally. "
+        "topic_lead": "Find the {count} words hidden in this {lname} word search, a {size}×{size} grid: across, down and diagonally. "
                       "Print it, play it online or check the solution.",
         "words_heading": "Words to find",
         "play": "Play it online",
@@ -530,11 +573,11 @@ TEXT = {
         "maker_reasons": {"short": "Demasiado cortas (mínimo 3 letras):", "long": "Demasiado largas para este tamaño:",
                           "digits": "Solo letras, por favor:", "repeated": "Repetidas:",
                           "blocked": "No permitidas:", "many": "Más de 100 palabras, se quedan fuera:"},
-        "topic_title": "Sopa de letras de {name} — Para imprimir y jugar online gratis",
-        "topic_h1": "Sopa de letras de {name}",
-        "topic_description": "Sopa de letras de {lname} gratis: {count} palabras escondidas en una cuadrícula de "
+        "topic_title": "Sopa de letras {name} — Para imprimir y jugar online gratis",
+        "topic_h1": "Sopa de letras {name}",
+        "topic_description": "Sopa de letras {lname} gratis: {count} palabras escondidas en una cuadrícula de "
                              "{size}×{size}, en horizontal, vertical y diagonal. Imprímela, mira la solución o juégala online.",
-        "topic_lead": "Encuentra las {count} palabras de {lname} escondidas en esta sopa de {size}×{size}: en horizontal, "
+        "topic_lead": "Encuentra las {count} palabras {lname} escondidas en esta sopa de {size}×{size}: en horizontal, "
                       "vertical y diagonal. Imprímela, juégala online o mira la solución.",
         "words_heading": "Palabras que buscar",
         "play": "Jugar online",
@@ -1053,7 +1096,13 @@ def topic_cards(lang, boards, skip=None):
     """Links to every word search (but `skip`), all together."""
     order = [0, 2, 3, 4, 1]  # the topics last: there are many of them
     groups = card_groups(lang, boards, skip)
-    cards = [c for i in order for c in groups[i][1]]
+    # Of the topics, the next MORE_TOPICS after this one (all of them, from the first, on other pages), so that
+    # every topic gets links from a few others; the directory has them all.
+    ids = [category for category, _, _ in TOPICS]
+    at = ids.index(skip) + 1 if skip in ids else 0
+    pick = {ids[(at + i) % len(ids)] for i in range(MORE_TOPICS)}
+    topics = [c for (category, _, _), c in zip([x for x in TOPICS if x[0] != skip], groups[1][1]) if category in pick]
+    cards = [c for i in order[:-1] for c in groups[i][1]] + topics
     return '<div class="topics">\n' + indent("\n".join(cards), 2) + "\n</div>"
 
 

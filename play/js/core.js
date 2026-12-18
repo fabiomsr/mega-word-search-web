@@ -203,18 +203,25 @@ export function inventedWord(characters) {
   return { text: characters, category: INVENTED_CATEGORY, letters: characters };
 }
 
-/** A language's words: { language, categories: [{ id, name, hint, words: [entry] }] }, from words-<lang>.json. */
+/**
+ * A language's words: { language, categories: [{ id, name, hint, words: [entry] }], more: [...] }, from
+ * words-<lang>.json. As the game's WordBank: `categories` are the first ones (the ones the challenges, Wordittos,
+ * kittens and random words choose among), `allCategories` those and then `more` (chosen by name: a custom game).
+ */
 export function makeWordBank(data, hintFor) {
-  const categories = data.categories.map((category) => ({
+  const make = (category) => ({
     id: category.id,
     name: category.name,
     hint: category.hint || hintFor(category.name),
     words: category.words.map((text) => wordEntry(text, category.id, data.language)),
-  }));
-  const byId = new Map(categories.map((category) => [category.id, category]));
+  });
+  const categories = data.categories.map(make);
+  const allCategories = [...categories, ...(data.more || []).map(make)];
+  const byId = new Map(allCategories.map((category) => [category.id, category]));
   return {
     language: data.language,
     categories,
+    allCategories,
     contains: (id) => byId.has(id),
     get: (id) => byId.get(id),
     /** The words of several categories with different letters, each from the first category that has it. */
