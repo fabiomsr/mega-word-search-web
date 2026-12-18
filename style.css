@@ -448,3 +448,17 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws-message p { color: #000; }
   .ws.solved .ws-grid span[data-m] { outline: 1.5pt dashed #000; }
 }
+
+/* Large print word searches (large-print.js): the topic and size, a board with big letters, the words big too. */
+.large-options { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 0 0 24px; }
+.large-options label { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
+.large-options select { font: inherit; font-weight: 400; color: var(--text); background: var(--panel); border: 0; border-radius: 10px; padding: 8px 10px; }
+.ws-page.large { --grid-max: 640px; }
+.ws-page.large .ws-grid { font-weight: 700; }
+.ws-page.large .ws-words { font-size: 20px; }
+@media print {
+  .large-options { display: none !important; }
+  .ws-page.large .ws-grid { font-size: calc((100cqi - 0.4cm) / var(--n) * 0.66); }
+  .ws-page.large .ws-list h2 { font-size: 18pt; }
+  .ws-page.large .ws-words { grid-template-columns: repeat(3, 1fr); font-size: 18pt; gap: 6pt 12pt; }
+}

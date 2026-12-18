@@ -121,6 +121,9 @@ GIANT_SIZE = 60
 GIANT_SEED = 2026
 GIANT_PLAY_SEED = 8080
 GIANT_PATH = {"en": "/giant-word-search/", "es": "/es/sopa-de-letras-gigante/", "de": "/de/riesiges-suchraetsel/"}
+# Large print word searches (large-print.js): a small board of a topic, chosen in the page; its own is of LARGE_TOPIC.
+LARGE_PATH = {"en": "/large-print-word-search/", "es": "/es/sopa-de-letras-letra-grande/", "de": "/de/suchraetsel-grossdruck/"}
+LARGE_TOPIC, LARGE_SEED, LARGE_SIZE = "animales", 6001, 15
 TOPIC_URL_OPTIONS = "size=20&words=normal&shapes=hvd&board=letters"  # tools/topic-boards.mjs's TOPIC_CUSTOM
 
 # The seasonal word searches: boards of their own words (not a category of the game), made as the word search maker
@@ -372,6 +375,19 @@ TEXT = {
     "en": {
         "print_solution": "Print with solution",
         "solution_title": "Solution: {0}",
+        "large_card": 'Large print word search',
+        "large_card_text": 'Big letters, 15×15 or 12×12, on any topic.',
+        "large_title": 'Large Print Word Search Printable — Free, Big Letters, with Answer Key',
+        "large_h1": 'Large print word search to print',
+        "large_description": 'Free large print word searches to print: 15×15 or 12×12 grids with big, clear letters and {count} words, on any of 50 topics, with the answer key. Easy on the eyes, for seniors and young kids.',
+        "large_lead": 'Big, clear letters on a small grid: {count} words of a topic of your choice, across, down and diagonally, never backwards. Printed on A4 or Letter, each letter is almost a centimetre high. Print it with its answer key, as many as you like.',
+        "large_topic": 'Topic',
+        "large_size": 'Size',
+        "large_size15": '15×15 (12 words)',
+        "large_size12": '12×12 (10 words, even bigger letters)',
+        "large_another": 'Another puzzle',
+        "large_info_h2": 'Word searches that are easy to read',
+        "large_info": ['Most printable word searches squeeze 20 or more letters into each row, in small type. These keep it to 15 or 12, so that the letters fill the page: about 1.2 cm (half an inch) a square on A4 or Letter, 1.5 cm on a 12×12. The words to find are printed big too.', 'The words only go across, down and diagonally, left to right and top to bottom, never backwards, which keeps them relaxing for older adults, people with low vision and children who are learning to read.', 'Pick a topic and a size, press “Another puzzle” for a new one, and print it. The link keeps your topic and board, so you can bookmark it or send it to someone. Each print can have its answer key on a second page.'],
         "giant_card": "Giant word search",
         "giant_title": "Giant Word Search Printable — {size}×{size} with {count} Words, Free with Answer Key",
         "giant_h1": "Giant word search to print",
@@ -524,6 +540,19 @@ TEXT = {
     "es": {
         "print_solution": "Imprimir con solución",
         "solution_title": "Solución: {0}",
+        "large_card": 'Sopa de letras de letra grande',
+        "large_card_text": 'Letras grandes, 15×15 o 12×12, del tema que quieras.',
+        "large_title": 'Sopa de letras de letra grande para imprimir — Gratis, fácil de leer y con solución',
+        "large_h1": 'Sopa de letras de letra grande para imprimir',
+        "large_description": 'Sopas de letras de letra grande gratis para imprimir: cuadrículas de 15×15 o 12×12 con letras grandes y claras y {count} palabras, de 50 temas, con su solución. Fáciles de leer, para mayores y para niños pequeños.',
+        "large_lead": 'Letras grandes y claras en una cuadrícula pequeña: {count} palabras del tema que elijas, en horizontal, vertical y diagonal, nunca al revés. En un A4, cada letra mide casi un centímetro. Imprímela con su solución, tantas como quieras.',
+        "large_topic": 'Tema',
+        "large_size": 'Tamaño',
+        "large_size15": '15×15 (12 palabras)',
+        "large_size12": '12×12 (10 palabras, letras aún más grandes)',
+        "large_another": 'Otra sopa',
+        "large_info_h2": 'Sopas de letras fáciles de leer',
+        "large_info": ['Casi todas las sopas de letras para imprimir meten 20 letras o más en cada fila, con letra pequeña. Estas se quedan en 15 o 12, para que las letras llenen la hoja: unos 1,2 cm por casilla en un A4 (1,5 cm en la de 12×12). Las palabras que buscar también van en grande.', 'Las palabras solo van en horizontal, vertical y diagonal, de izquierda a derecha y de arriba abajo, nunca al revés: así son tranquilas para personas mayores, con poca vista o niños que empiezan a leer.', 'Elige un tema y un tamaño, pulsa «Otra sopa» para hacer otra e imprímela. El enlace guarda el tema y el tablero, así que puedes guardarlo o mandárselo a alguien. Cada una se imprime, si quieres, con la solución en otra hoja.'],
         "giant_card": "Sopa de letras gigante",
         "giant_title": "Sopa de letras gigante para imprimir — {size}×{size} con {count} palabras, gratis y con solución",
         "giant_h1": "Sopa de letras gigante para imprimir",
@@ -677,6 +706,19 @@ TEXT = {
     "de": {
         "print_solution": "Mit Lösung drucken",
         "solution_title": "Lösung: {0}",
+        "large_card": 'Suchrätsel in Großdruck',
+        "large_card_text": 'Große Buchstaben, 15×15 oder 12×12, zu jedem Thema.',
+        "large_title": 'Suchrätsel in Großdruck zum Ausdrucken — Kostenlos, gut lesbar, mit Lösung',
+        "large_h1": 'Suchrätsel in Großdruck zum Ausdrucken',
+        "large_description": 'Kostenlose Suchrätsel in Großdruck zum Ausdrucken: 15×15- oder 12×12-Gitter mit großen, klaren Buchstaben und {count} Wörtern, zu 50 Themen, mit Lösung. Gut lesbar, für Senioren und kleine Kinder.',
+        "large_lead": 'Große, klare Buchstaben in einem kleinen Gitter: {count} Wörter zu einem Thema deiner Wahl, waagerecht, senkrecht und diagonal, nie rückwärts. Auf A4 ist jeder Buchstabe fast einen Zentimeter hoch. Drucke es mit Lösung aus, so viele du willst.',
+        "large_topic": 'Thema',
+        "large_size": 'Größe',
+        "large_size15": '15×15 (12 Wörter)',
+        "large_size12": '12×12 (10 Wörter, noch größere Buchstaben)',
+        "large_another": 'Neues Rätsel',
+        "large_info_h2": 'Suchrätsel, die sich leicht lesen lassen',
+        "large_info": ['Die meisten Suchrätsel zum Ausdrucken haben 20 oder mehr Buchstaben pro Reihe, in kleiner Schrift. Diese bleiben bei 15 oder 12, damit die Buchstaben das Blatt füllen: etwa 1,2 cm pro Feld auf A4 (1,5 cm beim 12×12). Auch die Wörter zum Suchen sind groß gedruckt.', 'Die Wörter stehen nur waagerecht, senkrecht und diagonal, von links nach rechts und von oben nach unten, nie rückwärts: So bleiben sie entspannt für Senioren, Menschen mit Sehschwäche und Kinder, die gerade lesen lernen.', 'Wähle ein Thema und eine Größe, drück „Neues Rätsel“ für ein anderes und drucke es aus. Der Link behält Thema und Gitter, du kannst ihn also speichern oder verschicken. Auf Wunsch kommt die Lösung auf eine zweite Seite.'],
         "giant_card": "Riesiges Suchrätsel",
         "giant_title": "Riesiges Suchrätsel zum Ausdrucken — {size}×{size} mit {count} Wörtern, kostenlos mit Lösung",
         "giant_h1": "Riesiges Suchrätsel zum Ausdrucken",
@@ -1041,6 +1083,9 @@ def generate_boards():
             arguments.append(json.dumps({"language": lang, "seed": seed, "size": TOPIC_SIZE,
                                          "title": texts[lang]["card"], "words": texts[lang]["words"]}))  # ASCII: jsc misreads UTF-8 arguments
             keys.append((lang, season))
+    for lang in LANGS:
+        arguments.append(json.dumps({"large": LARGE_TOPIC, "language": lang, "seed": LARGE_SEED, "size": LARGE_SIZE}))
+        keys.append((lang, "large"))
     for special, kind, shapes, seed, _ in SPECIALS:
         for lang in LANGS:
             arguments.append(json.dumps({"special": kind, "language": lang, "seed": seed, "shapes": shapes}))
@@ -1120,9 +1165,10 @@ def board_html(lang, board):
         options = TOPIC_URL_OPTIONS.replace("size=20", f"size={side}").replace("&", "&amp;")
         cats = f"&amp;cats={board['category']}" if board["category"] != "-" else ""
         play = f"/play/?seed={board['seed']}&amp;lang={lang}&amp;{options}{cats}"
+    play_button = "" if board.get("large") else f'<a class="button play" href="{play}">{t["play"]}</a>'
     return f"""<div class="ws">
   <div class="buttons ws-actions">
-    <a class="button play" href="{play}">{t["play"]}</a>
+    {play_button}
     <button class="button secondary" type="button" data-ws="print">{t["print"]}</button>
     <button class="button secondary" type="button" data-ws="print-solution" data-title="{esc(t["solution_title"])}">{t["print_solution"]}</button>
     <button class="button secondary" type="button" data-ws="solution" data-hide="{esc(t["hide_solution"])}">{t["solution"]}</button>
@@ -1183,6 +1229,7 @@ def card_groups(lang, boards, skip=None):
     topics = [card("", f"{HUB_PATH[lang]}{names[lang][0]}/", t["topic_h1"].format(name=names[lang][1]), words(category))
               for category, _, names in TOPICS if category != skip]
     big = [card("giant", GIANT_PATH[lang], t["giant_card"], words("giant"))] if skip != "giant" else []
+    big += [card("giant", LARGE_PATH[lang], t["large_card"], t["large_card_text"])] if skip != "large" else []
     big += [card("maker", MAKER_PATH[lang], t["maker_card"], t["maker_card_text"])] if skip != "maker" else []
     big += [card("maker", SOLVER_PATH[lang], t["solver"]["card"], t["solver"]["card_text"])] if skip != "solver" else []
     special = [card("special", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(key))
@@ -1622,6 +1669,56 @@ def build_giant(boards):
                                                             data=data, scripts=scripts), main))
 
 
+def build_large(boards):
+    """Large print word searches: the page's board (LARGE_TOPIC), and a form for another topic, size or board."""
+    for lang in LANGS:
+        t = TEXT[lang]
+        board = boards[(lang, "large")]
+        fields = {"count": len(board["words"])}
+        data = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]),
+                                  (t["large_h1"], LARGE_PATH[lang])])
+        words = json.loads((ROOT / "play" / "content" / f"words-{lang}.json").read_text(encoding="utf-8"))
+        topics = sorted(((c["name"], c["id"]) for c in words["categories"] + words.get("more", [])), key=lambda x: x[0].lower())
+        options = "\n".join(f'<option value="{category}"{" selected" if category == LARGE_TOPIC else ""}>{esc(name)}</option>'
+                            for name, category in topics)
+        config = {"lang": lang, "seed": LARGE_SEED, "labels": labels(lang)}
+        info = "\n".join(f"<p>{p}</p>" for p in t["large_info"])
+        main = f"""<div class="ws-page large">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{t["large_h1"]}</h1>
+  <p class="lead">{t["large_lead"].format(**fields)}</p>
+  <form id="large-options" class="large-options">
+    <label>{t["large_topic"]} <select name="topic">
+{indent(options, 6)}
+    </select></label>
+    <label>{t["large_size"]} <select name="size">
+      <option value="15">{t["large_size15"]}</option>
+      <option value="12">{t["large_size12"]}</option>
+    </select></label>
+    <button class="button" type="submit">{t["large_another"]}</button>
+  </form>
+  <div id="large" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+{indent(board_html(lang, board), 4)}
+  </div>
+</div>
+
+<section class="maker-info">
+  <h2>{t["large_info_h2"]}</h2>
+{indent(info, 2)}
+</section>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip="large"), 2)}
+</section>"""
+        scripts = ['<script src="/wordsearch.js" defer></script>', '<script type="module" src="/large-print.js"></script>']
+        write(LARGE_PATH[lang], page(lang, LARGE_PATH, head(lang, LARGE_PATH, t["large_title"],
+                                                            t["large_description"].format(**fields),
+                                                            data=data, scripts=scripts), main))
+
+
 # ---- Blog ----
 
 BLOG_DIR = ROOT / "tools" / "blog"
@@ -1894,12 +1991,13 @@ def main():
     build_maker(boards)
     build_solver(boards)
     build_giant(boards)
+    build_large(boards)
     seasons = build_seasons(boards)
     specials = build_specials(boards)
     count = build_count(boards)
     posts = build_blog()
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, SOLVER_PATH, GIANT_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, SOLVER_PATH, GIANT_PATH, LARGE_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
                   ["/play/", "/privacy.html"])
     print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, {len(specials)} special, count, {len(posts)} posts, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")

@@ -107,6 +107,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/giant-word-search/"/>
   </url>
   <url>
+    <loc>https://sglora.com/large-print-word-search/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/large-print-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-letra-grande/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-grossdruck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/large-print-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/sopa-de-letras-letra-grande/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/large-print-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-letra-grande/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-grossdruck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/large-print-word-search/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/suchraetsel-grossdruck/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/large-print-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-letra-grande/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/suchraetsel-grossdruck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/large-print-word-search/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/daily-word-search/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/daily-word-search/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/sopa-de-letras-del-dia/"/>

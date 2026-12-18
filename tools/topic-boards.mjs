@@ -7,11 +7,13 @@
 // pages), made as the word search maker and a shared link with w=… make it.
 // {"special": "few" | "symbols" | "emoji" | "numbers" | "letters", "language", "seed", "shapes": "hvd"…} is a special board
 // (a shared link's board=… and shapes=…; "letters" of every category, for the snakes), 20×20 with «normal» words; and
-// {"count": "few" | "numbers", "seed", "labels"} a count puzzle (count.js), as its markup.
+// {"count": "few" | "numbers", "seed", "labels"} a count puzzle (count.js), as its markup; and
+// {"large": category, "language", "seed", "size"} a large print board (large-print.js).
 // JSON arguments go in ASCII (\u escapes): jsc misreads UTF-8 ones.
 import * as core from "../play/js/core.js";
 import * as own from "../play/js/own-words.js";
 import { countPuzzle, countMarkup } from "../count.js";
+import { largePuzzle } from "../large-print.js";
 
 export const TOPIC_CUSTOM = { size: 0, amount: 1, horizontal: true, vertical: true, diagonal: true };
 
@@ -51,6 +53,10 @@ const boards = globalThis.arguments.map((argument) => {
       return { category: "count", seed: options.seed, html: countMarkup(puzzle, options.labels) };
     }
     if (options.special) return specialBoard(options);
+    if (options.large) {
+      const puzzle = largePuzzle(bankOf(options.language), options.large, options.seed, options.size);
+      return { ...describe(options.language, options.large, options.seed, puzzle), large: true };
+    }
     const { category, seed, custom, puzzle } = ownBoard(options);
     return describe(custom.own.lang, category, seed, puzzle, custom.own);
   }
