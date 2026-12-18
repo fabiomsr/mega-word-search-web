@@ -22,6 +22,8 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
+from topic_texts import TOPIC_TEXTS  # tools/topic_texts.py: a paragraph of its own for each topic page
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sglora.com"
 GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.sglora.megawordsearch"
@@ -465,6 +467,8 @@ TEXT = {
         "daily_card": "Daily word search",
         "daily_card_text": "A new puzzle every day.",
         "topic_card_text": "{count} words, {size}×{size}",
+        "topic_about": "About this word search",
+        "topic_words": "This one hides {words}, among others. “{shuffle}” makes a new board with other words of the {total} in this topic.",
         "daily_title": "Daily Word Search — A New Free Puzzle Every Day | Mega Word Search",
         "daily_h1": "Daily word search",
         "daily_description": "A new free word search every day: a different topic each day, to play online or print, "
@@ -593,6 +597,8 @@ TEXT = {
         "daily_card": "Sopa de letras del día",
         "daily_card_text": "Una nueva cada día.",
         "topic_card_text": "{count} palabras, {size}×{size}",
+        "topic_about": "Sobre esta sopa de letras",
+        "topic_words": "Esta esconde {words}, entre otras. «{shuffle}» hace un tablero nuevo con otras de las {total} palabras del tema.",
         "daily_title": "Sopa de letras del día — Una nueva gratis cada día | Mega Word Search",
         "daily_h1": "Sopa de letras del día",
         "daily_description": "Una sopa de letras nueva y gratis cada día, de un tema distinto, para jugar online o "
@@ -722,6 +728,8 @@ TEXT = {
         "daily_card": "Suchrätsel des Tages",
         "daily_card_text": "Jeden Tag ein neues.",
         "topic_card_text": "{count} Wörter, {size}×{size}",
+        "topic_about": "Über dieses Suchrätsel",
+        "topic_words": "Darin stecken unter anderem {words}. „{shuffle}“ macht ein neues Gitter mit anderen der {total} Wörter des Themas.",
         "daily_title": "Suchrätsel des Tages — Jeden Tag ein neues, kostenlos | Mega Word Search",
         "daily_h1": "Suchrätsel des Tages",
         "daily_description": "Jeden Tag ein neues kostenloses Suchrätsel zu einem anderen Thema, online spielen oder "
@@ -933,6 +941,17 @@ def write(path, text):
 
 # ---- Word searches ----
 
+AND = {"en": lambda w: f"{w[0]}, {w[1]} and {w[2]}", "es": lambda w: f"{w[0]}, {w[1]} y {w[2]}",
+       "de": lambda w: f"{w[0]}, {w[1]} und {w[2]}"}
+
+
+def topic_total(lang, category):
+    """How many words the topic has (its own, as play/js/core.js's wordsOf counts them)."""
+    data = json.loads((ROOT / "play" / "content" / f"words-{lang}.json").read_text(encoding="utf-8"))
+    entry = next(c for c in data["categories"] + data.get("more", []) if c["id"] == category)
+    return len(entry["words"])
+
+
 def generate_boards():
     """The topic boards, from play/js/core.js: {(lang, category): board}."""
     arguments = [f"{lang}:{category}:{seed}" for category, seed, _ in TOPICS for lang in LANGS]
@@ -1136,6 +1155,12 @@ def build_topics(boards):
   <p class="lead">{t["topic_lead"].format(**fields)}</p>
 {indent(shuffle_html(lang, board, {"category": category}), 2)}
 </div>
+
+<section class="topic-about">
+  <h2>{t["topic_about"]}</h2>
+  <p>{esc(TOPIC_TEXTS[category][lang])}</p>
+  <p>{esc(t["topic_words"].format(words=AND[lang]([w["text"].upper() for w in board["words"][:3]]), shuffle=t["shuffle"], total=topic_total(lang, category)))}</p>
+</section>
 
 {promo_html(lang)}
 

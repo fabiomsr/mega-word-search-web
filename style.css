@@ -242,7 +242,7 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 @media print {
   :root { color-scheme: light; }
   body { background: #fff; color: #000; font-size: 12pt; }
-  header.top, footer, .crumbs, .ws-actions, .promo, .more, .lead, .note { display: none !important; }
+  header.top, footer, .crumbs, .ws-actions, .promo, .more, .lead, .note, .topic-about { display: none !important; }
   .ws-page { padding: 0; }
   .ws-page h1 { font-size: 22pt; margin: 0 0 12pt; }
   .ws-board { grid-template-columns: 1fr; gap: 12pt; }
@@ -399,3 +399,8 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .post figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
 .post blockquote { margin: 20px 0; padding: 4px 18px; border-left: 4px solid var(--accent); color: var(--muted); }
 .post-back { margin-top: 36px; }
+
+/* A topic page's own paragraph, under its word search. */
+.topic-about { max-width: 760px; margin: 8px 0 32px; padding: 0; }
+.topic-about h2 { font-size: 24px; margin: 0 0 10px; }
+.topic-about p { line-height: 1.65; color: var(--muted); margin: 0 0 12px; }
