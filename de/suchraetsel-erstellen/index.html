@@ -59,6 +59,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Kann ich in meinem Suchrätsel eine Botschaft verstecken?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja: Öffne „Geheime Botschaft hinzufügen“ und schreib sie. Ihre Buchstaben kommen in Felder mit Punkt, die kein Wort nutzt, über das Gitter verteilt, und einige Buchstaben der Wörter bekommen auch einen Punkt: Sind alle Wörter gefunden, ergeben die übrigen Punkt-Buchstaben Reihe für Reihe die Botschaft. Striche unter der Wortliste zeigen ihre Länge, und die Lösung zeigt sie."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Kann ich für jedes Kind ein anderes Suchrätsel drucken?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -135,7 +143,7 @@
         <nav class="crumbs"><a href="/de/">Mega Word Search</a> › <a href="/de/suchraetsel/">Suchrätsel</a></nav>
         <h1>Suchrätsel erstellen, klein oder riesig</h1>
         <p class="lead">Schreib deine Wörter, oder lass dir von einer KI eine Liste geben und füge sie ein, und erstelle ein Suchrätsel zum Ausdrucken (mit Lösung) oder online Spielen: ein kleines für zwischendurch oder ein riesiges mit bis zu 80×80 für die Wand. Teile es per Link: Nichts wird gespeichert.</p>
-        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;de&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Gesuchte Wörter&quot;, &quot;play&quot;: &quot;Online spielen&quot;, &quot;print&quot;: &quot;Drucken&quot;, &quot;printSolution&quot;: &quot;Mit Lösung drucken&quot;, &quot;solutionTitle&quot;: &quot;Lösung: {0}&quot;, &quot;solution&quot;: &quot;Lösung zeigen&quot;, &quot;hide&quot;: &quot;Lösung verbergen&quot;}, &quot;count&quot;: &quot;{0} von {1} Wörtern&quot;, &quot;prompt&quot;: &quot;Gib mir eine Liste mit {1} Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, durch Kommas getrennt und sonst nichts.&quot;, &quot;topicPlaceholder&quot;: &quot;[Thema]&quot;, &quot;copied&quot;: &quot;Kopiert: Füge sie in deine KI ein (ChatGPT, Gemini, Claude …) und bring ihre Liste hierher.&quot;, &quot;noWords&quot;: &quot;Schreib mindestens ein Wort mit 3 oder mehr Buchstaben.&quot;, &quot;noShapes&quot;: &quot;Wähle mindestens eine Richtung.&quot;, &quot;missing&quot;: &quot;Diese passten nicht hinein; probiere eine größere Größe:&quot;, &quot;yourWords&quot;: &quot;Mein Suchrätsel&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Zu kurz (mindestens 3 Buchstaben):&quot;, &quot;long&quot;: &quot;Zu lang für diese Größe:&quot;, &quot;digits&quot;: &quot;Bitte nur Buchstaben:&quot;, &quot;repeated&quot;: &quot;Doppelt:&quot;, &quot;blocked&quot;: &quot;Nicht erlaubt:&quot;, &quot;many&quot;: &quot;Mehr als 100 Wörter, weggelassen:&quot;}, &quot;bigger&quot;: &quot;Größer machen&quot;, &quot;shapeNames&quot;: [&quot;Waagerecht&quot;, &quot;Senkrecht&quot;, &quot;Diagonal&quot;, &quot;Auch rückwärts&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;Druckerstandard&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Letter&quot;, &quot;tabloid&quot;: &quot;Tabloid (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;{0} Versionen drucken&quot;, &quot;classVersion&quot;: &quot;{0} · Version {1}&quot;, &quot;classKey&quot;: &quot;Lösung · Version {0}&quot;, &quot;className&quot;: &quot;Name:&quot;}">
+        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;de&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Gesuchte Wörter&quot;, &quot;play&quot;: &quot;Online spielen&quot;, &quot;print&quot;: &quot;Drucken&quot;, &quot;printSolution&quot;: &quot;Mit Lösung drucken&quot;, &quot;solutionTitle&quot;: &quot;Lösung: {0}&quot;, &quot;solution&quot;: &quot;Lösung zeigen&quot;, &quot;hide&quot;: &quot;Lösung verbergen&quot;}, &quot;count&quot;: &quot;{0} von {1} Wörtern&quot;, &quot;prompt&quot;: &quot;Gib mir eine Liste mit {1} Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, durch Kommas getrennt und sonst nichts.&quot;, &quot;topicPlaceholder&quot;: &quot;[Thema]&quot;, &quot;copied&quot;: &quot;Kopiert: Füge sie in deine KI ein (ChatGPT, Gemini, Claude …) und bring ihre Liste hierher.&quot;, &quot;noWords&quot;: &quot;Schreib mindestens ein Wort mit 3 oder mehr Buchstaben.&quot;, &quot;noShapes&quot;: &quot;Wähle mindestens eine Richtung.&quot;, &quot;missing&quot;: &quot;Diese passten nicht hinein; probiere eine größere Größe:&quot;, &quot;yourWords&quot;: &quot;Mein Suchrätsel&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Zu kurz (mindestens 3 Buchstaben):&quot;, &quot;long&quot;: &quot;Zu lang für diese Größe:&quot;, &quot;digits&quot;: &quot;Bitte nur Buchstaben:&quot;, &quot;repeated&quot;: &quot;Doppelt:&quot;, &quot;blocked&quot;: &quot;Nicht erlaubt:&quot;, &quot;many&quot;: &quot;Mehr als 100 Wörter, weggelassen:&quot;}, &quot;bigger&quot;: &quot;Größer machen&quot;, &quot;shapeNames&quot;: [&quot;Waagerecht&quot;, &quot;Senkrecht&quot;, &quot;Diagonal&quot;, &quot;Auch rückwärts&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;Druckerstandard&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Letter&quot;, &quot;tabloid&quot;: &quot;Tabloid (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;{0} Versionen drucken&quot;, &quot;classVersion&quot;: &quot;{0} · Version {1}&quot;, &quot;classKey&quot;: &quot;Lösung · Version {0}&quot;, &quot;className&quot;: &quot;Name:&quot;, &quot;messageLabel&quot;: &quot;Geheime Botschaft&quot;, &quot;messageHint&quot;: &quot;Finde zuerst alle Wörter: Dann ergeben die Felder mit Punkt, die zu keinem Wort gehören, Reihe für Reihe gelesen, diese Botschaft aus {0} Buchstaben.&quot;, &quot;messageLong&quot;: &quot;Die Botschaft passt nicht in dieses Gitter ({0} Buchstaben frei): Kürze sie oder mach das Gitter größer.&quot;}">
           <label class="maker-field">
             <span>Schreib oder füge deine Wörter ein</span>
             <textarea name="words" rows="6" placeholder="Triceratops, Stegosaurus, Fossil, Vulkan, Urzeit…"></textarea>
@@ -150,6 +158,14 @@
             </label>
             <button class="button secondary" type="button" data-maker="prompt">Anweisung für deine KI kopieren</button>
             <p class="note maker-copied" hidden></p>
+          </details>
+          <details class="maker-ai maker-secret">
+            <summary>Geheime Botschaft hinzufügen (optional)</summary>
+            <p class="maker-hint">Ihre Buchstaben verstecken sich in Feldern mit Punkt überall im Gitter, zwischen Buchstaben der Wörter, die auch einen Punkt haben: Wer alle Wörter findet, kann sie lesen. Ideal für Geburtstage, Feiern, Hochzeiten oder den Unterricht.</p>
+            <label class="maker-field">
+              <span>Deine Botschaft</span>
+              <input name="secret" maxlength="100" placeholder="Alles Gute zum Geburtstag, Anna!" autocomplete="off">
+            </label>
           </details>
           <details class="maker-ai maker-settings">
             <summary>Optionen: <span class="maker-summary" data-auto="Größe, Richtungen und Papier">Größe, Richtungen und Papier</span></summary>
@@ -209,6 +225,8 @@
         <p>Viele Suchrätsel-Generatoren hören bei 15 oder 20 Buchstaben pro Seite auf. Dieser geht bis 80×80: 6.400 Buchstaben und bis zu 100 Wörter, ein großes Suchrätsel zum Ausdrucken für die Klassenzimmerwand, eine Party, eine lange Reise oder ein verregnetes Wochenende.</p>
         <p>Füge viele Wörter ein, und das Spielfeld wächst von selbst auf die kleinste Größe, in die alle passen; oder öffne die Optionen und wähle 60×60 oder 80×80. Gedruckt füllt das Gitter das Blatt, und die Buchstaben wachsen mit: Auf A2 sind die Buchstaben eines 80×80 so groß wie die eines 40×40 auf A4.</p>
         <h2>Häufige Fragen</h2>
+        <h3>Kann ich in meinem Suchrätsel eine Botschaft verstecken?</h3>
+        <p>Ja: Öffne „Geheime Botschaft hinzufügen“ und schreib sie. Ihre Buchstaben kommen in Felder mit Punkt, die kein Wort nutzt, über das Gitter verteilt, und einige Buchstaben der Wörter bekommen auch einen Punkt: Sind alle Wörter gefunden, ergeben die übrigen Punkt-Buchstaben Reihe für Reihe die Botschaft. Striche unter der Wortliste zeigen ihre Länge, und die Lösung zeigt sie.</p>
         <h3>Kann ich für jedes Kind ein anderes Suchrätsel drucken?</h3>
         <p>Ja. Wenn dein Suchrätsel fertig ist, druckt „Für eine Klasse?“ so viele Versionen, wie du brauchst (bis zu 40): dieselben Wörter, jedes Mal in einem anderen Gitter, nummeriert und mit einem Feld für den Namen, und auf Wunsch die Lösungen am Ende.</p>
         <h3>Wie erstelle ich ein riesiges Suchrätsel?</h3>

@@ -4,6 +4,7 @@
 // Made in the browser with the web game's generator (play/js/own-words.js); nothing is sent anywhere: the page's link
 // (?seed=…&size=…&shapes=…&w=…&title=…&paper=…) and the «play» link carry the words, so both give the same board again.
 // «For a class?» prints several versions of it: the same words on other boards (the next seeds), one a sheet.
+// A hidden message (?msg=…) goes in dotted cells no word uses (and dotted decoys in words), with blanks to write it.
 import * as core from "/play/js/core.js";
 import * as own from "/play/js/own-words.js";
 import { boardMarkup, escape } from "/wsboard.js";
@@ -16,6 +17,7 @@ const fields = {
   topic: $("[name=topic]"),
   title: $("[name=title]"),
   paper: $("[name=paper]"),
+  secret: $("[name=secret]"),
   count: $(".maker-count"),
   copied: $(".maker-copied"),
   summary: $(".maker-summary"),
@@ -72,6 +74,28 @@ function attempt(side, shapes, title, boardSeed = seed) {
   return { words, rejected, puzzle, missing: words.filter((word) => !placed.has(word)) };
 }
 
+/**
+ * Writes the hidden message in cells no word uses, spread over the board in reading order, each with a dot; as many
+ * cells of words get a dot too (half as many), so that reading the dots spells nothing until the words are found.
+ * Returns what boardMarkup needs to show it ({ cells, dots, words, label, hint }), { tooLong, free } when it doesn't
+ * fit, or null without one. The same board and message always give the same cells.
+ */
+function hideMessage(puzzle) {
+  const words = fields.secret.value.trim().split(/\s+/).map((word) => core.normalize(word, config.lang)).filter(Boolean);
+  const total = words.reduce((n, word) => n + word.length, 0);
+  if (!total) return null;
+  const used = new Set(puzzle.words.flatMap((placed) => placed.cells.map((c) => c.row * puzzle.grid.width + c.col)));
+  const free = [...puzzle.grid.letters.keys()].filter((i) => !used.has(i));
+  if (total > free.length) return { tooLong: true, free: free.length };
+  const spread = (list, count) => Array.from({ length: count }, (_, k) => list[Math.floor(((k + 0.5) * list.length) / count)]);
+  const cells = spread(free, total);
+  const letters = words.join("");
+  cells.forEach((i, k) => (puzzle.grid.letters[i] = letters[k]));
+  const decoys = spread([...used].sort((a, b) => a - b), Math.min(used.size, Math.ceil(total / 2)));
+  return { cells: new Set(cells), dots: new Set([...cells, ...decoys]), words, label: config.messageLabel,
+           hint: config.messageHint.replace("{0}", total) };
+}
+
 function make() {
   const shapes = shapeLetters();
   const title = own.cleanTitle(fields.title.value || fields.topic.value, config.lang);
@@ -102,6 +126,11 @@ function make() {
   }
 
   if (missing.length) notes.push(`${escape(config.missing)} ${missing.map(escape).join(", ")}`);
+  let hidden = hideMessage(puzzle);
+  if (hidden?.tooLong) {
+    notes.push(escape(config.messageLong.replace("{0}", hidden.free)));
+    hidden = null;
+  }
   // Words left out for the size: one button makes it bigger.
   const tooBig = missing.length || rejected.some((word) => word.reason === "long");
   fields.message.innerHTML = notes.map((n) => `<p>${n}</p>`).join("")
@@ -109,8 +138,11 @@ function make() {
 
   const params = new URLSearchParams({ seed: String(seed), size: String(side), shapes, w: words.join(",") });
   if (title) params.set("title", title);
+  if (hidden) params.set("msg", fields.secret.value.trim());
   const query = String(params).replace(/%2C/g, ",");
-  fields.result.innerHTML = boardMarkup(puzzle, config.labels, `/play/?${query}&lang=${config.lang}`, title || config.yourWords);
+  // With a hidden message, no «play» link: the game's board wouldn't have it.
+  const playUrl = hidden ? "" : `/play/?${query}&lang=${config.lang}`;
+  fields.result.innerHTML = boardMarkup(puzzle, config.labels, playUrl, title || config.yourWords, null, hidden);
   history.replaceState(null, "", `${location.pathname}?${query}${chosenPaper ? `&paper=${fields.paper.value}` : ""}`);
   fields.summary.textContent = summary();
 }
@@ -136,7 +168,7 @@ function versions(count) {
   const found = [];
   for (let next = seed; found.length < count && next < seed + count * 5; next++) {
     const { puzzle } = attempt(size(), shapes, title, next);
-    if (puzzle && puzzle.words.length === wanted) found.push(puzzle);
+    if (puzzle && puzzle.words.length === wanted) found.push({ puzzle, hidden: hideMessage(puzzle) });
   }
   return { title: title || config.yourWords, puzzles: found };
 }
@@ -146,9 +178,9 @@ classForm.addEventListener("submit", (e) => {
   classForm.versions.value = versionCount();
   updateClassButton();
   const { title, puzzles } = versions(versionCount());
-  const sheet = (puzzle, i, solved) => {
+  const sheet = ({ puzzle, hidden }, i, solved) => {
     const heading = solved ? config.classKey.replace("{0}", i + 1) : config.classVersion.replace("{0}", title).replace("{1}", i + 1);
-    return boardMarkup(puzzle, config.labels, "", heading)
+    return boardMarkup(puzzle, config.labels, "", heading, null, hidden?.tooLong ? null : hidden)
       .replace('<div class="ws">', `<div class="ws ws-version${solved ? " solved" : ""}">`)
       .replace('<div class="ws-board">', solved ? '<div class="ws-board">' : `<p class="ws-name">${escape(config.className)}</p>\n      <div class="ws-board">`);
   };
@@ -177,6 +209,7 @@ fields.options.addEventListener("change", (e) => {
   if (seed !== null) make();
 });
 fields.title.addEventListener("input", () => { if (seed !== null) make(); });
+fields.secret.addEventListener("input", () => { if (seed !== null) make(); });
 
 fields.message.addEventListener("click", (e) => {
   if (!e.target.closest("[data-maker=bigger]")) return;
@@ -202,6 +235,10 @@ const params = new URLSearchParams(location.search);
 if (params.get("w")) {
   fields.words.value = params.get("w").split(",").join(", ");
   fields.title.value = params.get("title") || "";
+  if (params.get("msg")) {
+    fields.secret.value = params.get("msg");
+    fields.secret.closest("details").open = true;
+  }
   if (SIZES.includes(Number(params.get("size")))) {
     setSize(Number(params.get("size")));
     chosenSize = true;

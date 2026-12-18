@@ -258,7 +258,7 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 /* Word search maker */
 .maker { display: grid; gap: 16px; max-width: 720px; margin-bottom: 16px; }
 .maker-field { display: grid; gap: 6px; font-weight: 600; }
-.maker input[name="title"], .maker textarea {
+.maker input[name="title"], .maker input[name="secret"], .maker textarea {
   font: inherit;
   font-weight: 400;
   color: var(--text);
@@ -268,7 +268,7 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   padding: 10px 12px;
   width: 100%;
 }
-.maker input[name="title"]:focus, .maker textarea:focus { outline: none; border-color: var(--accent); }
+.maker input[name="title"]:focus, .maker input[name="secret"]:focus, .maker textarea:focus { outline: none; border-color: var(--accent); }
 .maker textarea { resize: vertical; min-height: 120px; }
 .maker-count { color: var(--muted); font-weight: 400; }
 .maker-options { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -429,3 +429,22 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .solver-words li { display: block; }
 .solver-words small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
 .solver-missing { color: var(--muted); padding-left: 20px; }
+
+/* A hidden message in the letters left over (the maker's): blanks to write it in, filled in and its cells marked when solved. */
+.ws-message { margin-top: 20px; }
+.ws-message p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.ws-message .ws-blanks { color: var(--text); font-size: 20px; font-weight: 700; line-height: 2.2; }
+.ws-blanks span { display: inline-block; white-space: nowrap; margin-right: 0.8em; }
+.ws-blanks i { display: inline-block; width: 1.05em; margin: 0 0.1em; border-bottom: 2px solid currentColor; text-align: center;
+               font-style: normal; line-height: 1.3; min-height: 1.3em; vertical-align: bottom; }
+.ws.solved .ws-blanks i::after { content: attr(data-l); }
+.ws.solved .ws-grid span[data-m] { outline: 2px dashed var(--accent-2); outline-offset: -3px; border-radius: 6px; }
+.ws-grid span[data-d] { position: relative; }
+.ws-grid span[data-d]::after { content: ""; position: absolute; top: 12%; right: 12%; width: 16%; height: 16%; border-radius: 50%;
+                              background: currentColor; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ws-key .ws-message { margin-top: 16pt; }
+@media print {
+  .ws-message .ws-blanks { color: #000; font-size: 16pt; }
+  .ws-message p { color: #000; }
+  .ws.solved .ws-grid span[data-m] { outline: 1.5pt dashed #000; }
+}

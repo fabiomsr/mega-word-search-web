@@ -59,6 +59,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "¿Puedo esconder un mensaje en mi sopa de letras?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí: abre «Añade un mensaje oculto» y escríbelo. Sus letras van en casillas con un puntito que no usa ninguna palabra, repartidas por el tablero, y algunas letras de las palabras también llevan puntito: al encontrar todas las palabras, las letras con puntito que quedan, leídas fila a fila, lo forman. Bajo la lista, unos huecos dicen cuánto mide, y la solución lo muestra."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "¿Puedo imprimir una sopa de letras distinta para cada alumno?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -135,7 +143,7 @@
         <nav class="crumbs"><a href="/es/">Mega Word Search</a> › <a href="/es/sopa-de-letras/">Sopas de letras</a></nav>
         <h1>Crea tu sopa de letras, normal o gigante</h1>
         <p class="lead">Escribe tus palabras, o pide a una IA un listado y pégalo, y crea una sopa de letras para imprimir (con su solución) o jugar online: una pequeña para un rato o una gigante de hasta 80×80 para la pared. Compártela con su enlace: no se guarda nada en ningún sitio.</p>
-        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;es&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Palabras que buscar&quot;, &quot;play&quot;: &quot;Jugar online&quot;, &quot;print&quot;: &quot;Imprimir&quot;, &quot;printSolution&quot;: &quot;Imprimir con solución&quot;, &quot;solutionTitle&quot;: &quot;Solución: {0}&quot;, &quot;solution&quot;: &quot;Ver la solución&quot;, &quot;hide&quot;: &quot;Ocultar la solución&quot;}, &quot;count&quot;: &quot;{0} de {1} palabras&quot;, &quot;prompt&quot;: &quot;Dame una lista de {1} palabras sobre {0}, de 3 a 12 letras cada una, sin números, separadas por comas y sin nada más.&quot;, &quot;topicPlaceholder&quot;: &quot;[tema]&quot;, &quot;copied&quot;: &quot;Copiada: pégala en tu IA (ChatGPT, Gemini, Claude…) y trae aquí su lista.&quot;, &quot;noWords&quot;: &quot;Escribe al menos una palabra de 3 letras o más.&quot;, &quot;noShapes&quot;: &quot;Elige al menos una dirección.&quot;, &quot;missing&quot;: &quot;Estas no han cabido; prueba un tamaño mayor:&quot;, &quot;yourWords&quot;: &quot;Mi sopa de letras&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Demasiado cortas (mínimo 3 letras):&quot;, &quot;long&quot;: &quot;Demasiado largas para este tamaño:&quot;, &quot;digits&quot;: &quot;Solo letras, por favor:&quot;, &quot;repeated&quot;: &quot;Repetidas:&quot;, &quot;blocked&quot;: &quot;No permitidas:&quot;, &quot;many&quot;: &quot;Más de 100 palabras, se quedan fuera:&quot;}, &quot;bigger&quot;: &quot;Hacerla más grande&quot;, &quot;shapeNames&quot;: [&quot;Horizontal&quot;, &quot;Vertical&quot;, &quot;Diagonal&quot;, &quot;También al revés&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;La de la impresora&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Carta&quot;, &quot;tabloid&quot;: &quot;Tabloide (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;Imprimir {0} versiones&quot;, &quot;classVersion&quot;: &quot;{0} · Versión {1}&quot;, &quot;classKey&quot;: &quot;Solución · Versión {0}&quot;, &quot;className&quot;: &quot;Nombre:&quot;}">
+        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;es&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Palabras que buscar&quot;, &quot;play&quot;: &quot;Jugar online&quot;, &quot;print&quot;: &quot;Imprimir&quot;, &quot;printSolution&quot;: &quot;Imprimir con solución&quot;, &quot;solutionTitle&quot;: &quot;Solución: {0}&quot;, &quot;solution&quot;: &quot;Ver la solución&quot;, &quot;hide&quot;: &quot;Ocultar la solución&quot;}, &quot;count&quot;: &quot;{0} de {1} palabras&quot;, &quot;prompt&quot;: &quot;Dame una lista de {1} palabras sobre {0}, de 3 a 12 letras cada una, sin números, separadas por comas y sin nada más.&quot;, &quot;topicPlaceholder&quot;: &quot;[tema]&quot;, &quot;copied&quot;: &quot;Copiada: pégala en tu IA (ChatGPT, Gemini, Claude…) y trae aquí su lista.&quot;, &quot;noWords&quot;: &quot;Escribe al menos una palabra de 3 letras o más.&quot;, &quot;noShapes&quot;: &quot;Elige al menos una dirección.&quot;, &quot;missing&quot;: &quot;Estas no han cabido; prueba un tamaño mayor:&quot;, &quot;yourWords&quot;: &quot;Mi sopa de letras&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Demasiado cortas (mínimo 3 letras):&quot;, &quot;long&quot;: &quot;Demasiado largas para este tamaño:&quot;, &quot;digits&quot;: &quot;Solo letras, por favor:&quot;, &quot;repeated&quot;: &quot;Repetidas:&quot;, &quot;blocked&quot;: &quot;No permitidas:&quot;, &quot;many&quot;: &quot;Más de 100 palabras, se quedan fuera:&quot;}, &quot;bigger&quot;: &quot;Hacerla más grande&quot;, &quot;shapeNames&quot;: [&quot;Horizontal&quot;, &quot;Vertical&quot;, &quot;Diagonal&quot;, &quot;También al revés&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;La de la impresora&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Carta&quot;, &quot;tabloid&quot;: &quot;Tabloide (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;Imprimir {0} versiones&quot;, &quot;classVersion&quot;: &quot;{0} · Versión {1}&quot;, &quot;classKey&quot;: &quot;Solución · Versión {0}&quot;, &quot;className&quot;: &quot;Nombre:&quot;, &quot;messageLabel&quot;: &quot;Mensaje oculto&quot;, &quot;messageHint&quot;: &quot;Busca primero todas las palabras: luego, las casillas con puntito que no sean de ninguna, leídas fila a fila, forman este mensaje de {0} letras.&quot;, &quot;messageLong&quot;: &quot;El mensaje no cabe en este tablero (le quedan {0} letras libres): acórtalo o hazlo más grande.&quot;}">
           <label class="maker-field">
             <span>Escribe o pega tus palabras</span>
             <textarea name="words" rows="6" placeholder="Tiranosaurio, Velociraptor, Fósil, Volcán, Triceratops…"></textarea>
@@ -150,6 +158,14 @@
             </label>
             <button class="button secondary" type="button" data-maker="prompt">Copiar una instrucción para tu IA</button>
             <p class="note maker-copied" hidden></p>
+          </details>
+          <details class="maker-ai maker-secret">
+            <summary>Añade un mensaje oculto (opcional)</summary>
+            <p class="maker-hint">Sus letras se esconden en casillas con un puntito por todo el tablero, entre letras de palabras que también lo llevan: quien encuentre todas las palabras podrá leerlo. Ideal para un cumpleaños, una fiesta, una boda o para clase.</p>
+            <label class="maker-field">
+              <span>Tu mensaje</span>
+              <input name="secret" maxlength="100" placeholder="¡Feliz cumpleaños, Ana!" autocomplete="off">
+            </label>
           </details>
           <details class="maker-ai maker-settings">
             <summary>Opciones: <span class="maker-summary" data-auto="tamaño, direcciones y hoja">tamaño, direcciones y hoja</span></summary>
@@ -209,6 +225,8 @@
         <p>Muchos generadores de sopas de letras se quedan en 15 o 20 letras de lado. Este llega a 80×80: 6.400 letras y hasta 100 palabras, una sopa de letras grande para imprimir y colgar en clase, para una fiesta, un viaje largo o un fin de semana de lluvia.</p>
         <p>Pega muchas palabras y el tablero crece solo hasta el tamaño más pequeño en el que caben; o abre Opciones y elige 60×60 u 80×80. Al imprimirla, la cuadrícula ocupa toda la hoja y las letras crecen con ella: en A2, las letras de una de 80×80 son como las de una de 40×40 en A4.</p>
         <h2>Preguntas frecuentes</h2>
+        <h3>¿Puedo esconder un mensaje en mi sopa de letras?</h3>
+        <p>Sí: abre «Añade un mensaje oculto» y escríbelo. Sus letras van en casillas con un puntito que no usa ninguna palabra, repartidas por el tablero, y algunas letras de las palabras también llevan puntito: al encontrar todas las palabras, las letras con puntito que quedan, leídas fila a fila, lo forman. Bajo la lista, unos huecos dicen cuánto mide, y la solución lo muestra.</p>
         <h3>¿Puedo imprimir una sopa de letras distinta para cada alumno?</h3>
         <p>Sí. Cuando tengas la sopa hecha, «¿Para una clase?» imprime las versiones que necesites (hasta 40): las mismas palabras en un tablero distinto cada una, numeradas y con un hueco para el nombre, y sus soluciones al final si las quieres.</p>
         <h3>¿Cómo hago una sopa de letras gigante?</h3>

@@ -400,6 +400,10 @@ TEXT = {
                         "on A2, an 80×80 has letters as big as a 40×40 on A4."],
         "maker_faq_h2": "Questions",
         "maker_faq": [
+            ["Can I hide a message in my word search?",
+             "Yes: open “Add a hidden message” and write it. Its letters go in dotted squares no word uses, spread over the board, "
+             "and some letters of the words get a dot too: once every word is found, the dotted letters left, read row by row, "
+             "spell it. Blanks under the word list show how long it is, and the answer key shows it."],
             ["Can I print a different word search for each student?",
              "Yes. Once your word search is made, “For a class?” prints as many versions as you need (up to 40): the same "
              "words on a different board each, numbered and with a space for the name, and their answer keys at the end if you want them."],
@@ -440,6 +444,13 @@ TEXT = {
         "simple_bigger": "Make it bigger",
         "simple_title_label": "Title",
         "maker_make": "Make the word search",
+        "secret_summary": 'Add a hidden message (optional)',
+        "secret_help": "Its letters hide in dotted squares all over the board, among dotted letters of the words: whoever finds every word can read it. Great for a birthday, a party, a wedding or a class.",
+        "secret_label": 'Your message',
+        "secret_placeholder": 'Happy birthday, Ana!',
+        "message_label": 'Hidden message',
+        "message_hint": "Find every word first: then the dotted squares that are not part of any word, read row by row, spell this {0}-letter message.",
+        "message_long": "The message doesn't fit on this board ({0} letters free): make it shorter or the board bigger.",
         "class_h": "For a class?",
         "class_text": "Print a different version for each student: the same words on another board, so nobody can copy. Each sheet has its number and a space for the name; the first one is the board above.",
         "class_count": "Versions",
@@ -542,6 +553,10 @@ TEXT = {
                         "con ella: en A2, las letras de una de 80×80 son como las de una de 40×40 en A4."],
         "maker_faq_h2": "Preguntas frecuentes",
         "maker_faq": [
+            ["¿Puedo esconder un mensaje en mi sopa de letras?",
+             "Sí: abre «Añade un mensaje oculto» y escríbelo. Sus letras van en casillas con un puntito que no usa ninguna palabra, "
+             "repartidas por el tablero, y algunas letras de las palabras también llevan puntito: al encontrar todas las palabras, "
+             "las letras con puntito que quedan, leídas fila a fila, lo forman. Bajo la lista, unos huecos dicen cuánto mide, y la solución lo muestra."],
             ["¿Puedo imprimir una sopa de letras distinta para cada alumno?",
              "Sí. Cuando tengas la sopa hecha, «¿Para una clase?» imprime las versiones que necesites (hasta 40): las mismas "
              "palabras en un tablero distinto cada una, numeradas y con un hueco para el nombre, y sus soluciones al final si las quieres."],
@@ -582,6 +597,13 @@ TEXT = {
         "simple_bigger": "Hacerla más grande",
         "simple_title_label": "Título",
         "maker_make": "Crear la sopa de letras",
+        "secret_summary": 'Añade un mensaje oculto (opcional)',
+        "secret_help": "Sus letras se esconden en casillas con un puntito por todo el tablero, entre letras de palabras que también lo llevan: quien encuentre todas las palabras podrá leerlo. Ideal para un cumpleaños, una fiesta, una boda o para clase.",
+        "secret_label": 'Tu mensaje',
+        "secret_placeholder": '¡Feliz cumpleaños, Ana!',
+        "message_label": 'Mensaje oculto',
+        "message_hint": "Busca primero todas las palabras: luego, las casillas con puntito que no sean de ninguna, leídas fila a fila, forman este mensaje de {0} letras.",
+        "message_long": 'El mensaje no cabe en este tablero (le quedan {0} letras libres): acórtalo o hazlo más grande.',
         "class_h": "¿Para una clase?",
         "class_text": "Imprime una versión distinta para cada alumno: las mismas palabras en otro tablero, así nadie copia. Cada hoja lleva su número y un hueco para el nombre; la primera es la sopa de arriba.",
         "class_count": "Versiones",
@@ -684,6 +706,10 @@ TEXT = {
                         "Buchstaben wachsen mit: Auf A2 sind die Buchstaben eines 80×80 so groß wie die eines 40×40 auf A4."],
         "maker_faq_h2": "Häufige Fragen",
         "maker_faq": [
+            ["Kann ich in meinem Suchrätsel eine Botschaft verstecken?",
+             "Ja: Öffne „Geheime Botschaft hinzufügen“ und schreib sie. Ihre Buchstaben kommen in Felder mit Punkt, die kein Wort "
+             "nutzt, über das Gitter verteilt, und einige Buchstaben der Wörter bekommen auch einen Punkt: Sind alle Wörter gefunden, "
+             "ergeben die übrigen Punkt-Buchstaben Reihe für Reihe die Botschaft. Striche unter der Wortliste zeigen ihre Länge, und die Lösung zeigt sie."],
             ["Kann ich für jedes Kind ein anderes Suchrätsel drucken?",
              "Ja. Wenn dein Suchrätsel fertig ist, druckt „Für eine Klasse?“ so viele Versionen, wie du brauchst (bis zu 40): "
              "dieselben Wörter, jedes Mal in einem anderen Gitter, nummeriert und mit einem Feld für den Namen, und auf Wunsch die Lösungen am Ende."],
@@ -725,6 +751,13 @@ TEXT = {
         "simple_bigger": "Größer machen",
         "simple_title_label": "Titel",
         "maker_make": "Suchrätsel erstellen",
+        "secret_summary": 'Geheime Botschaft hinzufügen (optional)',
+        "secret_help": "Ihre Buchstaben verstecken sich in Feldern mit Punkt überall im Gitter, zwischen Buchstaben der Wörter, die auch einen Punkt haben: Wer alle Wörter findet, kann sie lesen. Ideal für Geburtstage, Feiern, Hochzeiten oder den Unterricht.",
+        "secret_label": 'Deine Botschaft',
+        "secret_placeholder": 'Alles Gute zum Geburtstag, Anna!',
+        "message_label": 'Geheime Botschaft',
+        "message_hint": "Finde zuerst alle Wörter: Dann ergeben die Felder mit Punkt, die zu keinem Wort gehören, Reihe für Reihe gelesen, diese Botschaft aus {0} Buchstaben.",
+        "message_long": 'Die Botschaft passt nicht in dieses Gitter ({0} Buchstaben frei): Kürze sie oder mach das Gitter größer.',
         "class_h": "Für eine Klasse?",
         "class_text": "Drucke für jedes Kind eine eigene Version: dieselben Wörter in einem anderen Gitter, so kann niemand abschreiben. Jedes Blatt hat seine Nummer und ein Feld für den Namen; das erste ist das Rätsel oben.",
         "class_count": "Versionen",
@@ -1385,6 +1418,9 @@ def build_maker(boards):
             "classVersion": t["class_version"],
             "classKey": t["class_key"],
             "className": t["class_name"],
+            "messageLabel": t["message_label"],
+            "messageHint": t["message_hint"],
+            "messageLong": t["message_long"],
         }
         sizes = "\n".join(f'<label><input type="radio" name="size" value="{side}"{" checked" if side == 20 else ""}> {side}×{side}</label>'
                           for side in (20, 40, 60, 80))
@@ -1412,6 +1448,14 @@ def build_maker(boards):
       </label>
       <button class="button secondary" type="button" data-maker="prompt">{t["maker_prompt_button"]}</button>
       <p class="note maker-copied" hidden></p>
+    </details>
+    <details class="maker-ai maker-secret">
+      <summary>{t["secret_summary"]}</summary>
+      <p class="maker-hint">{t["secret_help"]}</p>
+      <label class="maker-field">
+        <span>{t["secret_label"]}</span>
+        <input name="secret" maxlength="100" placeholder="{esc(t["secret_placeholder"])}" autocomplete="off">
+      </label>
     </details>
     <details class="maker-ai maker-settings">
       <summary>{t["simple_options"]}: <span class="maker-summary" data-auto="{esc(t["simple_auto"])}">{t["simple_auto"]}</span></summary>

@@ -23,6 +23,9 @@
       heading.textContent = title;
       key.appendChild(heading);
       key.appendChild(puzzle.querySelector(".ws-grid").cloneNode(true));
+      // A hidden message (the maker's): its blanks, filled in.
+      var message = puzzle.querySelector(".ws-message");
+      if (message) key.appendChild(message.cloneNode(true));
       puzzle.after(key);
     }
     // Only this puzzle, should the page have more than one (the count puzzles).

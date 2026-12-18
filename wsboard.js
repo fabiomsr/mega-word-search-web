@@ -21,9 +21,12 @@ export function boardText(text, emoji = null) {
 
 /**
  * puzzle: core.generate's; labels: { words, play, print, printSolution, solutionTitle, solution, hide };
- * title: shown above the board (and printed), or ""; emoji: the atlas's layout, for a board of emoji ({ columns, rows }).
+ * title: shown above the board (and printed), or ""; emoji: the atlas's layout, for a board of emoji ({ columns, rows });
+ * playUrl "": no «play» button. hidden: a hidden message in the letters left over (the maker's), or null:
+ * { cells: Set of the indices of its cells, dots: Set of the dotted ones (its own and decoys in words), words: its
+ * words as on the board, label, hint } (blanks to write it in).
  */
-export function boardMarkup(puzzle, labels, playUrl, title = "", emoji = null) {
+export function boardMarkup(puzzle, labels, playUrl, title = "", emoji = null, hidden = null) {
   const marks = new Map();
   puzzle.words.forEach((placed, i) => placed.cells.forEach((c) => marks.set(c.row * puzzle.grid.width + c.col, i % 6)));
   let cells = "";
@@ -31,7 +34,9 @@ export function boardMarkup(puzzle, labels, playUrl, title = "", emoji = null) {
     for (let col = 0; col < puzzle.grid.width; col++) {
       const mark = marks.get(row * puzzle.grid.width + col);
       const letter = boardText(puzzle.grid.at(row, col), emoji);
-      cells += mark === undefined ? `<span>${letter}</span>` : `<span data-s="${mark}">${letter}</span>`;
+      const index = row * puzzle.grid.width + col;
+      const secret = (hidden?.cells.has(index) ? " data-m" : "") + (hidden?.dots.has(index) ? " data-d" : "");
+      cells += mark === undefined ? `<span${secret}>${letter}</span>` : `<span data-s="${mark}"${secret}>${letter}</span>`;
     }
     cells += "\n";
   }
@@ -40,7 +45,7 @@ export function boardMarkup(puzzle, labels, playUrl, title = "", emoji = null) {
   return `
     <div class="ws">
       <div class="buttons ws-actions">
-        <a class="button play" href="${escape(playUrl)}">${escape(labels.play)}</a>
+        ${playUrl ? `<a class="button play" href="${escape(playUrl)}">${escape(labels.play)}</a>` : ""}
         <button class="button secondary" type="button" data-ws="print">${escape(labels.print)}</button>
         <button class="button secondary" type="button" data-ws="print-solution" data-title="${escape(labels.solutionTitle)}">${escape(labels.printSolution)}</button>
         <button class="button secondary" type="button" data-ws="solution" data-hide="${escape(labels.hide)}">${escape(labels.solution)}</button>
@@ -51,7 +56,18 @@ export function boardMarkup(puzzle, labels, playUrl, title = "", emoji = null) {
         <div class="ws-list">
           <h2>${escape(labels.words)}</h2>
           <ul class="ws-words${symbols}">${words}</ul>
+          ${hidden ? messageMarkup(hidden) : ""}
         </div>
       </div>
     </div>`;
+}
+
+/** The hidden message's blanks: a line a letter, a gap between its words (filled in when solved). */
+function messageMarkup(hidden) {
+  const words = hidden.words.map((word) => `<span>${[...word].map((l) => `<i data-l="${escape(l)}"></i>`).join("")}</span>`);
+  return `<div class="ws-message">
+            <h2>${escape(hidden.label)}</h2>
+            <p>${escape(hidden.hint)}</p>
+            <p class="ws-blanks">${words.join(" ")}</p>
+          </div>`;
 }

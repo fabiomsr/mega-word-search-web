@@ -59,6 +59,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Can I hide a message in my word search?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: open “Add a hidden message” and write it. Its letters go in dotted squares no word uses, spread over the board, and some letters of the words get a dot too: once every word is found, the dotted letters left, read row by row, spell it. Blanks under the word list show how long it is, and the answer key shows it."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Can I print a different word search for each student?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -135,7 +143,7 @@
         <nav class="crumbs"><a href="/">Mega Word Search</a> › <a href="/word-search/">Word searches</a></nav>
         <h1>Word search maker, from small to giant</h1>
         <p class="lead">Write your words, or ask an AI for a list and paste it, and make a word search to print (with its answer key) or play online: a small one for a coffee break or a giant one of up to 80×80 for the wall. Share it with its link: nothing is saved anywhere.</p>
-        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Words to find&quot;, &quot;play&quot;: &quot;Play it online&quot;, &quot;print&quot;: &quot;Print&quot;, &quot;printSolution&quot;: &quot;Print with solution&quot;, &quot;solutionTitle&quot;: &quot;Solution: {0}&quot;, &quot;solution&quot;: &quot;Show the solution&quot;, &quot;hide&quot;: &quot;Hide the solution&quot;}, &quot;count&quot;: &quot;{0} of {1} words&quot;, &quot;prompt&quot;: &quot;Give me a list of {1} words about {0}, each 3 to 12 letters long, with no numbers, separated by commas and nothing else.&quot;, &quot;topicPlaceholder&quot;: &quot;[topic]&quot;, &quot;copied&quot;: &quot;Copied: paste it in your AI (ChatGPT, Gemini, Claude…) and bring its list back here.&quot;, &quot;noWords&quot;: &quot;Write at least one word of 3 letters or more.&quot;, &quot;noShapes&quot;: &quot;Pick at least one direction.&quot;, &quot;missing&quot;: &quot;These did not fit; try a bigger size:&quot;, &quot;yourWords&quot;: &quot;My word search&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Too short (3 letters at least):&quot;, &quot;long&quot;: &quot;Too long for this size:&quot;, &quot;digits&quot;: &quot;Only letters, please:&quot;, &quot;repeated&quot;: &quot;Repeated:&quot;, &quot;blocked&quot;: &quot;Not allowed:&quot;, &quot;many&quot;: &quot;Over 100 words, left out:&quot;}, &quot;bigger&quot;: &quot;Make it bigger&quot;, &quot;shapeNames&quot;: [&quot;Across&quot;, &quot;Down&quot;, &quot;Diagonal&quot;, &quot;Also backwards&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;Printer&#x27;s default&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Letter&quot;, &quot;tabloid&quot;: &quot;Tabloid (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;Print {0} versions&quot;, &quot;classVersion&quot;: &quot;{0} · Version {1}&quot;, &quot;classKey&quot;: &quot;Answer key · Version {0}&quot;, &quot;className&quot;: &quot;Name:&quot;}">
+        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Words to find&quot;, &quot;play&quot;: &quot;Play it online&quot;, &quot;print&quot;: &quot;Print&quot;, &quot;printSolution&quot;: &quot;Print with solution&quot;, &quot;solutionTitle&quot;: &quot;Solution: {0}&quot;, &quot;solution&quot;: &quot;Show the solution&quot;, &quot;hide&quot;: &quot;Hide the solution&quot;}, &quot;count&quot;: &quot;{0} of {1} words&quot;, &quot;prompt&quot;: &quot;Give me a list of {1} words about {0}, each 3 to 12 letters long, with no numbers, separated by commas and nothing else.&quot;, &quot;topicPlaceholder&quot;: &quot;[topic]&quot;, &quot;copied&quot;: &quot;Copied: paste it in your AI (ChatGPT, Gemini, Claude…) and bring its list back here.&quot;, &quot;noWords&quot;: &quot;Write at least one word of 3 letters or more.&quot;, &quot;noShapes&quot;: &quot;Pick at least one direction.&quot;, &quot;missing&quot;: &quot;These did not fit; try a bigger size:&quot;, &quot;yourWords&quot;: &quot;My word search&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Too short (3 letters at least):&quot;, &quot;long&quot;: &quot;Too long for this size:&quot;, &quot;digits&quot;: &quot;Only letters, please:&quot;, &quot;repeated&quot;: &quot;Repeated:&quot;, &quot;blocked&quot;: &quot;Not allowed:&quot;, &quot;many&quot;: &quot;Over 100 words, left out:&quot;}, &quot;bigger&quot;: &quot;Make it bigger&quot;, &quot;shapeNames&quot;: [&quot;Across&quot;, &quot;Down&quot;, &quot;Diagonal&quot;, &quot;Also backwards&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;Printer&#x27;s default&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Letter&quot;, &quot;tabloid&quot;: &quot;Tabloid (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;Print {0} versions&quot;, &quot;classVersion&quot;: &quot;{0} · Version {1}&quot;, &quot;classKey&quot;: &quot;Answer key · Version {0}&quot;, &quot;className&quot;: &quot;Name:&quot;, &quot;messageLabel&quot;: &quot;Hidden message&quot;, &quot;messageHint&quot;: &quot;Find every word first: then the dotted squares that are not part of any word, read row by row, spell this {0}-letter message.&quot;, &quot;messageLong&quot;: &quot;The message doesn&#x27;t fit on this board ({0} letters free): make it shorter or the board bigger.&quot;}">
           <label class="maker-field">
             <span>Write or paste your words</span>
             <textarea name="words" rows="6" placeholder="Triceratops, Stegosaurus, Raptor, Fossil, Volcano…"></textarea>
@@ -150,6 +158,14 @@
             </label>
             <button class="button secondary" type="button" data-maker="prompt">Copy an instruction for your AI</button>
             <p class="note maker-copied" hidden></p>
+          </details>
+          <details class="maker-ai maker-secret">
+            <summary>Add a hidden message (optional)</summary>
+            <p class="maker-hint">Its letters hide in dotted squares all over the board, among dotted letters of the words: whoever finds every word can read it. Great for a birthday, a party, a wedding or a class.</p>
+            <label class="maker-field">
+              <span>Your message</span>
+              <input name="secret" maxlength="100" placeholder="Happy birthday, Ana!" autocomplete="off">
+            </label>
           </details>
           <details class="maker-ai maker-settings">
             <summary>Options: <span class="maker-summary" data-auto="size, directions and paper">size, directions and paper</span></summary>
@@ -209,6 +225,8 @@
         <p>Many word search makers stop at 15 or 20 letters a side. This one goes up to 80×80: 6,400 letters and up to 100 words, a big printable word search for a classroom wall, a party, a long trip or a rainy weekend.</p>
         <p>Paste many words and the board grows on its own to the smallest size they all fit in; or open Options and pick 60×60 or 80×80. Printed, the grid fills the paper and its letters grow with it: on A2, an 80×80 has letters as big as a 40×40 on A4.</p>
         <h2>Questions</h2>
+        <h3>Can I hide a message in my word search?</h3>
+        <p>Yes: open “Add a hidden message” and write it. Its letters go in dotted squares no word uses, spread over the board, and some letters of the words get a dot too: once every word is found, the dotted letters left, read row by row, spell it. Blanks under the word list show how long it is, and the answer key shows it.</p>
         <h3>Can I print a different word search for each student?</h3>
         <p>Yes. Once your word search is made, “For a class?” prints as many versions as you need (up to 40): the same words on a different board each, numbered and with a space for the name, and their answer keys at the end if you want them.</p>
         <h3>How do I make a giant word search?</h3>
