@@ -1436,7 +1436,7 @@ def inline_md(text):
 
 def markdown(text):
     """The Markdown of the blog's posts: headings (## and ###), paragraphs, lists (- and 1.), images alone on a line
-    (a figure), quotes (>) and the inline marks of inline_md."""
+    (a figure; a .mp4 one, a looping clip), quotes (>) and the inline marks of inline_md."""
     import re
     html, block, kind = [], [], None
 
@@ -1468,8 +1468,12 @@ def markdown(text):
             html.append(f"<h{level}>{inline_md(heading.group(2))}</h{level}>")
         elif figure:
             close()
-            html.append(f'<figure><img src="{figure.group(2)}" alt="{esc(figure.group(1))}" loading="lazy">'
-                        f"<figcaption>{inline_md(figure.group(1))}</figcaption></figure>")
+            if figure.group(2).endswith(".mp4"):   # a short clip: plays by itself, looping and muted, like a GIF
+                media = (f'<video src="{figure.group(2)}" autoplay muted loop playsinline preload="auto" '
+                         f'aria-label="{esc(figure.group(1))}"></video>')
+            else:
+                media = f'<img src="{figure.group(2)}" alt="{esc(figure.group(1))}" loading="lazy">'
+            html.append(f"<figure>{media}<figcaption>{inline_md(figure.group(1))}</figcaption></figure>")
         elif bullet or number:
             wanted = "ul" if bullet else "ol"
             if kind != wanted:
