@@ -59,6 +59,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "¿Puedo imprimir una sopa de letras distinta para cada alumno?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Cuando tengas la sopa hecha, «¿Para una clase?» imprime las versiones que necesites (hasta 40): las mismas palabras en un tablero distinto cada una, numeradas y con un hueco para el nombre, y sus soluciones al final si las quieres."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "¿Cómo hago una sopa de letras gigante?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -127,7 +135,7 @@
         <nav class="crumbs"><a href="/es/">Mega Word Search</a> › <a href="/es/sopa-de-letras/">Sopas de letras</a></nav>
         <h1>Crea tu sopa de letras, normal o gigante</h1>
         <p class="lead">Escribe tus palabras, o pide a una IA un listado y pégalo, y crea una sopa de letras para imprimir (con su solución) o jugar online: una pequeña para un rato o una gigante de hasta 80×80 para la pared. Compártela con su enlace: no se guarda nada en ningún sitio.</p>
-        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;es&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Palabras que buscar&quot;, &quot;play&quot;: &quot;Jugar online&quot;, &quot;print&quot;: &quot;Imprimir&quot;, &quot;printSolution&quot;: &quot;Imprimir con solución&quot;, &quot;solutionTitle&quot;: &quot;Solución: {0}&quot;, &quot;solution&quot;: &quot;Ver la solución&quot;, &quot;hide&quot;: &quot;Ocultar la solución&quot;}, &quot;count&quot;: &quot;{0} de {1} palabras&quot;, &quot;prompt&quot;: &quot;Dame una lista de {1} palabras sobre {0}, de 3 a 12 letras cada una, sin números, separadas por comas y sin nada más.&quot;, &quot;topicPlaceholder&quot;: &quot;[tema]&quot;, &quot;copied&quot;: &quot;Copiada: pégala en tu IA (ChatGPT, Gemini, Claude…) y trae aquí su lista.&quot;, &quot;noWords&quot;: &quot;Escribe al menos una palabra de 3 letras o más.&quot;, &quot;noShapes&quot;: &quot;Elige al menos una dirección.&quot;, &quot;missing&quot;: &quot;Estas no han cabido; prueba un tamaño mayor:&quot;, &quot;yourWords&quot;: &quot;Mi sopa de letras&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Demasiado cortas (mínimo 3 letras):&quot;, &quot;long&quot;: &quot;Demasiado largas para este tamaño:&quot;, &quot;digits&quot;: &quot;Solo letras, por favor:&quot;, &quot;repeated&quot;: &quot;Repetidas:&quot;, &quot;blocked&quot;: &quot;No permitidas:&quot;, &quot;many&quot;: &quot;Más de 100 palabras, se quedan fuera:&quot;}, &quot;bigger&quot;: &quot;Hacerla más grande&quot;, &quot;shapeNames&quot;: [&quot;Horizontal&quot;, &quot;Vertical&quot;, &quot;Diagonal&quot;, &quot;También al revés&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;La de la impresora&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Carta&quot;, &quot;tabloid&quot;: &quot;Tabloide (11×17 in)&quot;}}">
+        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;es&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Palabras que buscar&quot;, &quot;play&quot;: &quot;Jugar online&quot;, &quot;print&quot;: &quot;Imprimir&quot;, &quot;printSolution&quot;: &quot;Imprimir con solución&quot;, &quot;solutionTitle&quot;: &quot;Solución: {0}&quot;, &quot;solution&quot;: &quot;Ver la solución&quot;, &quot;hide&quot;: &quot;Ocultar la solución&quot;}, &quot;count&quot;: &quot;{0} de {1} palabras&quot;, &quot;prompt&quot;: &quot;Dame una lista de {1} palabras sobre {0}, de 3 a 12 letras cada una, sin números, separadas por comas y sin nada más.&quot;, &quot;topicPlaceholder&quot;: &quot;[tema]&quot;, &quot;copied&quot;: &quot;Copiada: pégala en tu IA (ChatGPT, Gemini, Claude…) y trae aquí su lista.&quot;, &quot;noWords&quot;: &quot;Escribe al menos una palabra de 3 letras o más.&quot;, &quot;noShapes&quot;: &quot;Elige al menos una dirección.&quot;, &quot;missing&quot;: &quot;Estas no han cabido; prueba un tamaño mayor:&quot;, &quot;yourWords&quot;: &quot;Mi sopa de letras&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Demasiado cortas (mínimo 3 letras):&quot;, &quot;long&quot;: &quot;Demasiado largas para este tamaño:&quot;, &quot;digits&quot;: &quot;Solo letras, por favor:&quot;, &quot;repeated&quot;: &quot;Repetidas:&quot;, &quot;blocked&quot;: &quot;No permitidas:&quot;, &quot;many&quot;: &quot;Más de 100 palabras, se quedan fuera:&quot;}, &quot;bigger&quot;: &quot;Hacerla más grande&quot;, &quot;shapeNames&quot;: [&quot;Horizontal&quot;, &quot;Vertical&quot;, &quot;Diagonal&quot;, &quot;También al revés&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;La de la impresora&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Carta&quot;, &quot;tabloid&quot;: &quot;Tabloide (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;Imprimir {0} versiones&quot;, &quot;classVersion&quot;: &quot;{0} · Versión {1}&quot;, &quot;classKey&quot;: &quot;Solución · Versión {0}&quot;, &quot;className&quot;: &quot;Nombre:&quot;}">
           <label class="maker-field">
             <span>Escribe o pega tus palabras</span>
             <textarea name="words" rows="6" placeholder="Tiranosaurio, Velociraptor, Fósil, Volcán, Triceratops…"></textarea>
@@ -184,6 +192,16 @@
         </form>
         <div id="maker-message" class="maker-message" aria-live="polite"></div>
         <div id="maker-result"></div>
+        <form id="maker-class" class="maker-class" hidden>
+          <h2>¿Para una clase?</h2>
+          <p>Imprime una versión distinta para cada alumno: las mismas palabras en otro tablero, así nadie copia. Cada hoja lleva su número y un hueco para el nombre; la primera es la sopa de arriba.</p>
+          <div class="maker-class-options">
+            <label>Versiones <input name="versions" type="number" min="2" max="40" value="25" inputmode="numeric"></label>
+            <label><input name="keys" type="checkbox" checked> Con las soluciones al final</label>
+            <button class="button" type="submit">Imprimir 25 versiones</button>
+          </div>
+        </form>
+        <div id="maker-versions" class="ws-versions"></div>
       </div>
 
       <section class="maker-info">
@@ -191,6 +209,8 @@
         <p>Muchos generadores de sopas de letras se quedan en 15 o 20 letras de lado. Este llega a 80×80: 6.400 letras y hasta 100 palabras, una sopa de letras grande para imprimir y colgar en clase, para una fiesta, un viaje largo o un fin de semana de lluvia.</p>
         <p>Pega muchas palabras y el tablero crece solo hasta el tamaño más pequeño en el que caben; o abre Opciones y elige 60×60 u 80×80. Al imprimirla, la cuadrícula ocupa toda la hoja y las letras crecen con ella: en A2, las letras de una de 80×80 son como las de una de 40×40 en A4.</p>
         <h2>Preguntas frecuentes</h2>
+        <h3>¿Puedo imprimir una sopa de letras distinta para cada alumno?</h3>
+        <p>Sí. Cuando tengas la sopa hecha, «¿Para una clase?» imprime las versiones que necesites (hasta 40): las mismas palabras en un tablero distinto cada una, numeradas y con un hueco para el nombre, y sus soluciones al final si las quieres.</p>
         <h3>¿Cómo hago una sopa de letras gigante?</h3>
         <p>Pega una lista larga de palabras (hasta 100): la página elige el tamaño en el que caben. Para hacerla más grande de todos modos, abre Opciones y elige 60×60 u 80×80.</p>
         <h3>¿En qué hoja imprimo una sopa de letras grande?</h3>

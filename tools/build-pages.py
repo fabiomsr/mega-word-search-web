@@ -398,6 +398,9 @@ TEXT = {
                         "on A2, an 80×80 has letters as big as a 40×40 on A4."],
         "maker_faq_h2": "Questions",
         "maker_faq": [
+            ["Can I print a different word search for each student?",
+             "Yes. Once your word search is made, “For a class?” prints as many versions as you need (up to 40): the same "
+             "words on a different board each, numbered and with a space for the name, and their answer keys at the end if you want them."],
             ["How do I make a giant word search?",
              "Paste a long list of words (up to 100): the maker picks the size they fit in. To make it bigger anyway, open "
              "Options and choose 60×60 or 80×80."],
@@ -435,6 +438,14 @@ TEXT = {
         "simple_bigger": "Make it bigger",
         "simple_title_label": "Title",
         "maker_make": "Make the word search",
+        "class_h": "For a class?",
+        "class_text": "Print a different version for each student: the same words on another board, so nobody can copy. Each sheet has its number and a space for the name; the first one is the board above.",
+        "class_count": "Versions",
+        "class_keys": "With the answer keys at the end",
+        "class_print": "Print {0} versions",
+        "class_version": "{0} · Version {1}",
+        "class_key": "Answer key · Version {0}",
+        "class_name": "Name:",
         "maker_prompt_button": "Copy an instruction for your AI",
         "maker_prompt": "Give me a list of {1} words about {0}, each 3 to 12 letters long, with no numbers, "
                         "separated by commas and nothing else.",
@@ -528,6 +539,9 @@ TEXT = {
                         "con ella: en A2, las letras de una de 80×80 son como las de una de 40×40 en A4."],
         "maker_faq_h2": "Preguntas frecuentes",
         "maker_faq": [
+            ["¿Puedo imprimir una sopa de letras distinta para cada alumno?",
+             "Sí. Cuando tengas la sopa hecha, «¿Para una clase?» imprime las versiones que necesites (hasta 40): las mismas "
+             "palabras en un tablero distinto cada una, numeradas y con un hueco para el nombre, y sus soluciones al final si las quieres."],
             ["¿Cómo hago una sopa de letras gigante?",
              "Pega una lista larga de palabras (hasta 100): la página elige el tamaño en el que caben. Para hacerla más grande "
              "de todos modos, abre Opciones y elige 60×60 u 80×80."],
@@ -565,6 +579,14 @@ TEXT = {
         "simple_bigger": "Hacerla más grande",
         "simple_title_label": "Título",
         "maker_make": "Crear la sopa de letras",
+        "class_h": "¿Para una clase?",
+        "class_text": "Imprime una versión distinta para cada alumno: las mismas palabras en otro tablero, así nadie copia. Cada hoja lleva su número y un hueco para el nombre; la primera es la sopa de arriba.",
+        "class_count": "Versiones",
+        "class_keys": "Con las soluciones al final",
+        "class_print": "Imprimir {0} versiones",
+        "class_version": "{0} · Versión {1}",
+        "class_key": "Solución · Versión {0}",
+        "class_name": "Nombre:",
         "maker_prompt_button": "Copiar una instrucción para tu IA",
         "maker_prompt": "Dame una lista de {1} palabras sobre {0}, de 3 a 12 letras cada una, sin números, "
                         "separadas por comas y sin nada más.",
@@ -658,6 +680,9 @@ TEXT = {
                         "Buchstaben wachsen mit: Auf A2 sind die Buchstaben eines 80×80 so groß wie die eines 40×40 auf A4."],
         "maker_faq_h2": "Häufige Fragen",
         "maker_faq": [
+            ["Kann ich für jedes Kind ein anderes Suchrätsel drucken?",
+             "Ja. Wenn dein Suchrätsel fertig ist, druckt „Für eine Klasse?“ so viele Versionen, wie du brauchst (bis zu 40): "
+             "dieselben Wörter, jedes Mal in einem anderen Gitter, nummeriert und mit einem Feld für den Namen, und auf Wunsch die Lösungen am Ende."],
             ["Wie erstelle ich ein riesiges Suchrätsel?",
              "Füge eine lange Wortliste ein (bis zu 100): Die Seite wählt die Größe, in die sie passen. Soll es trotzdem größer "
              "sein, öffne die Optionen und wähle 60×60 oder 80×80."],
@@ -696,6 +721,14 @@ TEXT = {
         "simple_bigger": "Größer machen",
         "simple_title_label": "Titel",
         "maker_make": "Suchrätsel erstellen",
+        "class_h": "Für eine Klasse?",
+        "class_text": "Drucke für jedes Kind eine eigene Version: dieselben Wörter in einem anderen Gitter, so kann niemand abschreiben. Jedes Blatt hat seine Nummer und ein Feld für den Namen; das erste ist das Rätsel oben.",
+        "class_count": "Versionen",
+        "class_keys": "Mit den Lösungen am Ende",
+        "class_print": "{0} Versionen drucken",
+        "class_version": "{0} · Version {1}",
+        "class_key": "Lösung · Version {0}",
+        "class_name": "Name:",
         "maker_prompt_button": "Anweisung für deine KI kopieren",
         "maker_prompt": "Gib mir eine Liste mit {1} Wörtern zum Thema {0}, je 3 bis 12 Buchstaben lang, ohne Zahlen, "
                         "durch Kommas getrennt und sonst nichts.",
@@ -1343,6 +1376,10 @@ def build_maker(boards):
             "bigger": t["simple_bigger"],
             "shapeNames": t["maker_shape_names"],
             "papers": dict(zip(["auto", "A4", "A3", "A2", "letter", "tabloid"], t["maker_papers"])),
+            "classPrint": t["class_print"],
+            "classVersion": t["class_version"],
+            "classKey": t["class_key"],
+            "className": t["class_name"],
         }
         sizes = "\n".join(f'<label><input type="radio" name="size" value="{side}"{" checked" if side == 20 else ""}> {side}×{side}</label>'
                           for side in (20, 40, 60, 80))
@@ -1401,6 +1438,16 @@ def build_maker(boards):
   </form>
   <div id="maker-message" class="maker-message" aria-live="polite"></div>
   <div id="maker-result"></div>
+  <form id="maker-class" class="maker-class" hidden>
+    <h2>{t["class_h"]}</h2>
+    <p>{t["class_text"]}</p>
+    <div class="maker-class-options">
+      <label>{t["class_count"]} <input name="versions" type="number" min="2" max="40" value="25" inputmode="numeric"></label>
+      <label><input name="keys" type="checkbox" checked> {t["class_keys"]}</label>
+      <button class="button" type="submit">{t["class_print"].format(25)}</button>
+    </div>
+  </form>
+  <div id="maker-versions" class="ws-versions"></div>
 </div>
 
 <section class="maker-info">

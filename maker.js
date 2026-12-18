@@ -3,6 +3,7 @@
 // the «Options» drop-down above the button says so; changing any of them makes the board again at once.
 // Made in the browser with the web game's generator (play/js/own-words.js); nothing is sent anywhere: the page's link
 // (?seed=…&size=…&shapes=…&w=…&title=…&paper=…) and the «play» link carry the words, so both give the same board again.
+// «For a class?» prints several versions of it: the same words on other boards (the next seeds), one a sheet.
 import * as core from "/play/js/core.js";
 import * as own from "/play/js/own-words.js";
 import { boardMarkup, escape } from "/wsboard.js";
@@ -55,7 +56,7 @@ function summary() {
 }
 
 /** The board at the size picked: { words, rejected, puzzle, missing } (puzzle null without words or directions). */
-function attempt(side, shapes, title) {
+function attempt(side, shapes, title, boardSeed = seed) {
   const { words, rejected } = own.parseOwnWords(fields.words.value, config.lang, side);
   if (!words.length || !shapes) return { words, rejected, puzzle: null, missing: [] };
   const custom = {
@@ -66,7 +67,7 @@ function attempt(side, shapes, title) {
     own: { words, title, lang: config.lang },
   };
   const bank = own.ownWordsBank(custom.own, config.lang, config.yourWords);
-  const puzzle = core.generate(own.ownSpec(custom, bank, seed), bank, seed);
+  const puzzle = core.generate(own.ownSpec(custom, bank, boardSeed), bank, boardSeed);
   const placed = new Set(puzzle.words.map((p) => p.word.text));
   return { words, rejected, puzzle, missing: words.filter((word) => !placed.has(word)) };
 }
@@ -93,6 +94,7 @@ function make() {
     const list = rejected.filter((word) => word.reason === reason).map((word) => word.text);
     if (list.length) notes.push(`${escape(text)} ${list.map(escape).join(", ")}`);
   }
+  classForm.hidden = !puzzle;
   if (!puzzle) {
     fields.message.innerHTML = [escape(words.length ? config.noShapes : config.noWords), ...notes].map((n) => `<p>${n}</p>`).join("");
     fields.result.innerHTML = "";
@@ -112,6 +114,53 @@ function make() {
   history.replaceState(null, "", `${location.pathname}?${query}${chosenPaper ? `&paper=${fields.paper.value}` : ""}`);
   fields.summary.textContent = summary();
 }
+
+// ---- «For a class?»: versions to print, one a student ----
+
+const classForm = document.getElementById("maker-class");
+const versionsBox = document.getElementById("maker-versions");
+const versionCount = () => Math.max(2, Math.min(40, Math.round(Number(classForm.versions.value)) || 25));
+const updateClassButton = () => {
+  classForm.querySelector("button").textContent = config.classPrint.replace("{0}", versionCount());
+};
+classForm.versions.addEventListener("input", updateClassButton);
+
+/**
+ * The versions: the board shown first, then boards of the next seeds that place every word the shown one does
+ * (a seed that leaves one out is skipped).
+ */
+function versions(count) {
+  const shapes = shapeLetters();
+  const title = own.cleanTitle(fields.title.value || fields.topic.value, config.lang);
+  const wanted = attempt(size(), shapes, title).puzzle.words.length;
+  const found = [];
+  for (let next = seed; found.length < count && next < seed + count * 5; next++) {
+    const { puzzle } = attempt(size(), shapes, title, next);
+    if (puzzle && puzzle.words.length === wanted) found.push(puzzle);
+  }
+  return { title: title || config.yourWords, puzzles: found };
+}
+
+classForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  classForm.versions.value = versionCount();
+  updateClassButton();
+  const { title, puzzles } = versions(versionCount());
+  const sheet = (puzzle, i, solved) => {
+    const heading = solved ? config.classKey.replace("{0}", i + 1) : config.classVersion.replace("{0}", title).replace("{1}", i + 1);
+    return boardMarkup(puzzle, config.labels, "", heading)
+      .replace('<div class="ws">', `<div class="ws ws-version${solved ? " solved" : ""}">`)
+      .replace('<div class="ws-board">', solved ? '<div class="ws-board">' : `<p class="ws-name">${escape(config.className)}</p>\n      <div class="ws-board">`);
+  };
+  versionsBox.innerHTML = puzzles.map((p, i) => sheet(p, i, false)).join("")
+    + (classForm.keys.checked ? puzzles.map((p, i) => sheet(p, i, true)).join("") : "");
+  document.body.classList.add("ws-versions-printing");
+  window.print();
+});
+window.addEventListener("afterprint", () => {
+  document.body.classList.remove("ws-versions-printing");
+  versionsBox.innerHTML = "";
+});
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();

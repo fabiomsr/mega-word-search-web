@@ -59,6 +59,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Can I print a different word search for each student?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once your word search is made, “For a class?” prints as many versions as you need (up to 40): the same words on a different board each, numbered and with a space for the name, and their answer keys at the end if you want them."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How do I make a giant word search?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -127,7 +135,7 @@
         <nav class="crumbs"><a href="/">Mega Word Search</a> › <a href="/word-search/">Word searches</a></nav>
         <h1>Word search maker, from small to giant</h1>
         <p class="lead">Write your words, or ask an AI for a list and paste it, and make a word search to print (with its answer key) or play online: a small one for a coffee break or a giant one of up to 80×80 for the wall. Share it with its link: nothing is saved anywhere.</p>
-        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Words to find&quot;, &quot;play&quot;: &quot;Play it online&quot;, &quot;print&quot;: &quot;Print&quot;, &quot;printSolution&quot;: &quot;Print with solution&quot;, &quot;solutionTitle&quot;: &quot;Solution: {0}&quot;, &quot;solution&quot;: &quot;Show the solution&quot;, &quot;hide&quot;: &quot;Hide the solution&quot;}, &quot;count&quot;: &quot;{0} of {1} words&quot;, &quot;prompt&quot;: &quot;Give me a list of {1} words about {0}, each 3 to 12 letters long, with no numbers, separated by commas and nothing else.&quot;, &quot;topicPlaceholder&quot;: &quot;[topic]&quot;, &quot;copied&quot;: &quot;Copied: paste it in your AI (ChatGPT, Gemini, Claude…) and bring its list back here.&quot;, &quot;noWords&quot;: &quot;Write at least one word of 3 letters or more.&quot;, &quot;noShapes&quot;: &quot;Pick at least one direction.&quot;, &quot;missing&quot;: &quot;These did not fit; try a bigger size:&quot;, &quot;yourWords&quot;: &quot;My word search&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Too short (3 letters at least):&quot;, &quot;long&quot;: &quot;Too long for this size:&quot;, &quot;digits&quot;: &quot;Only letters, please:&quot;, &quot;repeated&quot;: &quot;Repeated:&quot;, &quot;blocked&quot;: &quot;Not allowed:&quot;, &quot;many&quot;: &quot;Over 100 words, left out:&quot;}, &quot;bigger&quot;: &quot;Make it bigger&quot;, &quot;shapeNames&quot;: [&quot;Across&quot;, &quot;Down&quot;, &quot;Diagonal&quot;, &quot;Also backwards&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;Printer&#x27;s default&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Letter&quot;, &quot;tabloid&quot;: &quot;Tabloid (11×17 in)&quot;}}">
+        <form id="maker" class="maker" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;labels&quot;: {&quot;words&quot;: &quot;Words to find&quot;, &quot;play&quot;: &quot;Play it online&quot;, &quot;print&quot;: &quot;Print&quot;, &quot;printSolution&quot;: &quot;Print with solution&quot;, &quot;solutionTitle&quot;: &quot;Solution: {0}&quot;, &quot;solution&quot;: &quot;Show the solution&quot;, &quot;hide&quot;: &quot;Hide the solution&quot;}, &quot;count&quot;: &quot;{0} of {1} words&quot;, &quot;prompt&quot;: &quot;Give me a list of {1} words about {0}, each 3 to 12 letters long, with no numbers, separated by commas and nothing else.&quot;, &quot;topicPlaceholder&quot;: &quot;[topic]&quot;, &quot;copied&quot;: &quot;Copied: paste it in your AI (ChatGPT, Gemini, Claude…) and bring its list back here.&quot;, &quot;noWords&quot;: &quot;Write at least one word of 3 letters or more.&quot;, &quot;noShapes&quot;: &quot;Pick at least one direction.&quot;, &quot;missing&quot;: &quot;These did not fit; try a bigger size:&quot;, &quot;yourWords&quot;: &quot;My word search&quot;, &quot;reasons&quot;: {&quot;short&quot;: &quot;Too short (3 letters at least):&quot;, &quot;long&quot;: &quot;Too long for this size:&quot;, &quot;digits&quot;: &quot;Only letters, please:&quot;, &quot;repeated&quot;: &quot;Repeated:&quot;, &quot;blocked&quot;: &quot;Not allowed:&quot;, &quot;many&quot;: &quot;Over 100 words, left out:&quot;}, &quot;bigger&quot;: &quot;Make it bigger&quot;, &quot;shapeNames&quot;: [&quot;Across&quot;, &quot;Down&quot;, &quot;Diagonal&quot;, &quot;Also backwards&quot;], &quot;papers&quot;: {&quot;auto&quot;: &quot;Printer&#x27;s default&quot;, &quot;A4&quot;: &quot;A4&quot;, &quot;A3&quot;: &quot;A3&quot;, &quot;A2&quot;: &quot;A2&quot;, &quot;letter&quot;: &quot;Letter&quot;, &quot;tabloid&quot;: &quot;Tabloid (11×17 in)&quot;}, &quot;classPrint&quot;: &quot;Print {0} versions&quot;, &quot;classVersion&quot;: &quot;{0} · Version {1}&quot;, &quot;classKey&quot;: &quot;Answer key · Version {0}&quot;, &quot;className&quot;: &quot;Name:&quot;}">
           <label class="maker-field">
             <span>Write or paste your words</span>
             <textarea name="words" rows="6" placeholder="Triceratops, Stegosaurus, Raptor, Fossil, Volcano…"></textarea>
@@ -184,6 +192,16 @@
         </form>
         <div id="maker-message" class="maker-message" aria-live="polite"></div>
         <div id="maker-result"></div>
+        <form id="maker-class" class="maker-class" hidden>
+          <h2>For a class?</h2>
+          <p>Print a different version for each student: the same words on another board, so nobody can copy. Each sheet has its number and a space for the name; the first one is the board above.</p>
+          <div class="maker-class-options">
+            <label>Versions <input name="versions" type="number" min="2" max="40" value="25" inputmode="numeric"></label>
+            <label><input name="keys" type="checkbox" checked> With the answer keys at the end</label>
+            <button class="button" type="submit">Print 25 versions</button>
+          </div>
+        </form>
+        <div id="maker-versions" class="ws-versions"></div>
       </div>
 
       <section class="maker-info">
@@ -191,6 +209,8 @@
         <p>Many word search makers stop at 15 or 20 letters a side. This one goes up to 80×80: 6,400 letters and up to 100 words, a big printable word search for a classroom wall, a party, a long trip or a rainy weekend.</p>
         <p>Paste many words and the board grows on its own to the smallest size they all fit in; or open Options and pick 60×60 or 80×80. Printed, the grid fills the paper and its letters grow with it: on A2, an 80×80 has letters as big as a 40×40 on A4.</p>
         <h2>Questions</h2>
+        <h3>Can I print a different word search for each student?</h3>
+        <p>Yes. Once your word search is made, “For a class?” prints as many versions as you need (up to 40): the same words on a different board each, numbered and with a space for the name, and their answer keys at the end if you want them.</p>
         <h3>How do I make a giant word search?</h3>
         <p>Paste a long list of words (up to 100): the maker picks the size they fit in. To make it bigger anyway, open Options and choose 60×60 or 80×80.</p>
         <h3>What paper should I print a big word search on?</h3>
