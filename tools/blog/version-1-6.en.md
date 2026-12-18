@@ -10,10 +10,14 @@ Mega Word Search 1.6 is out on Google Play and the App Store. These are its new 
 
 Until now you always knew which word you were looking for. In Guess It you don't: each turn hides a **country**, and you have four hints, covered, to uncover one by one. Work out which one it is and find it on the board.
 
+![Two hints uncovered: which country is it?](/img/en/10-adivina-pistas.jpg)
+
 - **103 countries**, without repeating the recent ones.
 - **Points**: 100 per country, 20 fewer for each hint you uncover.
 - **Levels** that add a direction every 10 (diagonals, backwards…) and then grow the board up to 11×11.
 - **Snake words**, from level 71, worth double or triple.
+
+![Before each board: the level, its size and its directions](/img/en/09-adivina-inicio.jpg)
 
 It comes from our daily videos on TikTok, where every day we hide a country and give its hints in the description.
 

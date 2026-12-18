@@ -29,9 +29,13 @@ Every level hides a word that **isn't on the list**: a Worditto. Its hints tell 
 
 A race: you and a kitten look for the same word on the same board, and whoever finds it first wins the round. The kitten searches like a person, one square at a time, and you can see its paw moving over the board. There are 120 levels with a new rival in each and a boss every 10; with the coins you win you buy shields and boosters in the shop, and you collect badges as you level up.
 
+![The kitten looking for WHALE, its paw on the board](/img/en/12-gatito-carrera.jpg)
+
 ## Guess It
 
 Here the word isn't on any list: you have to **work it out**. Each turn hides a country, with four hints you uncover one by one. Guess which one it is and find it on the board; the fewer hints you use, the more points. 103 countries, levels that add directions little by little, and snake words worth double or triple.
+
+![Two hints uncovered: which country is it?](/img/en/10-adivina-pistas.jpg)
 
 ## Custom games, up to 80×80
 

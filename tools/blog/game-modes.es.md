@@ -29,9 +29,13 @@ Cada fase esconde una palabra que **no está en la lista**: un Worditto. Sus pis
 
 Una carrera: tú y un gatito buscáis la misma palabra en el mismo tablero, y quien la encuentra antes gana la ronda. El gatito busca como una persona, casilla a casilla, y ves su patita moverse por el tablero. Hay 120 niveles con un rival nuevo en cada uno y un jefe cada 10; con las monedas que ganas compras escudos y potenciadores en la tienda, y consigues insignias al subir de nivel.
 
+![El gatito buscando ARAÑA, con su patita en el tablero](/img/es/12-gatito-carrera.jpg)
+
 ## Adivina
 
 Aquí la palabra no está en ninguna lista: tienes que **adivinarla**. Cada turno esconde un país, con cuatro pistas que destapas una a una. Descubre cuál es y encuéntralo en el tablero; cuantas menos pistas uses, más puntos. 103 países, niveles que añaden direcciones poco a poco y palabras en serpiente que valen el doble o el triple.
+
+![Dos pistas destapadas: ¿qué país es?](/img/es/10-adivina-pistas.jpg)
 
 ## Partida custom, hasta 80×80
 

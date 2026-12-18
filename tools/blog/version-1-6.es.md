@@ -10,10 +10,14 @@ Ya está en Google Play y en la App Store Mega Word Search 1.6. Estas son sus no
 
 Hasta ahora siempre sabías qué palabra buscabas. En Adivina, no: cada turno esconde un **país**, y tienes cuatro pistas tapadas que destapas una a una. Descubre cuál es y encuéntralo en el tablero.
 
+![Dos pistas destapadas: ¿qué país es?](/img/es/10-adivina-pistas.jpg)
+
 - **103 países**, sin repetir los recientes.
 - **Puntos**: 100 por país, 20 menos por cada pista que destapes.
 - **Niveles** que añaden una dirección cada 10 (diagonales, del revés…) y después hacen crecer el tablero hasta 11×11.
 - **Palabras en serpiente**, desde el nivel 71, que valen el doble o el triple.
+
+![Antes de cada tablero: el nivel, su tamaño y sus direcciones](/img/es/09-adivina-inicio.jpg)
 
 Nace de nuestros vídeos diarios de TikTok, en los que cada día escondemos un país y damos sus pistas en la descripción.
 

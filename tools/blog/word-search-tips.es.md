@@ -6,6 +6,8 @@ date: 2026-12-18
 ---
 Cada uno tiene su manera de buscar palabras: hay quien lee línea a línea, quien deja que la vista vaya sola y quien persigue la primera letra. ¿Cuál es la más rápida? En Mega Word Search hay un modo, «Gánale al gatito», en el que un gatito busca la misma palabra que tú, casilla a casilla, como lo haría una persona. Así que le dimos cuatro formas de buscar y las pusimos a competir en 300 tableros.
 
+![El gatito buscando, casilla a casilla](/img/es/12-gatito-carrera.jpg)
+
 La respuesta corta: **en un tablero pequeño, lee por filas; en uno grande, empieza por la letra más rara de la palabra.** Te contamos por qué, y seis trucos más.
 
 ## 1. En un tablero pequeño, lee por filas

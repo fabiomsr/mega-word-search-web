@@ -6,6 +6,8 @@ date: 2026-12-18
 ---
 Everyone has their own way of looking for words: some read line by line, some let their eyes wander, some hunt for the first letter. Which one is fastest? In Mega Word Search there is a mode, «Beat the Kitten», where a kitten looks for the same word as you, one square at a time, as a person would. So we gave it four ways of searching and raced them over 300 boards.
 
+![The kitten searching, one square at a time](/img/en/12-gatito-carrera.jpg)
+
 The short answer: **on a small board, read row by row; on a big one, start with the word's rarest letter.** Here is why, and six more tips.
 
 ## 1. On a small board, read row by row
