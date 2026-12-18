@@ -20,6 +20,7 @@ Landing page, privacy policy and web version of Mega Word Search, served with Gi
   - `python3 tools/blog-clips.py [en|es]` makes the tips post's clips, `img/blog/<lang>/tip-<n>.mp4`, one per tip, with the game's boards and look (tools/PrintPuzzle and the fonts of `../mega-word-search-game`, and `count.js` for the count one). Needs .NET, ffmpeg and Pillow; the clips come out the same each time.
 - `privacy.html`: privacy policy (the URL Google Play and the App Store ask for, and the one the app opens as `privacy.html?lang=es|en|de`: it must not move). It is in the three languages on one page; `i18n.js` shows the browser's language, or the one given with `?lang=`.
 - `robots.txt` and `sitemap.xml`, for search engines; the sitemap is sent in Google Search Console.
+- Bing (whose index ChatGPT and Copilot search) and the other IndexNow engines: after pushing, once GitHub Pages has published, `python3 tools/indexnow.py` tells them which pages changed since it last ran (`tools/indexnow-last.txt`; or since a commit: `tools/indexnow.py HEAD~3`; every page: `--all`; `--dry-run` only lists them). Its key is the `<32 hex>.txt` file at the root, with the key inside, which must stay online. The site is verified in Bing Webmaster Tools (imported from Search Console), where the sitemap is sent too.
 - `carousel.js`: arrows of the screenshot row.
 - `img/`: icon, feature graphics and screenshots, copied from the game's `store/google-play`.
 
