@@ -58,7 +58,7 @@ const boards = globalThis.arguments.map((argument) => {
     if (options.party) {
       const puzzle = partyPuzzle(options.words, options.seed, options.language);
       return { category: options.party, seed: options.seed, count: puzzle.words.length,
-               html: sheetMarkup({ puzzle, theme: options.theme, title: options.title, subtitle: options.subtitle, name: "" }) };
+               html: sheetMarkup({ party: options.party, puzzle, theme: options.theme, title: options.title, subtitle: options.subtitle, name: "" }) };
     }
     if (options.large) {
       const puzzle = largePuzzle(bankOf(options.language), options.large, options.seed, options.size);

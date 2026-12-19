@@ -1793,7 +1793,7 @@ def build_parties(boards):
             faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                                                       for q, a in x["faq"]]}
             data = {"@context": "https://schema.org", "@graph": [{k: v for k, v in crumbs.items() if k != "@context"}, faq]}
-            config = {"lang": lang, "seed": seed, "words": x["words"], "themes": texts["themes"], "title": x["sheet_title"],
+            config = {"party": party, "lang": lang, "seed": seed, "words": x["words"], "themes": texts["themes"], "title": x["sheet_title"],
                       "subtitle": x["sheet_subtitle"], "show": x["show"], "hide": x["hide"]}
             themes = "\n".join(f'<option value="{th["id"]}">{esc(x["themes"][th["id"]])}</option>' for th in texts["themes"])
             how = "\n".join(f"<p>{esc(p)}</p>" for p in x["how"])

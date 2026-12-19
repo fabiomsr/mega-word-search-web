@@ -40,10 +40,11 @@ export function partyPuzzle(words, seed, language) {
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 /**
- * The sheet: { puzzle, theme: { id, pictures: { corner1, corner2, main, side1, side2 } }, title, subtitle, name }.
+ * The sheet: { party, puzzle, theme: { id, colors: [ink, soft, line], mirror, pictures: { corner1, corner2, main, side1,
+ * side2 } }, title, subtitle, name }; a mirrored theme has its corner flowers on the other sides. side1 may be left out.
  * Its cells carry data-s (the word they're in), shown when the sheet is .solved.
  */
-export function sheetMarkup({ puzzle, theme, title, subtitle, name }) {
+export function sheetMarkup({ party, puzzle, theme, title, subtitle, name }) {
   const marks = new Map();
   puzzle.words.forEach((placed, i) => placed.cells.forEach((c) => marks.set(c.row * puzzle.grid.width + c.col, i % 6)));
   let cells = "";
@@ -55,8 +56,9 @@ export function sheetMarkup({ puzzle, theme, title, subtitle, name }) {
   }
   const words = [...puzzle.words].sort((a, b) => a.word.text.localeCompare(b.word.text)).map((p) => `<li>${esc(p.word.text)}</li>`).join("");
   const p = theme.pictures;
-  const img = (src, cls) => `<img class="${cls}" src="/img/party/${src}.webp" alt="" loading="lazy">`;
-  return `<div class="party-sheet theme-${theme.id}">
+  const img = (src, cls) => !src ? "" : `<img class="${cls}" src="/img/party/${src}.webp" alt="" loading="lazy">`;
+  const [ink, soft, line] = theme.colors;
+  return `<div class="party-sheet party-${party} theme-${theme.id}${theme.mirror ? " mirror" : ""}" style="--ink:${ink};--soft:${soft};--line:${line}">
   ${img(p.corner1, "corner1")}${img(p.corner2, "corner2")}
   <header>${img(p.main, "main")}<div><p class="party-title">${esc(title)}</p><p class="party-subtitle">${esc(subtitle)}</p></div>${img(p.side1, "side1")}</header>
   <ul class="party-words">${words}</ul>
@@ -76,6 +78,7 @@ if (box) {
   let solved = false;
 
   const state = () => ({
+    party: config.party,
     puzzle: partyPuzzle(config.words, seed, config.lang),
     theme: config.themes.find((t) => t.id === form.theme.value) || config.themes[0],
     title: config.title,
