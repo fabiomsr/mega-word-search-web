@@ -3,7 +3,9 @@
 //   jsc -m tools/print-puzzle.mjs -- es world 1 1
 //   jsc -m tools/print-puzzle.mjs -- es custom 40 40 30 All 123456 [categories|-] [board:chars|board:#preset]
 //   jsc -m tools/print-puzzle.mjs -- es kitten 45 12345      (a board of «Beat the kitten», its words in the order asked)
+//   jsc -m tools/print-puzzle.mjs -- es guess 15 42          (a board of «Guess»: its countries, and each turn's hints and board)
 import * as core from "../play/js/core.js";
+import { makeGuessCatalog, guessBoard } from "../play/js/guess.js";
 
 const [language, mode, ...rest] = globalThis.arguments;
 const load = (name) => JSON.parse(read(`play/content/${name}`));
@@ -21,7 +23,17 @@ const printGrid = (grid) => {
 };
 
 let spec, seed;
-if (mode === "kitten") {
+if (mode === "guess") {
+  const board = guessBoard(Number(rest[0]), Number(rest[1]), makeGuessCatalog(load("guess-countries.json")), language);
+  const lines = [`Countries: ${board.countries.join(",")}`];
+  for (let turn = 0; turn < board.turns; turn++) {
+    const h = board.hints(turn, board.chooseHints(turn));
+    lines.push(`Turn ${turn + 1}: ${board.order[turn].word.text}`, `  1. ${h.continents.join(" / ")}  2. ${h.first}  3. ${h.second}  4. ${h.letter}`,
+               ...printGrid(board.grid(turn)));
+  }
+  print(lines.join("\n"));
+  quit();
+} else if (mode === "kitten") {
   const board = core.kittenBoard(Number(rest[0]), Number(rest[1]), bank);
   const order = core.kittenOrder(board).map((placed, i) => `${i + 1}. ${placed.word.text} ${placed.cells.map((c) => `(${c.row},${c.col})`).join(" ")}`);
   print([...printGrid(board.grid), ...order].join("\n"));

@@ -76,6 +76,7 @@ def main():
         })
     write_json("worlds.json", read_json(os.path.join(CONTENT, "worlds", "worlds.json")))
     write_json("emoji.json", read_json(os.path.join(CONTENT, "emoji", "emoji.json")))
+    write_json("guess-countries.json", read_json(os.path.join(CONTENT, "guess", "countries.json")))
     write_json("strings.json", strings())
     shutil.copy(os.path.join(CONTENT, "emoji", "emoji-atlas.png"), OUT)
     shutil.copy(os.path.join(CONTENT, "emoji", "LICENSE-NotoEmoji.txt"), OUT)

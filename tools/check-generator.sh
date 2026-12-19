@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks that play/js/core.js generates the same boards as the game: every stage of every challenge in the three
-# languages, some custom games and boards of «Beat the kitten» (with the order of their words), against the game's tools/PrintPuzzle. macOS (jsc), with the game's repository
+# languages, some custom games, boards of «Beat the kitten» (with the order of their words) and of «Guess» (each turn's), against the game's tools/PrintPuzzle. macOS (jsc), with the game's repository
 # at ../mega-word-search-game or the path given, and .NET.
 #   tools/check-generator.sh [path to the game's repository]
 set -u
@@ -24,6 +24,18 @@ expected() {
 # A board of «Beat the kitten» and its words in order (without the shape's name).
 expected_kitten() {
   dotnet "$PRINT" "$@" | awk 'NR > 2' | sed -E -e '/^$/d' -e 's/^([0-9]+)\. (.*[^ ]) +[A-Za-z]+ +(\(.*)$/\1. \2 \3/'
+}
+# A board of «Guess»: its countries, and each turn's country, hints and board.
+expected_guess() {
+  dotnet "$PRINT" "$@" | sed -E -e '1d' -e '/^$/d' -e 's/^Countries \(for guess.json\)/Countries/' -e 's/^(Turn [0-9]+: [^(]*[^ (]) \(.*$/\1/'
+}
+check_guess() {
+  local name="$1" js="$2"; shift 2
+  total=$((total + 1))
+  if ! diff <(expected_guess "$@") <($JSC -m tools/print-puzzle.mjs -- $js) > /dev/null; then
+    echo "DIFFERENT: $name"
+    failed=$((failed + 1))
+  fi
 }
 check_kitten() {
   local name="$1" js="$2"; shift 2
@@ -60,6 +72,13 @@ for language in es en de; do
   for level in 1 9 10 15 21 30 45 60 61 90 101 120 135; do
     for seed in 7 12345 987654321 1680080554 2147483646; do
       check_kitten "$language kitten $level/$seed" "$language kitten $level $seed" --language "$language" --kitten "$level" --seed "$seed"
+    done
+  done
+done
+for language in es en de; do
+  for level in 1 15 25 45 75 85 111; do
+    for seed in 42 777 20261219; do
+      check_guess "$language guess $level/$seed" "$language guess $level $seed" --language "$language" --guess "$level" --seed "$seed"
     done
   done
 done

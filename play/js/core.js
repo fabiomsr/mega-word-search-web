@@ -538,7 +538,7 @@ function table(letters, weights) {
   return { letters, cumulative };
 }
 
-function frequentLetter(random, language) {
+export function frequentLetter(random, language) {
   const { letters, cumulative } = FREQUENCIES[language] || FREQUENCIES.es;
   const value = random.nextDouble() * cumulative[cumulative.length - 1];
   // Array.BinarySearch: the exact match, or the first larger element.
@@ -618,7 +618,7 @@ export function findBlocked(grid) {
  * Draws again, with letter(), a letter of each blocked word the grid spells until it spells none: the first of its
  * cells that isRandom says is a random one. A grid that spells none is left as it is (and letter() is not called).
  */
-function cleanBlocked(grid, isRandom, letter) {
+export function cleanBlocked(grid, isRandom, letter) {
   for (let pass = 0; pass < BLOCKED_PASSES; pass++) {
     let changed = false;
     for (const { word, cells } of findBlocked(grid)) {
@@ -1105,7 +1105,7 @@ export function kittenFreshSeed(level, nextSeed, bank, recentWords, recentCatego
  * LINQ's OrderBy (then ThenBy) on keys: each key function called for every item in order, then a stable sort. With one
  * item or none .NET calls no key function.
  */
-function orderBy(items, ...keyFunctions) {
+export function orderBy(items, ...keyFunctions) {
   if (items.length <= 1) return items.slice();
   const keys = keyFunctions.map((keyOf) => items.map((item) => keyOf(item)));
   return items.map((_, i) => i).sort((a, b) => {

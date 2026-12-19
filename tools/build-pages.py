@@ -24,6 +24,7 @@ from pathlib import Path
 
 from topic_texts import TOPIC_TEXTS  # tools/topic_texts.py: a paragraph of its own for each topic page
 from seasons import MORE_SEASONS, days_until, season_date  # tools/seasons.py: the year's other dates
+from guess_texts import GUESS, GUESS_PATH  # tools/guess_texts.py: «Guess the country» of the day
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sglora.com"
@@ -1223,6 +1224,7 @@ def card_groups(lang, boards, skip=None):
     t = TEXT[lang]
     words = lambda key: t["topic_card_text"].format(count=len(boards[(lang, key)]["words"]), size=boards[(lang, key)]["size"])
     today = [card("daily", DAILY_PATH[lang], t["daily_card"], t["daily_card_text"])] if skip != "daily" else []
+    today += [card("daily", GUESS_PATH[lang], GUESS[lang]["card"], GUESS[lang]["card_text"])] if skip != "guess" else []
     today += [card("season", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(season),
                    season_date(season, lang))
               for season, _, texts in upcoming(lang) if season != skip]
@@ -1719,6 +1721,56 @@ def build_large(boards):
                                                             data=data, scripts=scripts), main))
 
 
+def build_guess(boards):
+    """«Guess the country» of the day (guess-page.js): the game, its help, and its text and questions below."""
+    for lang in LANGS:
+        t, x = TEXT[lang], GUESS[lang]
+        crumbs = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]), (x["h1"], GUESS_PATH[lang])])
+        faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                                  for q, a in x["faq"]]}
+        app = {"@type": "WebApplication", "name": x["h1"], "url": SITE + GUESS_PATH[lang], "applicationCategory": "GameApplication",
+               "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": lang,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+        data = {"@context": "https://schema.org", "@graph": [{k: v for k, v in crumbs.items() if k != "@context"}, faq, app]}
+        config = {"lang": lang, "texts": x["game"]}
+        help_html = "\n".join(f"<li>{esc(p)}</li>" for p in x["help"])
+        about = "\n".join(f"<p>{esc(p)}</p>" for p in x["about"])
+        faq_html = "\n".join(f"<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>" for q, a in x["faq"])
+        main = f"""<div class="ws-page guess-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{esc(x["h1"])}</h1>
+  <p class="lead">{esc(x["lead"])}</p>
+  <div id="guess" class="guess" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+    <noscript><p>JavaScript.</p></noscript>
+  </div>
+  <div id="guess-help" class="guess-help" hidden>
+    <div class="guess-help-box" role="dialog" aria-labelledby="guess-help-h">
+      <h2 id="guess-help-h">{esc(x["help_h"])}</h2>
+      <ol>
+{indent(help_html, 8)}
+      </ol>
+      <button class="button" type="button" data-act="close">{esc(x["help_ok"])}</button>
+    </div>
+  </div>
+</div>
+
+<section class="maker-info">
+  <h2>{esc(x["about_h"])}</h2>
+{indent(about, 2)}
+  <h2>{esc(x["faq_h"])}</h2>
+{indent(faq_html, 2)}
+</section>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip="guess"), 2)}
+</section>"""
+        scripts = ['<script type="module" src="/guess-page.js"></script>']
+        write(GUESS_PATH[lang], page(lang, GUESS_PATH, head(lang, GUESS_PATH, x["title"], x["description"], data=data, scripts=scripts), main))
+
+
 # ---- Blog ----
 
 BLOG_DIR = ROOT / "tools" / "blog"
@@ -1992,12 +2044,13 @@ def main():
     build_solver(boards)
     build_giant(boards)
     build_large(boards)
+    build_guess(boards)
     seasons = build_seasons(boards)
     specials = build_specials(boards)
     count = build_count(boards)
     posts = build_blog()
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, SOLVER_PATH, GIANT_PATH, LARGE_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, SOLVER_PATH, GIANT_PATH, LARGE_PATH, GUESS_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
                   ["/play/", "/privacy.html"])
     print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, {len(specials)} special, count, {len(posts)} posts, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")

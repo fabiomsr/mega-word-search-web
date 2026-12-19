@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Country — A Daily Geography Word Game, Free Online</title>
+  <meta name="description" content="Guess the country from its hints, then find it on the board. Four countries a day, the same for everyone: the fewer hints you use, the more points. Free, no sign-up, share your score.">
+  <link rel="canonical" href="https://sglora.com/guess-the-country/">
+  <link rel="alternate" hreflang="en" href="https://sglora.com/guess-the-country/">
+  <link rel="alternate" hreflang="es" href="https://sglora.com/es/adivina-el-pais/">
+  <link rel="alternate" hreflang="de" href="https://sglora.com/de/errate-das-land/">
+  <link rel="alternate" hreflang="x-default" href="https://sglora.com/guess-the-country/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mega Word Search">
+  <meta property="og:title" content="Guess the Country — A Daily Geography Word Game, Free Online">
+  <meta property="og:description" content="Guess the country from its hints, then find it on the board. Four countries a day, the same for everyone: the fewer hints you use, the more points. Free, no sign-up, share your score.">
+  <meta property="og:url" content="https://sglora.com/guess-the-country/">
+  <meta property="og:image" content="https://sglora.com/img/feature-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script src="/lang.js"></script>
+  <script src="/upcoming.js" defer></script>
+  <script type="module" src="/guess-page.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mega Word Search",
+            "item": "https://sglora.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Word searches",
+            "item": "https://sglora.com/word-search/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Guess the country",
+            "item": "https://sglora.com/guess-the-country/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many points is each country worth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "100 if you find it without any hint; each hint you uncover takes 20. A country you give up on is worth 0, so a perfect day is 400."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it the same game for everyone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: everyone playing in English gets the same four countries each day, so you can compare scores. A new game starts at midnight, your time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the squares of the result mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A line for each country: 🟩 for each hint you didn't need, 🟨 for each one you uncovered, and 🟥🟥🟥🟥 for a country you gave up on. They don't give the countries away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play more than once a day?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: after the day's game, “Play another one” gives you a new board with other countries, as many as you like. Only the day's game counts for your stats."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my streak and stats saved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your browser, on this device: there are no accounts. If you clear the site's data or change devices, they start again."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Guess the country",
+        "url": "https://sglora.com/guess-the-country/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/img/icon.png" alt="">Mega Word Search</a>
+      <nav class="langs" aria-label="Language">
+        <a href="/es/adivina-el-pais/" hreflang="es" data-set="es">ES</a>
+        <a href="/guess-the-country/" hreflang="en" data-set="en">EN</a>
+        <a href="/de/errate-das-land/" hreflang="de" data-set="de">DE</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="ws-page guess-page">
+        <nav class="crumbs"><a href="/">Mega Word Search</a> › <a href="/word-search/">Word searches</a></nav>
+        <h1>Guess the country</h1>
+        <p class="lead">Four countries a day. Uncover their hints, guess them and find them on the board.</p>
+        <div id="guess" class="guess" data-config="{&quot;lang&quot;: &quot;en&quot;, &quot;texts&quot;: {&quot;title&quot;: &quot;Guess the country&quot;, &quot;freeTitle&quot;: &quot;Free game&quot;, &quot;shareTitle&quot;: &quot;Guess the country&quot;, &quot;labels&quot;: [&quot;Continent&quot;, &quot;Country hint&quot;, &quot;Country hint&quot;, &quot;First letter&quot;], &quot;tap&quot;: &quot;Tap to see it (−{0})&quot;, &quot;on&quot;: &quot;It&#x27;s in {0}&quot;, &quot;between&quot;: &quot;Between {0} and {1}&quot;, &quot;country&quot;: &quot;Country {0} of {1}&quot;, &quot;worth&quot;: &quot;Worth {0}&quot;, &quot;giveUp&quot;: &quot;Give up: show it, no points&quot;, &quot;found&quot;: &quot;{0}! +{1}&quot;, &quot;was&quot;: &quot;It was {0}&quot;, &quot;gaveUpShort&quot;: &quot;given up&quot;, &quot;how&quot;: &quot;Find it on the board: drag across its letters or tap them.&quot;, &quot;total&quot;: &quot;{0} of {1} points&quot;, &quot;played&quot;: &quot;Played&quot;, &quot;streak&quot;: &quot;Streak&quot;, &quot;best&quot;: &quot;Best streak&quot;, &quot;average&quot;: &quot;Average&quot;, &quot;next&quot;: &quot;Next game in&quot;, &quot;share&quot;: &quot;Share result&quot;, &quot;copied&quot;: &quot;Result copied: paste it anywhere.&quot;, &quot;another&quot;: &quot;Play another one&quot;, &quot;backToday&quot;: &quot;Back to today&#x27;s&quot;, &quot;helpTitle&quot;: &quot;How to play&quot;}}">
+          <noscript><p>JavaScript.</p></noscript>
+        </div>
+        <div id="guess-help" class="guess-help" hidden>
+          <div class="guess-help-box" role="dialog" aria-labelledby="guess-help-h">
+            <h2 id="guess-help-h">How to play</h2>
+            <ol>
+              <li>Each day there are four countries to guess, one after another.</li>
+              <li>Tap the hints to uncover them: the continent, two clues about the country and its first letter. Each one takes 20 of its 100 points.</li>
+              <li>When you know it, find it on the board: drag across its letters, or tap them one by one. It goes across, down or diagonally.</li>
+              <li>Stuck? After the last hint you can give up and see it, with no points.</li>
+              <li>Tomorrow, four new countries. Share your score and keep your streak going!</li>
+            </ol>
+            <button class="button" type="button" data-act="close">Let&#x27;s play</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="maker-info">
+        <h2>A daily geography game</h2>
+        <p>Guess the country is a short daily game, like a crossword and a word search in one: every day four countries, the same for everyone who plays in English, each with four hints. Guess it with as few as you can, then find it hidden among the letters of an 8×8 board.</p>
+        <p>It is the “Guess It” mode of Mega Word Search, our word search app, where it goes on with levels, bigger boards, backwards words and snakes. Here it&#x27;s one game a day, in your browser, with nothing to install and nothing to sign up for: your streak stays on your device.</p>
+        <h2>Questions</h2>
+        <h3>How many points is each country worth?</h3>
+        <p>100 if you find it without any hint; each hint you uncover takes 20. A country you give up on is worth 0, so a perfect day is 400.</p>
+        <h3>Is it the same game for everyone?</h3>
+        <p>Yes: everyone playing in English gets the same four countries each day, so you can compare scores. A new game starts at midnight, your time.</p>
+        <h3>What do the squares of the result mean?</h3>
+        <p>A line for each country: 🟩 for each hint you didn&#x27;t need, 🟨 for each one you uncovered, and 🟥🟥🟥🟥 for a country you gave up on. They don&#x27;t give the countries away.</p>
+        <h3>Can I play more than once a day?</h3>
+        <p>Yes: after the day&#x27;s game, “Play another one” gives you a new board with other countries, as many as you like. Only the day&#x27;s game counts for your stats.</p>
+        <h3>Where are my streak and stats saved?</h3>
+        <p>In your browser, on this device: there are no accounts. If you clear the site&#x27;s data or change devices, they start again.</p>
+      </section>
+
+      <section class="promo">
+        <h2>Want a bigger challenge?</h2>
+        <p>Mega Word Search has boards up to 80×80, bigger than the screen: drag and zoom them like a map. Words that snake around corners, emoji boards and 105 Wordittos to collect. Free and with no ads.</p>
+        <div class="buttons">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.sglora.megawordsearch">Get it on Google Play</a>
+          <a class="button" href="https://apps.apple.com/app/id6826357808">Download on the App Store</a>
+        </div>
+      </section>
+
+      <section class="more">
+        <h2>More word searches</h2>
+        <div class="topics" data-upcoming="3">
+          <a class="topic-card daily" href="/daily-word-search/">
+            <strong>Daily word search</strong>
+            <span>A new puzzle every day.</span>
+          </a>
+          <a class="topic-card season" href="/word-search/christmas/" data-date="12-25">
+            <strong>Christmas word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/new-year/" data-date="12-31">
+            <strong>New Year word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/carnival/" data-date="easter-47">
+            <strong>Carnival word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/valentines-day/" data-date="02-14">
+            <strong>Valentine&#x27;s Day word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/easter/" data-date="easter+0">
+            <strong>Easter word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/mothers-day/" data-date="05-10">
+            <strong>Mother&#x27;s Day word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/fathers-day/" data-date="06-21">
+            <strong>Father&#x27;s Day word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/summer/" data-date="07-01">
+            <strong>Summer word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/back-to-school/" data-date="09-08">
+            <strong>Back to school word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card season" href="/word-search/halloween/" data-date="10-31">
+            <strong>Halloween word search</strong>
+            <span>24 words, 20×20</span>
+          </a>
+          <a class="topic-card giant" href="/giant-word-search/">
+            <strong>Giant word search</strong>
+            <span>50 words, 60×60</span>
+          </a>
+          <a class="topic-card giant" href="/large-print-word-search/">
+            <strong>Large print word search</strong>
+            <span>Big letters, 15×15 or 12×12, on any topic.</span>
+          </a>
+          <a class="topic-card maker" href="/word-search-maker/">
+            <strong>Make your own word search</strong>
+            <span>With your words, from small to giant.</span>
+          </a>
+          <a class="topic-card maker" href="/word-search-solver/">
+            <strong>Word search solver</strong>
+            <span>Paste a puzzle and see where its words are.</span>
+          </a>
+          <a class="topic-card special" href="/word-search/three-letters/">
+            <strong>Three-letter word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/symbols/">
+            <strong>Symbol word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/emoji/">
+            <strong>Emoji word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/number-search/">
+            <strong>Number search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card special" href="/word-search/snake-word-search/">
+            <strong>Snake word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card count" href="/word-search/how-many/">
+            <strong>How many can you find?</strong>
+            <span>Count the times a word is there.</span>
+          </a>
+          <a class="topic-card" href="/word-search/animals/">
+            <strong>Animals word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/fruit/">
+            <strong>Fruit word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/vegetables/">
+            <strong>Vegetables word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/colors/">
+            <strong>Colors word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/countries/">
+            <strong>Countries word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/cities/">
+            <strong>Cities word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/jobs/">
+            <strong>Jobs word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/sports/">
+            <strong>Sports word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/musical-instruments/">
+            <strong>Musical instruments word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/clothes/">
+            <strong>Clothes word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/food/">
+            <strong>Food word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+          <a class="topic-card" href="/word-search/drinks/">
+            <strong>Drinks word search</strong>
+            <span>12 words, 20×20</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Fabio Santana</span>
+      <span>
+        <a href="/">Home</a> ·
+        <a href="/blog/">Blog</a> ·
+        <a href="/privacy.html?lang=en">Privacy policy</a>
+        · <a href="mailto:contact@sglora.com">contact@sglora.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

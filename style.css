@@ -462,3 +462,51 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .ws-page.large .ws-list h2 { font-size: 18pt; }
   .ws-page.large .ws-words { grid-template-columns: repeat(3, 1fr); font-size: 18pt; gap: 6pt 12pt; }
 }
+
+/* «Guess the country» of the day (guess-page.js): hints over an 8×8 board that fits a phone's screen, a summary below. */
+.guess { max-width: 480px; margin: 0 auto 40px; user-select: none; -webkit-user-select: none; }
+.guess-page h1 { margin-bottom: 4px; }
+.guess-page .lead { margin-bottom: 18px; }
+.gd-head { display: flex; align-items: center; justify-content: space-between; }
+.gd-head h2 { font-size: 20px; margin: 0; }
+.gd-day { color: var(--muted); font-weight: 600; }
+.gd-help-button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--muted); background: none; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.gd-status { margin: 10px 0; min-height: 1.5em; }
+.gd-status.won { color: #7fd18b; font-weight: 700; font-size: 20px; }
+.gd-status.lost { color: #ff6b6b; font-weight: 700; font-size: 20px; }
+.gd-hints { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.gd-hint { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 8px 10px; min-height: 64px; border-radius: 12px;
+           background: var(--panel); color: var(--text); border: 2px solid transparent; font: inherit; font-size: 15px; line-height: 1.25; }
+.gd-hint small { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+button.gd-hint { cursor: pointer; border-color: #ffd3a8; }
+button.gd-hint span { color: #ffd3a8; font-weight: 600; }
+button.gd-hint:disabled { cursor: default; border-color: transparent; opacity: 0.5; }
+button.gd-hint:disabled span { color: var(--muted); }
+.gd-hint.shown span { font-weight: 700; }
+.gd-giveup { width: 100%; margin-bottom: 8px; padding: 8px; border-radius: 12px; border: 2px solid #ff6b6b; background: none; color: #ff6b6b; font: inherit; font-weight: 600; cursor: pointer; }
+.gd-grid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; padding: 8px; border-radius: 16px; background: #f6f0e3; color: #1b2030;
+           touch-action: none; font: 700 clamp(18px, 6.5vw, 30px) ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.gd-grid span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 30%; cursor: pointer; transition: background 0.15s; }
+.gd-grid span.done { background: #c9ecce; }
+.gd-grid span.on { background: #ffd3a8; }
+.gd-grid span.found { background: #7fd18b; animation: gd-pop 0.4s; }
+.gd-grid span.wrong { background: #ffb3b3; }
+@keyframes gd-pop { 50% { transform: scale(1.18); } }
+.gd-how { color: var(--muted); font-size: 14px; text-align: center; }
+.gd-summary { text-align: center; margin-top: 16px; }
+.gd-summary h3 { font-size: 24px; margin: 0 0 8px; }
+.gd-results { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 4px; }
+.gd-results em { color: var(--muted); font-style: normal; }
+.gd-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.gd-stats strong { display: block; font-size: 24px; }
+.gd-stats small { color: var(--muted); font-size: 12px; }
+.gd-next { color: var(--muted); }
+.gd-next strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.gd-summary .buttons { justify-content: center; }
+.gd-copied { color: #7fd18b; }
+.guess-help { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.6); }
+.guess-help[hidden] { display: none; }
+.guess-help-box { max-width: 440px; background: var(--panel); border-radius: 18px; padding: 20px 22px; }
+.guess-help-box h2 { margin-top: 0; }
+.guess-help-box ol { padding-left: 20px; }
+.guess-help-box li { margin-bottom: 8px; }
