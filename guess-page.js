@@ -249,9 +249,11 @@ function render(found = []) {
       <div class="gd-hints">${cards}</div>`;
   }
   root.innerHTML = `<div class="gd-head"><h2>${title}</h2><button type="button" class="gd-help-button" data-act="help" aria-label="${esc(t.helpTitle)}">?</button></div>
-    ${top}
-    ${gridHtml(found)}
-    ${over ? summaryHtml() : `<p class="gd-how">${esc(t.how)}</p>`}`;
+    <div class="gd-play">
+      <div class="gd-side">${top}${over ? "" : `<p class="gd-how">${esc(t.how)}</p>`}</div>
+      ${gridHtml(found)}
+    </div>
+    ${over ? summaryHtml() : ""}`;
   paintSelection();
 }
 

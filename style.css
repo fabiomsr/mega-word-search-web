@@ -511,3 +511,14 @@ button.gd-hint:disabled span { color: var(--muted); }
 .guess-help-box h2 { margin-top: 0; }
 .guess-help-box ol { padding-left: 20px; }
 .guess-help-box li { margin-bottom: 8px; }
+
+/* «Guess the country» on a wide screen: the turn and its hints in a column on the right of the board. */
+@media (min-width: 760px) {
+  .guess { max-width: 860px; }
+  .gd-play { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  .gd-side { order: 2; }
+  .gd-play .gd-hints { grid-template-columns: 1fr; }
+  .gd-play .gd-hint { min-height: 0; }
+  .gd-side .gd-status { margin-top: 0; }
+  .gd-side .gd-how { text-align: left; }
+}
