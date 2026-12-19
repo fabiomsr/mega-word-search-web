@@ -104,7 +104,9 @@ function giveUp() {
 function endTurn(points, gaveUp = false) {
   busy = true;
   const placed = game.board.order[game.turn];
-  game.lastFound = { text: placed.word.text, points, gaveUp };
+  // The turn's hints stay where they were meanwhile, so that the board does not move.
+  const hints = root.querySelector(".gd-hints")?.outerHTML.replace(/data-act="hint"/g, "disabled") || "";
+  game.lastFound = { text: placed.word.text, points, gaveUp, hints };
   game.points.push(gaveUp ? -1 : points);
   game.turn += 1;
   game.shown = 0;
@@ -229,7 +231,7 @@ function render(found = []) {
   let top;
   if (game.lastFound) {
     const f = game.lastFound;
-    top = `<p class="gd-status ${f.gaveUp ? "lost" : "won"}">${esc(f.gaveUp ? fmt(t.was, f.text) : fmt(t.found, f.text, f.points))}</p>`;
+    top = `<p class="gd-status ${f.gaveUp ? "lost" : "won"}">${esc(f.gaveUp ? fmt(t.was, f.text) : fmt(t.found, f.text, f.points))}</p>${f.hints}`;
   } else if (over) {
     top = "";
   } else {
@@ -241,9 +243,10 @@ function render(found = []) {
       return `<button type="button" class="gd-hint" ${next ? 'data-act="hint"' : "disabled"}><small>${label}</small>`
         + `<span>${next ? esc(fmt(t.tap, 20)) : "?"}</span></button>`;
     }).join("");
+    // Giving up, once every hint is shown: on the turn's line, so that it takes no room of its own.
     const giveUp = game.shown >= HINTS ? `<button type="button" class="gd-giveup" data-act="giveup">${esc(t.giveUp)}</button>` : "";
-    top = `<p class="gd-status">${esc(fmt(t.country, game.turn + 1, game.board.turns))} · <strong>${esc(fmt(t.worth, countryPoints(game.shown)))}</strong></p>
-      <div class="gd-hints">${cards}</div>${giveUp}`;
+    top = `<p class="gd-status"><span>${esc(fmt(t.country, game.turn + 1, game.board.turns))} · <strong>${esc(fmt(t.worth, countryPoints(game.shown)))}</strong></span>${giveUp}</p>
+      <div class="gd-hints">${cards}</div>`;
   }
   root.innerHTML = `<div class="gd-head"><h2>${title}</h2><button type="button" class="gd-help-button" data-act="help" aria-label="${esc(t.helpTitle)}">?</button></div>
     ${top}

@@ -475,7 +475,7 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .gd-status.won { color: #7fd18b; font-weight: 700; font-size: 20px; }
 .gd-status.lost { color: #ff6b6b; font-weight: 700; font-size: 20px; }
 .gd-hints { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-.gd-hint { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 8px 10px; min-height: 64px; border-radius: 12px;
+.gd-hint { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 8px 10px; min-height: 86px; border-radius: 12px;
            background: var(--panel); color: var(--text); border: 2px solid transparent; font: inherit; font-size: 15px; line-height: 1.25; }
 .gd-hint small { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
 button.gd-hint { cursor: pointer; border-color: #ffd3a8; }
@@ -483,7 +483,8 @@ button.gd-hint span { color: #ffd3a8; font-weight: 600; }
 button.gd-hint:disabled { cursor: default; border-color: transparent; opacity: 0.5; }
 button.gd-hint:disabled span { color: var(--muted); }
 .gd-hint.shown span { font-weight: 700; }
-.gd-giveup { width: 100%; margin-bottom: 8px; padding: 8px; border-radius: 12px; border: 2px solid #ff6b6b; background: none; color: #ff6b6b; font: inherit; font-weight: 600; cursor: pointer; }
+.gd-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
+.gd-giveup { padding: 4px 12px; border-radius: 999px; border: 2px solid #ff6b6b; background: none; color: #ff6b6b; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .gd-grid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; padding: 8px; border-radius: 16px; background: #f6f0e3; color: #1b2030;
            touch-action: none; font: 700 clamp(18px, 6.5vw, 30px) ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .gd-grid span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 30%; cursor: pointer; transition: background 0.15s; }
