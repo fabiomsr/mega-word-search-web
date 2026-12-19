@@ -8,12 +8,14 @@
 // {"special": "few" | "symbols" | "emoji" | "numbers" | "letters", "language", "seed", "shapes": "hvd"…} is a special board
 // (a shared link's board=… and shapes=…; "letters" of every category, for the snakes), 20×20 with «normal» words; and
 // {"count": "few" | "numbers", "seed", "labels"} a count puzzle (count.js), as its markup; and
-// {"large": category, "language", "seed", "size"} a large print board (large-print.js).
+// {"large": category, "language", "seed", "size"} a large print board (large-print.js); and
+// {"party": id, "language", "seed", "words", "theme", "title", "subtitle"} a party sheet (party.js), as its markup.
 // JSON arguments go in ASCII (\u escapes): jsc misreads UTF-8 ones.
 import * as core from "../play/js/core.js";
 import * as own from "../play/js/own-words.js";
 import { countPuzzle, countMarkup } from "../count.js";
 import { largePuzzle } from "../large-print.js";
+import { partyPuzzle, sheetMarkup } from "../party.js";
 
 export const TOPIC_CUSTOM = { size: 0, amount: 1, horizontal: true, vertical: true, diagonal: true };
 
@@ -53,6 +55,11 @@ const boards = globalThis.arguments.map((argument) => {
       return { category: "count", seed: options.seed, html: countMarkup(puzzle, options.labels) };
     }
     if (options.special) return specialBoard(options);
+    if (options.party) {
+      const puzzle = partyPuzzle(options.words, options.seed, options.language);
+      return { category: options.party, seed: options.seed, count: puzzle.words.length,
+               html: sheetMarkup({ puzzle, theme: options.theme, title: options.title, subtitle: options.subtitle, name: "" }) };
+    }
     if (options.large) {
       const puzzle = largePuzzle(bankOf(options.language), options.large, options.seed, options.size);
       return { ...describe(options.language, options.large, options.seed, puzzle), large: true };

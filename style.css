@@ -522,3 +522,52 @@ button.gd-hint:disabled span { color: var(--muted); }
   .gd-side .gd-status { margin-top: 0; }
   .gd-side .gd-how { text-align: left; }
 }
+
+/* Party word searches (party.js): an A4 sheet in watercolours, sized by its own width (cqi) on screen and in print. */
+@font-face {
+  font-family: "Baloo 2";
+  src: url("/play/fonts/Baloo2-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+.party-options input { font: inherit; font-weight: 400; color: var(--text); background: var(--panel); border: 0; border-radius: 10px; padding: 8px 10px; }
+.party-actions { margin-bottom: 20px; }
+.party { max-width: 620px; margin: 0 auto 40px; }
+.party-sheet { --ink: #c2577a; --soft: #fbe6ec; --line: #efc3d0;
+               container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 210 / 297;
+               background: radial-gradient(circle at 50% 40%, #fff 0%, var(--soft) 75%); color: #3a3340;
+               border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+               display: flex; flex-direction: column; align-items: center; padding: 5% 8% 4%;
+               -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.party-sheet.theme-blue { --ink: #4a7fb5; --soft: #e3eef9; --line: #bcd3ea; }
+.party-sheet img { position: absolute; pointer-events: none; }
+.party-sheet .corner1 { top: -1cqi; left: -1cqi; width: 26cqi; }
+.party-sheet .corner2 { bottom: -1cqi; right: -1cqi; width: 30cqi; }
+.party-sheet.theme-blue .corner1 { left: auto; right: -1cqi; }
+.party-sheet.theme-blue .corner2 { right: auto; left: -1cqi; }
+.party-sheet header { position: relative; display: flex; align-items: center; justify-content: center; gap: 2cqi; width: 100%; min-height: 24cqi; margin-top: 2cqi; }
+.party-sheet header img { position: static; }
+.party-sheet .main { width: 23cqi; }
+.party-sheet .side1 { width: 13cqi; }
+/* The baby on the side the corner flowers aren't. */
+.party-sheet.theme-pink header { flex-direction: row-reverse; }
+.party-title { font: 700 7.6cqi/1 "Baloo 2", system-ui, sans-serif; white-space: nowrap; color: var(--ink); margin: 0; text-align: center; }
+.party-subtitle { font: 600 3.4cqi/1.4 system-ui, sans-serif; letter-spacing: 0.5em; color: var(--ink); opacity: 0.8; margin: 1cqi 0 0; text-align: center; }
+.party-words { list-style: none; padding: 0; margin: 3cqi 0 4cqi; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6cqi 2.6cqi;
+               font: 600 3.4cqi/1.35 system-ui, sans-serif; position: relative; z-index: 1; }
+.party-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: 86%;
+              background: #fff; border: 0.4cqi solid var(--line); border-radius: 1.5cqi; overflow: hidden; }
+.party-grid span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 0.15cqi solid var(--line);
+                   margin: -0.075cqi; font: 500 4cqi/1 Georgia, "Times New Roman", serif; }
+.party-sheet.solved .party-grid span[data-s] { background: color-mix(in srgb, var(--ink) 28%, #fff); font-weight: 700; }
+.party-name { position: relative; z-index: 1; margin: auto 0 0; font: 700 8cqi/1.1 "Baloo 2", system-ui, sans-serif; color: var(--ink); min-height: 9cqi; }
+.party-sheet .side2 { width: 15cqi; bottom: 4cqi; left: 6cqi; }
+.party-sheet.theme-blue .side2 { left: auto; right: 6cqi; }
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  /* Only the sheet (and its key), the size of the paper: with the page's buttons or the browser's own print. */
+  body:has(.party-page) :is(header.top, footer, .promo, .more, .maker-info),
+  .party-page > *:not(.party) { display: none !important; }
+  body:has(.party-page), body:has(.party-page) :is(main, .wrap), .party-page, .party { margin: 0; padding: 0; max-width: none; background: #fff; }
+  .party-sheet { width: 210mm; height: 297mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; break-after: page; }
+  .party-sheet:last-child { break-after: auto; }
+}

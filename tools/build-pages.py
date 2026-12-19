@@ -25,6 +25,7 @@ from pathlib import Path
 from topic_texts import TOPIC_TEXTS  # tools/topic_texts.py: a paragraph of its own for each topic page
 from seasons import MORE_SEASONS, days_until, season_date  # tools/seasons.py: the year's other dates
 from guess_texts import GUESS, GUESS_PATH  # tools/guess_texts.py: «Guess the country» of the day
+from party_texts import PARTIES  # tools/party_texts.py: party word searches (baby shower…)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sglora.com"
@@ -1091,6 +1092,12 @@ def generate_boards():
         for lang in LANGS:
             arguments.append(json.dumps({"special": kind, "language": lang, "seed": seed, "shapes": shapes}))
             keys.append((lang, special))
+    for party, seed, texts in PARTIES:
+        for lang in LANGS:
+            x = texts[lang]
+            arguments.append(json.dumps({"party": party, "language": lang, "seed": seed, "words": x["words"],
+                                         "theme": texts["themes"][0], "title": x["sheet_title"], "subtitle": x["sheet_subtitle"]}))
+            keys.append((lang, f"party-{party}"))
     for kind, seed in COUNT_SEEDS.items():
         for lang in LANGS:
             arguments.append(json.dumps({"count": kind, "seed": seed, "labels": count_labels(lang)}))
@@ -1232,6 +1239,8 @@ def card_groups(lang, boards, skip=None):
               for category, _, names in TOPICS if category != skip]
     big = [card("giant", GIANT_PATH[lang], t["giant_card"], words("giant"))] if skip != "giant" else []
     big += [card("giant", LARGE_PATH[lang], t["large_card"], t["large_card_text"])] if skip != "large" else []
+    big += [card("party", texts[lang]["slug"], texts[lang]["card"], texts[lang]["card_text"])
+            for party, _, texts in PARTIES if skip != party]
     big += [card("maker", MAKER_PATH[lang], t["maker_card"], t["maker_card_text"])] if skip != "maker" else []
     big += [card("maker", SOLVER_PATH[lang], t["solver"]["card"], t["solver"]["card_text"])] if skip != "solver" else []
     special = [card("special", f"{HUB_PATH[lang]}{texts[lang]['slug']}/", texts[lang]["card"], words(key))
@@ -1771,6 +1780,65 @@ def build_guess(boards):
         write(GUESS_PATH[lang], page(lang, GUESS_PATH, head(lang, GUESS_PATH, x["title"], x["description"], data=data, scripts=scripts), main))
 
 
+def build_parties(boards):
+    """The party word searches: a decorated sheet (party.js) with its form, and how to use it at the party."""
+    pages = []
+    for party, seed, texts in PARTIES:
+        paths = {lang: texts[lang]["slug"] for lang in LANGS}
+        for lang in LANGS:
+            t, x = TEXT[lang], texts[lang]
+            board = boards[(lang, f"party-{party}")]
+            fields = {"count": board["count"]}
+            crumbs = breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), (t["breadcrumb"], HUB_PATH[lang]), (x["card"], paths[lang])])
+            faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                                      for q, a in x["faq"]]}
+            data = {"@context": "https://schema.org", "@graph": [{k: v for k, v in crumbs.items() if k != "@context"}, faq]}
+            config = {"lang": lang, "seed": seed, "words": x["words"], "themes": texts["themes"], "title": x["sheet_title"],
+                      "subtitle": x["sheet_subtitle"], "show": x["show"], "hide": x["hide"]}
+            themes = "\n".join(f'<option value="{th["id"]}">{esc(x["themes"][th["id"]])}</option>' for th in texts["themes"])
+            how = "\n".join(f"<p>{esc(p)}</p>" for p in x["how"])
+            faq_html = "\n".join(f"<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>" for q, a in x["faq"])
+            main = f"""<div class="ws-page party-page">
+  <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{HUB_PATH[lang]}">{t["breadcrumb"]}</a></nav>
+  <h1>{esc(x["h1"])}</h1>
+  <p class="lead">{esc(x["lead"].format(**fields))}</p>
+  <form id="party-options" class="large-options party-options">
+    <label>{esc(x["name"])} <input name="name" maxlength="40" placeholder="{esc(x["name_placeholder"])}" autocomplete="off"></label>
+    <label>{esc(x["theme"])} <select name="theme">
+{indent(themes, 6)}
+    </select></label>
+  </form>
+  <div class="buttons party-actions">
+    <button class="button" type="button" data-party="print">{esc(x["print"])}</button>
+    <button class="button secondary" type="button" data-party="print-solution">{esc(x["print_solution"])}</button>
+    <button class="button secondary" type="button" data-party="solution">{esc(x["show"])}</button>
+    <button class="button secondary" type="button" data-party="another">{esc(x["another"])}</button>
+  </div>
+  <div id="party" class="party" data-config="{esc(json.dumps(config, ensure_ascii=False))}">
+{indent(board["html"], 4)}
+  </div>
+</div>
+
+<section class="maker-info">
+  <h2>{esc(x["how_h"])}</h2>
+{indent(how, 2)}
+  <h2>{esc(x["faq_h"])}</h2>
+{indent(faq_html, 2)}
+</section>
+
+{promo_html(lang)}
+
+<section class="more">
+  <h2>{t["more"]}</h2>
+{indent(topic_cards(lang, boards, skip=party), 2)}
+</section>"""
+            scripts = ['<script type="module" src="/party.js"></script>']
+            write(paths[lang], page(lang, paths, head(lang, paths, x["title"], x["description"].format(**fields),
+                                                      data=data, scripts=scripts), main))
+        pages.append(paths)
+    return pages
+
+
 # ---- Blog ----
 
 BLOG_DIR = ROOT / "tools" / "blog"
@@ -2045,12 +2113,13 @@ def main():
     build_giant(boards)
     build_large(boards)
     build_guess(boards)
+    parties = build_parties(boards)
     seasons = build_seasons(boards)
     specials = build_specials(boards)
     count = build_count(boards)
     posts = build_blog()
     unique_topics = [paths for i, paths in enumerate(topics) if paths not in topics[:i]]
-    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, SOLVER_PATH, GIANT_PATH, LARGE_PATH, GUESS_PATH, DAILY_PATH, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
+    build_sitemap([HOMES, HUB_PATH, MAKER_PATH, SOLVER_PATH, GIANT_PATH, LARGE_PATH, GUESS_PATH, DAILY_PATH, *parties, *seasons, *specials, count, *unique_topics, BLOG_PATH, *posts],
                   ["/play/", "/privacy.html"])
     print(f"Home, {len(unique_topics)} topics, {len(seasons)} seasonal, {len(specials)} special, count, {len(posts)} posts, hub, maker and daily page in {', '.join(LANGS)}; sitemap.xml "
           f"({date.today().isoformat()})")
