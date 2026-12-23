@@ -1,0 +1,812 @@
+// The casual mode (the game's UI/Screens/FeedScreen) as a game of its own in the browser: an endless feed of small boards
+// (js/feed.js deals them), one a page. Dragging along the letters of a word finds it, and so does tapping them one by
+// one; swiping anywhere but on the board, the wheel, the arrows or the button go on to the next card. Unlike in the app,
+// a drag on the board does not move the feed until the card is over: in a browser people drag to select.
+import * as core from "../js/core.js";
+import * as feed from "../js/feed.js";
+import { BoardView, hexColor } from "../js/board.js";
+import { play, sound } from "../js/sound.js";
+
+const { Kind, Outcome } = feed;
+const CONTENT = "../content/";
+const STORE = "mws.casual";
+// The kinds this screen can play for now.
+const PLAYABLE = new Set([Kind.QuickSearch, Kind.Count, Kind.Numbers, Kind.Duel, Kind.Emoji]);
+const playable = (kind) => PLAYABLE.has(kind);
+
+const COLORS = { board: [0xf7, 0xf3, 0xe9], edge: "rgb(210,198,181)", frame: "transparent", view: "transparent" };
+const SELECTION = hexColor(0x346ed2);
+const PALETTE = [0xe57373, 0x4caf50, 0x1ea8de, 0x9c59b6, 0xe07b00, 0x009688, 0xe9548c, 0x7986cb];
+const KITTEN_COLOR = [0xf0, 0x8a, 0x24];
+const LETTER_HEIGHT = 0.74;
+const COUNTDOWN = 3;
+const SWIPE_SLOP = 10;
+const SWIPE_SHARE = 0.18;
+const FLICK = 0.5; // pixels a millisecond
+const MOVE_TIME = 290;
+const WHEEL_REST = 650;
+const HELP_FADE = 0.55;
+
+const TEXTS = {
+  es: {
+    title: "Sopa de letras sin fin", level: "Nivel {0}", next: "Siguiente", skip: "Saltar", help: "Ayuda", go: "¡Vamos!",
+    find: "Busca las palabras", count: "¿Encuentras las {0}?", duel: "¡Encuéntrala antes que el gatito!", isNew: "¡Nueva tarjeta!",
+    tip: "Arrastra sobre las letras de una palabra", swipe: "Desliza para la siguiente", coins: "monedas", streak: "Racha",
+    record: "¡Nuevo récord! Racha de {0}", directions: "¡Nuevas direcciones!", soundOn: "Activar el sonido", soundOff: "Quitar el sonido",
+    says: { ready: "¡A ver quién gana!", looking: "Buscando…", got: "¡La tengo!", won: "¡Qué rápido!", lost: "¡La encontré!" },
+    names: { Count: "¿Cuántas hay?", Numbers: "Números", Duel: "Duelo relámpago", Emoji: "Emojis" },
+    rules: {
+      Count: "La palabra está varias veces en el tablero. Encuéntralas todas: cada vez cuenta, aunque comparta letras con otra.",
+      Numbers: "Las palabras son números inventados: búscalos cifra a cifra, como cualquier palabra.",
+      Duel: "Un gatito busca la misma palabra que tú. Encuéntrala antes que él para ganar toda la XP.",
+      Emoji: "Las palabras son filas de emojis: búscalas en el mismo orden, como si fueran letras.",
+    },
+  },
+  en: {
+    title: "Endless Word Search", level: "Level {0}", next: "Next", skip: "Skip", help: "Help", go: "Let's go!",
+    find: "Find the words", count: "Can you find all {0}?", duel: "Find it before the kitten!", isNew: "New card!",
+    tip: "Drag across the letters of a word", swipe: "Swipe for the next one", coins: "coins", streak: "Streak",
+    record: "New record! A streak of {0}", directions: "New directions!", soundOn: "Turn the sound on", soundOff: "Turn the sound off",
+    says: { ready: "Let's see who wins!", looking: "Searching…", got: "I've got it!", won: "So fast!", lost: "Found it!" },
+    names: { Count: "How many?", Numbers: "Numbers", Duel: "Lightning duel", Emoji: "Emoji" },
+    rules: {
+      Count: "The word is on the board several times. Find them all: each one counts, even if it shares letters with another.",
+      Numbers: "The words are made-up numbers: look for them digit by digit, like any word.",
+      Duel: "A kitten is looking for the same word as you. Find it first to win all the XP.",
+      Emoji: "The words are rows of emoji: look for them in the same order, as if they were letters.",
+    },
+  },
+  de: {
+    title: "Endlos-Suchrätsel", level: "Level {0}", next: "Weiter", skip: "Überspringen", help: "Hilfe", go: "Los geht's!",
+    find: "Finde die Wörter", count: "Findest du alle {0}?", duel: "Finde es vor dem Kätzchen!", isNew: "Neue Karte!",
+    tip: "Zieh über die Buchstaben eines Wortes", swipe: "Wische zum nächsten", coins: "Münzen", streak: "Serie",
+    record: "Neuer Rekord! Eine Serie von {0}", directions: "Neue Richtungen!", soundOn: "Ton einschalten", soundOff: "Ton ausschalten",
+    says: { ready: "Mal sehen, wer gewinnt!", looking: "Ich suche…", got: "Ich hab es!", won: "So schnell!", lost: "Hab es!" },
+    names: { Count: "Wie viele?", Numbers: "Zahlen", Duel: "Blitzduell", Emoji: "Emojis" },
+    rules: {
+      Count: "Das Wort steht mehrmals im Gitter. Finde alle: Jedes zählt, auch wenn es Buchstaben mit einem anderen teilt.",
+      Numbers: "Die Wörter sind erfundene Zahlen: Such sie Ziffer für Ziffer, wie jedes Wort.",
+      Duel: "Ein Kätzchen sucht dasselbe Wort wie du. Finde es zuerst, um alle XP zu gewinnen.",
+      Emoji: "Die Wörter sind Reihen von Emojis: Such sie in derselben Reihenfolge, als wären es Buchstaben.",
+    },
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const stage = $("stage"), nextButton = $("next");
+const banks = {};
+let saved, progress, content, language, texts;
+let emojiAtlas = null, emojiAtlasLoading = null;
+// The page on screen, and the one after it made ahead.
+let page = null, ahead = null;
+// The page coming on screen while a finger drags the feed.
+let side = null;
+let moving = false;
+
+// ---- Storage (a portal's frame may not allow it: then nothing is kept) ----
+
+function load() {
+  try {
+    return JSON.parse(localStorage.getItem(STORE)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function save() {
+  if (page && !page.entry.outcome) page.entry.seconds = page.seconds;
+  try {
+    localStorage.setItem(STORE, JSON.stringify({ language, sound: sound.enabled, seen: saved.seen, progress }));
+  } catch (e) {}
+}
+
+const seen = (id) => saved.seen.includes(id);
+const markSeen = (id) => { if (!seen(id)) saved.seen.push(id); };
+
+// ---- Little helpers ----
+
+const tr = (text, ...args) => args.reduce((all, arg, i) => all.replace(`{${i}}`, arg), text);
+
+function el(spec, attributes = {}, ...children) {
+  const [tag, ...classes] = spec.split(".");
+  const element = document.createElement(tag);
+  if (classes.length) element.className = classes.join(" ");
+  for (const [name, value] of Object.entries(attributes)) {
+    if (name === "style") Object.entries(value).forEach(([property, v]) => element.style.setProperty(property, v));
+    else if (name.startsWith("on")) element.addEventListener(name.slice(2), value);
+    else element.setAttribute(name, value);
+  }
+  element.append(...children.filter((child) => child !== null && child !== undefined));
+  return element;
+}
+
+const css = ([r, g, b]) => `rgb(${r},${g},${b})`;
+const sameCell = (a, b) => a.row === b.row && a.col === b.col;
+const vibrate = (pattern) => { try { navigator.vibrate?.(pattern); } catch (e) {} };
+
+/** A picture of an atlas as an element's background. */
+const atlasStyle = (columns, rows, at) => ({
+  "background-size": `${columns * 100}% ${rows * 100}%`,
+  "background-position": `${((at % columns) / (columns - 1)) * 100}% ${(Math.floor(at / columns) / Math.max(1, rows - 1)) * 100}%`,
+});
+
+function kittenPicture(index) {
+  const sheet = core.KITTEN_SHEETS.find((s) => index >= s.first && index < s.first + s.count);
+  const [file, columns, rows, at] = sheet ? [`kitten-${sheet.name}`, sheet.columns, Math.ceil(sheet.count / sheet.columns), index - sheet.first] : ["stickers", 6, 5, index];
+  return el("div.kitten", { style: { "background-image": `url(${CONTENT}${file}.png)`, ...atlasStyle(columns, rows, at) } });
+}
+
+function emojiSpans(text) {
+  const { columns, themes } = content.emoji;
+  const rows = Math.ceil(themes.reduce((sum, theme) => sum + theme.characters.length, 0) / columns);
+  return [...text].map((c) => el("span.emo", { style: atlasStyle(columns, rows, core.emojiIndex(c)) }));
+}
+
+/** The emoji's atlas, loaded with the first card of emoji. */
+function loadEmojiAtlas(view) {
+  if (emojiAtlas) return;
+  emojiAtlasLoading ??= new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve((emojiAtlas = image));
+    image.src = `${CONTENT}emoji-atlas.png`;
+  });
+  emojiAtlasLoading.then((image) => {
+    view.emojiAtlas = image;
+    view.dirty = true;
+  });
+}
+
+// ---- A page: a card with its board ----
+
+class Page {
+  constructor(entry) {
+    this.entry = entry;
+    this.card = feed.makeCard(entry.spec, content);
+    this.seconds = entry.seconds;
+    this.tapped = [];
+    this.dragged = [];
+    // Where each target was found (a word may be there twice by chance).
+    this.places = new Map(entry.found.map((i) => [i, this.card.targets[i].cells]));
+    this.phase = entry.outcome ? "over" : "waiting";
+    this.build();
+  }
+
+  get isDuel() { return this.card.kind === Kind.Duel; }
+
+  build() {
+    const { card } = this;
+    this.canvas = el("canvas", { "aria-hidden": "true" });
+    this.board = el("div.board", {}, this.canvas);
+    this.count = el("span.count");
+    this.help = this.isDuel ? null : el("button.help", { type: "button", onclick: () => this.buyHelp() }, texts.help, el("span.coin"), String(feed.HELP_PRICE));
+    this.tip = el("p.tip");
+    this.root = el("section.page", {}, el("div.info", {}, ...this.info()), this.board, el("div.foot", {}, this.count, this.help, this.tip));
+    this.view = new BoardView({
+      canvas: this.canvas, minimap: null, grid: card.grid, kind: card.alphabet.kind, letterHeight: LETTER_HEIGHT, cellsAcross: card.grid.width, startWidth: 400,
+      colors: COLORS, selectionColor: SELECTION, emojiAtlas, emojiColumns: content.emoji.columns, fixed: true, onTap: (cell) => this.tap(cell),
+      underLetters: (ctx, origin, z) => this.drawKitten(ctx, origin, z, false), overLetters: (ctx, origin, z) => this.drawKitten(ctx, origin, z, true),
+    });
+    if (card.kind === Kind.Emoji) loadEmojiAtlas(this.view);
+    for (const i of this.entry.found) this.view.animator.found(card.targets[i].cells, this.colorOf(i), true);
+    if (this.entry.outcome === Outcome.Lost) this.view.animator.found(card.targets[0].cells, KITTEN_COLOR, true);
+    this.bindDrag();
+    // Whatever changes the room the board has: the window, or the texts around it.
+    new ResizeObserver(() => this.layout()).observe(this.board);
+    this.render();
+  }
+
+  info() {
+    const { card } = this;
+    if (this.isDuel) {
+      this.rival = feed.duelRival(card.spec);
+      this.says = el("span.says");
+      return [el("div.duel", {}, kittenPicture(this.rival.sticker), el("div", {}, this.says, el("div.word", {}, card.targets[0].word.text.toUpperCase())))];
+    }
+    if (card.kind === Kind.Count) {
+      return [el("h2", {}, tr(texts.count, card.targets.length)), el("div.chips", {}, el("span.chip.big", {}, card.targets[0].word.text))];
+    }
+    const invented = card.kind !== Kind.QuickSearch;
+    this.chips = card.targets.map(({ word }) => card.kind === Kind.Emoji ? el("span.chip.emoji", {}, ...emojiSpans(word.text))
+      : el(invented ? "span.chip.numbers" : "span.chip", {}, word.text));
+    const category = invented ? null : content.bank.get(card.topic).name;
+    return [el("h2", {}, category ?? texts.find), el("div.chips.list", {}, ...this.chips)];
+  }
+
+  colorOf(i) { return hexColor(PALETTE[(i + (this.card.spec.seed % PALETTE.length)) % PALETTE.length]); }
+
+  // -- What changes --
+
+  render() {
+    const { card, entry } = this;
+    this.count.textContent = this.isDuel ? "" : `${entry.found.length}/${card.targets.length}`;
+    this.chips?.forEach((chip, i) => {
+      const found = entry.found.includes(i);
+      chip.classList.toggle("found", found);
+      if (found) chip.style.setProperty("--color", css(this.colorOf(i)));
+    });
+    if (this.help) {
+      this.help.hidden = !!entry.outcome;
+      this.help.disabled = progress.coins < feed.HELP_PRICE || feed.helpTarget(card, entry.found, entry.helped) === null;
+    }
+    this.tip.textContent = entry.outcome ? (seen("swiped") ? "" : texts.swipe) : seen("found") ? "" : texts.tip;
+    if (this.says) {
+      this.says.textContent = entry.outcome === Outcome.Lost ? texts.says.lost : entry.outcome ? texts.says.won
+        : this.phase !== "playing" ? texts.says.ready : this.kitten?.isSelecting ? texts.says.got : texts.says.looking;
+    }
+    this.view.dirty = true;
+  }
+
+  marks() {
+    const mark = (color) => (cell) => ({ cell, color, reveal: 1, scale: 1, white: 1 });
+    const marks = this.dragged.map(mark(SELECTION));
+    const kitten = this.phase === "playing" ? this.kitten : null;
+    if (kitten) {
+      marks.push(...kitten.selected.map(mark(KITTEN_COLOR)));
+      if (kitten.isSelecting) {
+        const fill = 1 - (1 - Math.min(1, kitten.lookProgress / 0.5)) ** 2;
+        marks.push({ cell: kitten.look.cell, color: KITTEN_COLOR, reveal: fill, scale: 1, white: fill });
+      }
+    }
+    this.view.extraMarks = marks;
+    this.view.dirty = true;
+  }
+
+  layout() {
+    const { clientWidth: w, clientHeight: h } = this.board;
+    if (w > 0 && h > 0) this.view.setView(0, 0, w, h);
+  }
+
+  // -- Coming on screen and leaving it --
+
+  enter() {
+    if (this.phase === "over") return;
+    const id = `kind-${this.card.kind}`;
+    if (texts.rules[this.card.kind] && !seen(id)) this.explain(id);
+    else this.start();
+  }
+
+  /** What a kind is about, over its first card. */
+  explain(id) {
+    this.phase = "explained";
+    const go = el("button.primary", { type: "button", onclick: () => {
+      markSeen(id);
+      this.start();
+      save();
+    } }, texts.go);
+    this.showCover(el("span.tag", {}, texts.isNew), el("h3", {}, texts.names[this.card.kind]), el("p", {}, texts.rules[this.card.kind]), go);
+    go.focus({ preventScroll: true });
+  }
+
+  start() {
+    this.hideCover();
+    if (this.isDuel) {
+      this.phase = "countdown";
+      this.clock = COUNTDOWN;
+      this.shownNumber = 0;
+      this.number = el("span.number");
+      this.showCover(el("h3", {}, texts.duel), el("span.word", {}, this.card.targets[0].word.text.toUpperCase()), this.number);
+    } else this.phase = "playing";
+    this.render();
+  }
+
+  leave() {
+    if (this.phase === "over") return;
+    this.entry.seconds = this.seconds;
+    this.clearSelection();
+    this.hideCover();
+    this.kitten = null;
+    this.phase = "waiting";
+  }
+
+  showCover(...children) {
+    this.hideCover();
+    this.cover = el("div.cover", {}, ...children);
+    this.board.append(this.cover);
+  }
+
+  hideCover() {
+    this.cover?.remove();
+    this.cover = null;
+  }
+
+  // -- Selecting: a drag along a line, or taps --
+
+  cellAt(e) {
+    const rect = this.canvas.getBoundingClientRect();
+    const at = this.view.toWorld(e.clientX - rect.left, e.clientY - rect.top);
+    const cell = { row: Math.floor(at.y), col: Math.floor(at.x) };
+    return { cell, at, inside: this.card.grid.contains(cell) };
+  }
+
+  bindDrag() {
+    let from = null, pointer = null;
+    const end = (e, released) => {
+      if (e.pointerId !== pointer) return;
+      pointer = null;
+      const cells = this.dragged;
+      this.dragged = [];
+      this.marks();
+      if (!released || this.phase !== "playing" || cells.length === 0) return;
+      if (cells.length === 1) this.tap(cells[0]);
+      else this.tryLine(cells);
+    };
+    this.canvas.addEventListener("pointerdown", (e) => {
+      if (this.phase !== "playing" || pointer !== null || e.button !== 0) return;
+      const { cell, inside } = this.cellAt(e);
+      if (!inside) return;
+      from = { ...cell, x: e.clientX, y: e.clientY };
+      pointer = e.pointerId;
+    });
+    this.canvas.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== pointer || this.phase !== "playing") return;
+      if (this.dragged.length === 0 && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= SWIPE_SLOP) return;
+      const cells = this.line(from, this.cellAt(e).at);
+      if (cells.length === this.dragged.length && sameCell(cells[cells.length - 1], this.dragged[cells.length - 1])) return;
+      this.dragged = cells;
+      play("tick", -0.4 + 0.06 * cells.length);
+      this.marks();
+    });
+    this.canvas.addEventListener("pointerup", (e) => end(e, true));
+    this.canvas.addEventListener("pointercancel", (e) => end(e, false));
+  }
+
+  /** The cells from one to a point, along the closest of the eight directions. */
+  line(from, to) {
+    const dx = to.x - (from.col + 0.5), dy = to.y - (from.row + 0.5);
+    const turn = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
+    const col = Math.round(Math.cos(turn)), row = Math.round(Math.sin(turn));
+    const steps = Math.round(Math.max(Math.abs(dx), Math.abs(dy)));
+    const cells = [{ row: from.row, col: from.col }];
+    for (let i = 1; i <= steps; i++) {
+      const cell = { row: from.row + row * i, col: from.col + col * i };
+      if (!this.card.grid.contains(cell)) break;
+      cells.push(cell);
+    }
+    return cells;
+  }
+
+  pending() { return this.card.targets.map((_, i) => i).filter((i) => !this.entry.found.includes(i)); }
+
+  tryLine(cells) {
+    // On a count card every place is a target of its own; elsewhere, the word may also be somewhere else by chance.
+    const ends = [cells[0], cells[cells.length - 1]];
+    const exact = this.pending().find((i) => {
+      const target = this.card.targets[i].cells;
+      const [first, last] = [target[0], target[target.length - 1]];
+      return target.length === cells.length && target.every((cell) => cells.some((c) => sameCell(c, cell)))
+        && ((sameCell(first, ends[0]) && sameCell(last, ends[1])) || (sameCell(first, ends[1]) && sameCell(last, ends[0])));
+    });
+    if (exact !== undefined) return this.found(exact, this.card.targets[exact].cells);
+    if (this.card.kind === Kind.Count) return;
+    const pending = this.pending();
+    const match = core.validatePath(this.card.grid, cells, pending.map((i) => this.card.targets[i].word), this.card.shapes);
+    if (match) this.found(pending.find((i) => this.card.targets[i].word === match.word), match.cells);
+  }
+
+  tap(cell) {
+    if (this.phase !== "playing") return;
+    const at = this.tapped.findIndex((c) => sameCell(c, cell));
+    if (at >= 0) this.tapped.splice(at, 1);
+    else this.tapped.push(cell);
+    this.view.animator.setSelected(cell, at < 0);
+    this.view.dirty = true;
+    play("tick", at < 0 ? -0.4 + 0.06 * this.tapped.length : -0.7);
+    if (at >= 0) return;
+    const pending = this.pending();
+    const exact = pending.find((i) => this.card.targets[i].cells.every((c) => this.tapped.some((t) => sameCell(t, c))));
+    if (exact !== undefined) return this.found(exact, this.card.targets[exact].cells);
+    if (this.card.kind === Kind.Count) return;
+    const match = core.matchSelection(this.card.grid, this.tapped, pending.map((i) => this.card.targets[i].word), this.card.shapes);
+    if (match) this.found(pending.find((i) => this.card.targets[i].word === match.word), match.cells);
+  }
+
+  clearSelection() {
+    for (const cell of this.tapped) this.view.animator.setSelected(cell, false);
+    this.tapped = [];
+    this.dragged = [];
+    this.marks();
+  }
+
+  found(i, cells) {
+    this.clearSelection();
+    this.entry.found.push(i);
+    this.places.set(i, cells);
+    this.view.animator.found(cells, this.colorOf(i));
+    markSeen("found");
+    vibrate(20);
+    if (this.entry.found.length === this.card.targets.length) this.finish(Outcome.Solved);
+    else {
+      play("found");
+      this.render();
+      save();
+    }
+  }
+
+  buyHelp() {
+    const target = feed.helpTarget(this.card, this.entry.found, this.entry.helped);
+    if (this.phase !== "playing" || target === null || !progress.buyHelp(target)) return;
+    play("hint");
+    renderBars();
+    // On a count card the help is one found.
+    if (this.card.kind === Kind.Count) this.found(target, this.card.targets[target].cells);
+    else this.render();
+    save();
+  }
+
+  // -- The end --
+
+  finish(outcome) {
+    this.phase = "over";
+    this.view.highlight = null;
+    this.clearSelection();
+    const reward = progress.finish(this.card, outcome, this.seconds);
+    if (outcome === Outcome.Lost) this.view.animator.found(this.card.targets[0].cells, KITTEN_COLOR, true);
+    this.render();
+    renderBars();
+    save();
+    pop(el(`div.xp-pop${outcome === Outcome.Lost ? ".lost" : ""}`, {}, `+${reward.xp} XP`), 1500);
+    if (reward.levels > 0) {
+      play("complete");
+      vibrate([40, 60, 40]);
+      setTimeout(() => {
+        pop(el("div.level-up", {}, tr(texts.level, progress.level), el("span", {}, `+${reward.coins} `, el("span.coin"))), 2200);
+        confetti();
+      }, 700);
+    } else play(outcome === Outcome.Lost ? "hint" : "complete", outcome === Outcome.Lost ? -0.3 : 0.15);
+    if (reward.recordBeaten > 0) toast(tr(texts.record, progress.streak));
+    prepare();
+  }
+
+  // -- Each frame --
+
+  update(seconds) {
+    if (this.phase === "countdown") {
+      this.clock -= seconds;
+      const number = Math.ceil(this.clock);
+      if (number <= 0) {
+        this.hideCover();
+        this.kitten = feed.duelKitten(this.card);
+        this.phase = "playing";
+        this.render();
+      } else if (number !== this.shownNumber) {
+        this.shownNumber = number;
+        this.number.textContent = number;
+        this.number.classList.remove("pop");
+        void this.number.offsetWidth;
+        this.number.classList.add("pop");
+        play("tick", -0.5);
+      }
+    } else if (this.phase === "playing") {
+      this.seconds += seconds;
+      if (this.kitten) {
+        const wasSelecting = this.kitten.isSelecting;
+        this.kitten.advance(seconds);
+        if (this.kitten.found) this.finish(Outcome.Lost);
+        else {
+          this.marks();
+          if (this.kitten.isSelecting !== wasSelecting) this.render();
+        }
+      }
+      this.pulse();
+    }
+  }
+
+  /** The first letter of the last word helped with beats until it is found. */
+  pulse() {
+    const helped = [...this.entry.helped].reverse().find((i) => !this.entry.found.includes(i));
+    if (helped === undefined) {
+      if (this.view.highlight) this.view.dirty = true;
+      this.view.highlight = null;
+      return;
+    }
+    const beat = 0.5 + 0.5 * Math.sin(this.seconds * 6);
+    this.view.highlight = { cell: this.card.targets[helped].cells[0], color: `rgba(245,176,30,${HELP_FADE + 0.3 * beat})`, width: 0.85 + 0.35 * beat };
+  }
+
+  draw(seconds) {
+    this.view.update(seconds);
+    this.view.draw();
+  }
+
+  /** The kitten on the board: a band under the letters that fit, its trail and its paw over them. */
+  drawKitten(ctx, origin, z, over) {
+    const search = this.kitten;
+    if (this.phase !== "playing" || !search?.look) return;
+    const center = (cell) => ({ x: origin.x + (cell.col + 0.5) * z, y: origin.y + (cell.row + 0.5) * z });
+    const tint = (alpha) => `rgba(${KITTEN_COLOR.join(",")},${alpha})`;
+    if (!over) {
+      const matched = search.matched;
+      if (matched.length === 0) return;
+      const first = center(matched[0]), last = center(matched[matched.length - 1]);
+      ctx.strokeStyle = tint(0.45);
+      ctx.lineWidth = 0.72 * z;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(first.x, first.y);
+      ctx.lineTo(last.x + 0.001, last.y);
+      ctx.stroke();
+      return;
+    }
+    const disc = (p, radius, color) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    const { trail, selected } = search;
+    trail.forEach((cell, i) => disc(center(cell), z * 0.12, tint(0.5 * ((i + 1) / (trail.length + 1)))));
+    const to = center(search.look.cell);
+    const previous = search.isSelecting ? selected[selected.length - 1] : trail[trail.length - 1];
+    const from = previous ? center(previous) : to;
+    const eased = 1 - (1 - Math.min(1, search.lookProgress * 3)) ** 2;
+    const at = { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
+    disc(at, z * 0.5, tint(0.25));
+    ctx.save();
+    ctx.translate(at.x + z * 0.18, at.y + z * 0.3);
+    ctx.rotate(-0.35);
+    ctx.scale(z * 0.62, z * 0.62);
+    ctx.fillStyle = tint(0.9);
+    ctx.beginPath();
+    ctx.ellipse(0, 0.17, 0.27, 0.22, 0, 0, Math.PI * 2);
+    for (const [x, y, r] of [[-0.33, -0.1, 0.11], [-0.13, -0.3, 0.115], [0.13, -0.3, 0.115], [0.33, -0.1, 0.11]]) {
+      ctx.moveTo(x + r, y);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// ---- The bars, and what pops up ----
+
+const FLAME = '<svg viewBox="0 0 22 26" aria-hidden="true"><path fill="#ff7a1a" d="M11 0c1 5 9 8 9 16a9 9 0 0 1-18 0c0-4 2-6 4-9 0 3 1 4 2 5 2-4 3-7 3-12z"/><path fill="#ffd23f" d="M11 12c1 3 4 4 4 8a4 4 0 0 1-8 0c0-3 3-4 4-8z"/></svg>';
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>';
+
+function renderBars() {
+  const { level, xp } = feed.levelOf(progress.xp), needed = feed.levelXp(level);
+  $("level").querySelector("b").textContent = tr(texts.level, level);
+  $("level").querySelector(".xp").textContent = `${xp}/${needed} XP`;
+  $("level").querySelector("i").style.width = `${(100 * xp) / needed}%`;
+  const factor = feed.streakFactor(progress.streak);
+  $("streak").innerHTML = `${FLAME}${progress.streak}${factor > 1 ? `<small>×${factor}</small>` : ""}`;
+  $("streak").classList.toggle("off", progress.streak === 0);
+  $("streak").title = texts.streak;
+  $("coins").replaceChildren(el("span.coin"), String(progress.coins));
+  $("coins").title = texts.coins;
+  $("sound").innerHTML = SPEAKER + (sound.enabled ? '<path d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg>' : '<path d="M17 9l5 6M22 9l-5 6"/></svg>');
+  $("sound").setAttribute("aria-label", sound.enabled ? texts.soundOff : texts.soundOn);
+  const over = !!page?.entry.outcome;
+  nextButton.textContent = over ? texts.next : texts.skip;
+  nextButton.classList.toggle("go", over);
+}
+
+function pop(element, time) {
+  stage.append(element);
+  setTimeout(() => element.remove(), time);
+}
+
+const toast = (...children) => pop(el("div.toast", {}, ...children), 3000);
+
+function confetti() {
+  const colors = ["#f5c542", "#ffd966", "#fff176", "#b38bfa", "#fc5185"];
+  const pieces = Array.from({ length: 60 }, (_, i) => el("i", { style: {
+    left: `${Math.random() * 100}%`, background: colors[i % colors.length], "--drift": `${Math.random() * 120 - 60}px`, "--turn": `${Math.random() * 1000}deg`,
+    "animation-duration": `${1.4 + Math.random() * 1.2}s`, "animation-delay": `${Math.random() * 0.4}s`,
+  } }));
+  pop(el("div.confetti", {}, ...pieces), 3200);
+}
+
+// ---- Moving through the feed ----
+
+const newEntry = (spec) => ({ spec, language, found: [], shown: 0, helped: [], seconds: 0, outcome: null, xp: 0 });
+const sameSpec = (a, b) => a.kind === b.kind && a.level === b.level && a.seed === b.seed;
+
+/** The page after the one on screen: one gone back from, or a new card (made ahead, if it still is the one to come). */
+function pageAfter() {
+  if (progress.after) return new Page(progress.after);
+  const spec = progress.peekNew(content, playable);
+  if (!ahead || !sameSpec(ahead.card.spec, spec)) ahead = new Page(newEntry(spec));
+  return ahead;
+}
+
+let preparing = 0;
+/** Makes the next card while this one is played, so that swiping does not wait for it. */
+function prepare() {
+  clearTimeout(preparing);
+  preparing = setTimeout(() => { if (!moving && !progress.after) pageAfter(); }, 350);
+}
+
+/** Moves the feed: `way` 1 to the next card, -1 to the one before; the coming page may be on its way already. */
+function go(way, coming = null) {
+  if (moving || !page) return;
+  if (way < 0 && !progress.before) return;
+  moving = true;
+  stage.querySelectorAll(".xp-pop").forEach((shown) => shown.remove());
+  const leaving = page;
+  leaving.leave();
+  coming ??= way > 0 ? pageAfter() : new Page(progress.before);
+  if (!coming.root.isConnected) {
+    place(coming, way);
+    void coming.root.offsetHeight;
+  }
+  const entry = way > 0 ? progress.forward(content, playable) : progress.back();
+  coming.entry = entry;
+  ahead = null;
+  markSeen("swiped");
+  page = coming;
+  side = null;
+  slide(leaving, -way);
+  slide(coming, 0);
+  setTimeout(() => {
+    leaving.root.remove();
+    coming.root.classList.remove("moving");
+    moving = false;
+    arrive();
+  }, MOVE_TIME);
+  renderBars();
+  save();
+}
+
+/** The page on screen is in its place: it starts, and tells the directions its level brings in. */
+function arrive() {
+  page.render();
+  page.enter();
+  const { level } = page.card.spec, id = `shapes-${level}`;
+  const added = feed.newShapes(level) & page.card.shapes;
+  if (added && !page.entry.outcome && !seen(id)) {
+    markSeen(id);
+    const arrow = (row, col) => ["↖↑↗", "← →", "↙↓↘"][row + 1][col + 1];
+    toast(texts.directions, " ", core.STEPS.filter(([shape]) => added & shape).map(([, row, col]) => arrow(row, col)).join(" "));
+  }
+  prepare();
+}
+
+function place(shown, at) {
+  shown.root.style.transform = `translateY(${at * 100}%)`;
+  if (!shown.root.isConnected) stage.prepend(shown.root);
+  shown.layout();
+}
+
+function slide(shown, at) {
+  shown.root.classList.add("moving");
+  shown.root.style.transform = `translateY(${at * 100}%)`;
+}
+
+function bindSwipe() {
+  let swipe = null, wheeled = 0;
+  stage.addEventListener("pointerdown", (e) => {
+    if (moving || swipe || e.button !== 0) return;
+    // On a board being played a drag selects.
+    if (page?.phase === "playing" && e.target === page.canvas && page.cellAt(e).inside) return;
+    if (e.target.closest("button")) return;
+    swipe = { id: e.pointerId, y: e.clientY, time: e.timeStamp, dy: 0, way: 0, coming: null };
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== swipe?.id) return;
+    let dy = e.clientY - swipe.y;
+    if (!swipe.way && Math.abs(dy) <= SWIPE_SLOP) return;
+    if (!swipe.way) stage.setPointerCapture(e.pointerId);
+    const way = dy < 0 ? 1 : -1;
+    if (way !== swipe.way) {
+      if (swipe.coming) swipe.coming.root.remove();
+      swipe.way = way;
+      swipe.coming = way > 0 ? pageAfter() : progress.before ? new Page(progress.before) : null;
+      side = swipe.coming;
+      if (side) place(side, way);
+    }
+    if (!swipe.coming) dy *= 0.25;
+    swipe.dy = dy;
+    page.root.style.transform = `translateY(${dy}px)`;
+    if (swipe.coming) swipe.coming.root.style.transform = `translateY(calc(${way * 100}% + ${dy}px))`;
+  });
+  const end = (e, released) => {
+    if (e.pointerId !== swipe?.id) return;
+    const { dy, way, coming, time } = swipe;
+    swipe = null;
+    if (!way) return;
+    const fast = Math.abs(dy) / Math.max(1, e.timeStamp - time) > FLICK && Math.abs(dy) > 30;
+    if (released && coming && (fast || Math.abs(dy) > stage.clientHeight * SWIPE_SHARE)) return go(way, coming);
+    // Back to its place.
+    moving = true;
+    slide(page, 0);
+    if (coming) slide(coming, way);
+    setTimeout(() => {
+      page.root.classList.remove("moving");
+      coming?.root.classList.remove("moving");
+      coming?.root.remove();
+      side = null;
+      moving = false;
+    }, MOVE_TIME);
+  };
+  stage.addEventListener("pointerup", (e) => end(e, true));
+  stage.addEventListener("pointercancel", (e) => end(e, false));
+  // One notch or one swipe of a trackpad, one card.
+  window.addEventListener("wheel", (e) => {
+    const now = performance.now(), rested = now - wheeled > WHEEL_REST;
+    if (Math.abs(e.deltaY) < 8 || moving || !rested) return;
+    wheeled = now;
+    go(e.deltaY > 0 ? 1 : -1);
+  }, { passive: true });
+  window.addEventListener("keydown", (e) => {
+    if (e.target.closest("select") || e.repeat) return;
+    const way = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (!way) return;
+    e.preventDefault();
+    go(way);
+  });
+}
+
+// ---- Start ----
+
+async function useLanguage(code) {
+  language = code;
+  texts = TEXTS[code];
+  document.documentElement.lang = code;
+  document.title = texts.title;
+  $("language").value = code;
+  if (!banks[code]) banks[code] = core.makeWordBank(await fetchJson(`words-${code}.json`), (name) => name);
+  content.bank = banks[code];
+}
+
+const fetchJson = async (name) => {
+  const response = await fetch(CONTENT + name);
+  if (!response.ok) throw new Error(`${name}: ${response.status}`);
+  return response.json();
+};
+
+/** Shows the card the feed is on, or its first one. */
+function open() {
+  progress.keepLanguage(language);
+  if (!progress.current) progress.forward(content, playable);
+  stage.replaceChildren();
+  ahead = null;
+  page = new Page(progress.current);
+  place(page, 0);
+  renderBars();
+  arrive();
+  save();
+}
+
+function pickLanguage() {
+  const asked = new URLSearchParams(location.search).get("lang");
+  const candidates = [asked, saved.language, ...(navigator.languages || []).map((code) => code.slice(0, 2).toLowerCase())];
+  return candidates.find((code) => TEXTS[code]) ?? "en";
+}
+
+async function main() {
+  saved = load();
+  if (!Array.isArray(saved.seen)) saved.seen = [];
+  sound.enabled = saved.sound !== false;
+  progress = new feed.FeedProgress(saved.progress);
+  progress.begin(() => 1 + Math.floor(Math.random() * 2147483645));
+  content = { emoji: core.makeEmojiCatalog(await fetchJson("emoji.json")), countries: null };
+  await Promise.all([useLanguage(pickLanguage()), document.fonts.load('20px "Ubuntu Mono"').catch(() => {})]);
+  open();
+  bindSwipe();
+  nextButton.addEventListener("click", () => go(1));
+  // Not in a portal's frame, where links out are not welcome.
+  $("home").hidden = window.top !== window;
+  $("sound").addEventListener("click", () => {
+    sound.enabled = !sound.enabled;
+    renderBars();
+    save();
+  });
+  $("language").addEventListener("change", async (e) => {
+    await useLanguage(e.target.value);
+    e.target.blur();
+    open();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
+  window.addEventListener("pagehide", save);
+  let last = 0;
+  requestAnimationFrame(function tick(now) {
+    requestAnimationFrame(tick);
+    const seconds = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    last = now;
+    if (!moving) page.update(seconds);
+    page.draw(seconds);
+    if (side && side !== page) side.draw(seconds);
+  });
+}
+
+main();
