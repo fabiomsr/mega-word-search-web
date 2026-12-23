@@ -14,8 +14,9 @@
   <script type="module" src="casual.js"></script>
 </head>
 <body>
+  <canvas id="scenery" aria-hidden="true"></canvas>
   <header id="top">
-    <a id="home" href="../../" hidden aria-label="Mega Word Search">⌂</a>
+    <a id="home" href="../../" hidden aria-label="Mega Word Search"><svg viewBox="0 0 30 26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M15 0 30 12.5H25V26H5V12.5H0zM12 17.500V26h6v-8.500z"/></svg></a>
     <button id="sound" type="button"></button>
     <select id="language" aria-label="Language">
       <option value="en">EN</option>
@@ -23,14 +24,11 @@
       <option value="de">DE</option>
     </select>
     <span class="gap"></span>
-    <span id="streak" class="stat"></span>
     <span id="coins" class="stat"></span>
+    <span id="streak" class="stat"></span>
   </header>
   <main id="stage"></main>
-  <footer id="bottom">
-    <div id="level"><b></b><span class="bar"><i></i></span><span class="xp"></span></div>
-    <button id="next" type="button"></button>
-  </footer>
+  <footer id="bottom"><b></b><span class="xp"></span><span class="bar"><i></i></span></footer>
   <noscript>Endless Word Search needs JavaScript.</noscript>
 </body>
 </html>

@@ -8,6 +8,10 @@ const SQUARE = 0.86;
 const LETTERS_FROM = 7;
 const LETTERS_FULL = 12;
 const EDGE = 0.12;
+// A raised board (the casual mode's): its corners, how thick its lip shows and how far its shadow goes, in cells.
+const RAISED_RADIUS = 0.3;
+const RAISED_LIP = 0.035;
+const RAISED_EDGE = 0.16;
 const MAX_ZOOM = 96;
 // Room the board may leave between its edge and the view's (CSS pixels).
 const MARGIN = 24;
@@ -107,7 +111,7 @@ export class BoardView {
    * options: { canvas, minimap (canvas or null), grid, kind (BoardKind), letterHeight, cellsAcross, startWidth (the width
    * cellsAcross are fitted into to start: the screen's short side), colors { board [r,g,b], edge, frame, view },
    * selectionColor [r,g,b], emojiAtlas (Image), emojiColumns, onTap(cell), onChange(), fixed (the whole board, as big as
-   * it fits, and it neither moves nor zooms), underLetters(ctx, origin, cell) and overLetters(ctx, origin, cell) (to draw
+   * it fits, and it neither moves nor zooms), raised (with round corners, a lip and a shadow), underLetters(ctx, origin, cell) and overLetters(ctx, origin, cell) (to draw
    * more under and over the letters) }.
    */
   constructor(options) {
@@ -151,7 +155,8 @@ export class BoardView {
     this.view = { x, y, w: Math.max(1, w), h: Math.max(1, h) };
     if (this.fixed) {
       // The board and its edge, as big as they fit.
-      this.zoom = Math.min(this.view.w / (this.grid.width + 2 * EDGE), this.view.h / (this.grid.height + 2 * EDGE));
+      const edge = this.raised ? RAISED_EDGE : EDGE;
+      this.zoom = Math.min(this.view.w / (this.grid.width + 2 * edge), this.view.h / (this.grid.height + 2 * edge));
       this.position = { x: this.grid.width / 2, y: this.grid.height / 2 };
     } else if (!this.laidOut) {
       this.laidOut = true;
@@ -398,10 +403,13 @@ export class BoardView {
     const origin = this.toScreen(0, 0);
     const W = this.grid.width, H = this.grid.height;
 
-    ctx.fillStyle = this.colors.edge;
-    ctx.fillRect(origin.x - EDGE * z, origin.y - EDGE * z, (W + 2 * EDGE) * z, (H + 2 * EDGE) * z);
-    ctx.fillStyle = rgb(this.colors.board);
-    ctx.fillRect(origin.x, origin.y, W * z, H * z);
+    if (this.raised) this.drawRaised(ctx, origin, W * z, H * z, z);
+    else {
+      ctx.fillStyle = this.colors.edge;
+      ctx.fillRect(origin.x - EDGE * z, origin.y - EDGE * z, (W + 2 * EDGE) * z, (H + 2 * EDGE) * z);
+      ctx.fillStyle = rgb(this.colors.board);
+      ctx.fillRect(origin.x, origin.y, W * z, H * z);
+    }
 
     const opacity = clamp((z * dpr - LETTERS_FROM) / (LETTERS_FULL - LETTERS_FROM), 0, 1);
     if (opacity < 1) {
@@ -461,6 +469,24 @@ export class BoardView {
     }
     this.overLetters?.(ctx, origin, z);
     this.drawMinimap(marks);
+  }
+
+  /** The board over its lip, a darker one, and a soft shadow. */
+  drawRaised(ctx, origin, w, h, z) {
+    const shape = (y, color) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(origin.x, origin.y + y, w, h, RAISED_RADIUS * z);
+      ctx.fill();
+    };
+    ctx.save();
+    // The shadow's size is in the canvas's own pixels.
+    ctx.shadowColor = "rgba(0,0,0,0.42)";
+    ctx.shadowBlur = 0.14 * z * (this.dpr || 1);
+    ctx.shadowOffsetY = 0.04 * z * (this.dpr || 1);
+    shape(RAISED_LIP * z, rgb(mix(this.colors.board, [0, 0, 0], 0.22)));
+    ctx.restore();
+    shape(0, rgb(this.colors.board));
   }
 
   // ---- Minimap ----
