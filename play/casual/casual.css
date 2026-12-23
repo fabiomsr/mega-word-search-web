@@ -1,6 +1,7 @@
 /* The casual mode as a game of its own (casual.js): the cats theme's colours (UI/Theme.cs). */
 @font-face { font-family: "Ubuntu Mono"; src: url("../fonts/UbuntuMono-Regular.ttf") format("truetype"); font-display: block; }
 @font-face { font-family: "Baloo 2"; src: url("../fonts/Baloo2-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols 2"; src: url("../fonts/NotoSansSymbols2-Regular.ttf") format("truetype"); unicode-range: U+2190-2BFF; }
 
 :root {
   --bg: #10243f; --panel: #1a3252; --off: #2f4f73; --text: #ecf0f5; --dim: #a9bbea; --title: #ffd966; --button: #2e8bd8;
@@ -42,11 +43,31 @@ button { cursor: pointer; }
 .chip.numbers { letter-spacing: 0.14em; }
 .chip.emoji { font-size: 24px; display: inline-flex; gap: 3px; padding: 7px 10px; }
 .chip.emoji.found { opacity: 0.55; }
+.chip.symbols { font-size: 21px; font-family: "Noto Sans Symbols 2", "Ubuntu Mono", monospace; letter-spacing: 0.1em; line-height: 1; }
+.time { width: min(100%, 360px); height: 7px; border-radius: 4px; background: var(--panel); overflow: hidden; }
+.time i { display: block; height: 100%; border-radius: 4px; background: var(--feed); }
+.hurry .time i { background: var(--warning); }
+.hurry .count { color: var(--warning); }
+/* A country's four hints, and a hidden word's letters. */
+.hints { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; max-width: 480px; }
+.hint { min-height: 62px; border: 2px solid transparent; border-radius: 12px; background: var(--panel); padding: 4px 8px; font-size: 14.5px; line-height: 1.2; font-weight: 600; color: var(--text);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: default; }
+.hint small { font-size: 12px; font-weight: 400; color: var(--dim); }
+.hints .hint:not(.shown):not(.next) { opacity: 0.5; }
+.hint.next { border-color: var(--feed); cursor: pointer; }
+.hint.more { min-height: 38px; border-color: var(--feed); border-radius: 999px; padding: 2px 18px; cursor: pointer; }
+.letters { display: flex; gap: 4px; justify-content: center; max-width: 100%; }
+.letter { flex: 0 1 44px; min-width: 0; aspect-ratio: 1; width: 44px; display: grid; place-items: center; border-radius: 9px; background: var(--off); font: 700 28px/1 "Ubuntu Mono", monospace; }
+.letter.shown { background: #346ed2; }
+.letter.found { background: var(--go); }
+.help.reveal { background: transparent; box-shadow: inset 0 0 0 2px var(--dim); }
 .emo { display: inline-block; width: 1.15em; height: 1.15em; background-image: url("../content/emoji-atlas.png"); background-repeat: no-repeat; }
 .board { position: relative; flex: 1; min-height: 0; width: 100%; }
 .board canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .foot { flex: none; width: 100%; min-height: 42px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 14px; }
-.count { font: 700 22px/42px var(--display); min-width: 3em; text-align: center; }
+.count { min-height: 42px; font: 700 22px/42px var(--display); min-width: 3em; text-align: center; }
+/* With nothing to say it takes no width, only its height. */
+.count:empty { min-width: 0; margin-right: -14px; }
 .help { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; background: var(--off); padding: 8px 16px; font-weight: 600; }
 .help:disabled { opacity: 0.4; cursor: default; }
 /* Its line is kept when it goes, so that the board stays put. */
@@ -103,6 +124,7 @@ button { cursor: pointer; }
   .board { grid-column: 2; grid-row: 1 / -1; height: 100%; }
   .foot { grid-row: 3; }
   .duel { flex-direction: column; text-align: center; }
+  .hints { grid-template-columns: 1fr; }
   .kitten { width: 120px; height: 120px; }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 520px) {
@@ -122,6 +144,11 @@ button { cursor: pointer; }
   .chip { font-size: 16px; padding: 3px 10px; }
   .info .chips.list { flex-direction: row; width: 100%; }
   .kitten { width: 64px; height: 64px; }
+  .hints { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .hint { min-height: 40px; font-size: 12.5px; padding: 2px 6px; }
+  .hint.more { min-height: 30px; }
+  .letter { flex-basis: 34px; width: 34px; font-size: 22px; }
+  .help { padding: 5px 12px; font-size: 15px; }
   .cover { padding: 8px; gap: 6px; }
   .cover p { font-size: 15px; }
 }

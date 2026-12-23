@@ -4,20 +4,20 @@
 // a drag on the board does not move the feed until the card is over: in a browser people drag to select.
 import * as core from "../js/core.js";
 import * as feed from "../js/feed.js";
+import { makeGuessCatalog } from "../js/guess.js";
 import { BoardView, hexColor } from "../js/board.js";
 import { play, sound } from "../js/sound.js";
 
 const { Kind, Outcome } = feed;
 const CONTENT = "../content/";
 const STORE = "mws.casual";
-// The kinds this screen can play for now.
-const PLAYABLE = new Set([Kind.QuickSearch, Kind.Count, Kind.Numbers, Kind.Duel, Kind.Emoji]);
-const playable = (kind) => PLAYABLE.has(kind);
 
 const COLORS = { board: [0xf7, 0xf3, 0xe9], edge: "rgb(210,198,181)", frame: "transparent", view: "transparent" };
 const SELECTION = hexColor(0x346ed2);
 const PALETTE = [0xe57373, 0x4caf50, 0x1ea8de, 0x9c59b6, 0xe07b00, 0x009688, 0xe9548c, 0x7986cb];
 const KITTEN_COLOR = [0xf0, 0x8a, 0x24];
+// What was left to find, shown when a card ends without it.
+const MISSING_COLOR = [84, 96, 120];
 const LETTER_HEIGHT = 0.74;
 const COUNTDOWN = 3;
 const SWIPE_SLOP = 10;
@@ -26,48 +26,79 @@ const FLICK = 0.5; // pixels a millisecond
 const MOVE_TIME = 290;
 const WHEEL_REST = 650;
 const HELP_FADE = 0.55;
+const HURRY_SECONDS = 5;
+// A finger going through letters freely (snakes) takes the ones it passes this close to the middle of, in cells.
+const SNAKE_REACH = 0.4;
+const GUESS_HINTS = 4;
 
 const TEXTS = {
   es: {
+    xp: "{0} XP", worth: "Vale {0}", hint: "Pista (−{0})", reveal: "Desvelar", revealNote: "Muestra el país, sin XP", guess: "Adivina el país",
+    category: "Es de la categoría «{0}»", hintLabels: ["Continente", "Pista del país", "Pista del país", "Primera letra"], begins: "Empieza por {0}",
+    timedWords: "{0} palabras", timedSeconds: "en {0} segundos", seconds: "{0} s", tipGuess: "Destapa pistas y busca el país en el tablero",
+    tipHidden: "No está en la lista: búscala en el tablero",
+    snakes: "¡Ahora también en serpiente! La palabra puede girar",
     title: "Sopa de letras sin fin", level: "Nivel {0}", next: "Siguiente", skip: "Saltar", help: "Ayuda", go: "¡Vamos!",
     find: "Busca las palabras", count: "¿Encuentras las {0}?", duel: "¡Encuéntrala antes que el gatito!", isNew: "¡Nueva tarjeta!",
     tip: "Arrastra sobre las letras de una palabra", swipe: "Desliza para la siguiente", coins: "monedas", streak: "Racha",
     record: "¡Nuevo récord! Racha de {0}", directions: "¡Nuevas direcciones!", soundOn: "Activar el sonido", soundOff: "Quitar el sonido",
     says: { ready: "¡A ver quién gana!", looking: "Buscando…", got: "¡La tengo!", won: "¡Qué rápido!", lost: "¡La encontré!" },
-    names: { Count: "¿Cuántas hay?", Numbers: "Números", Duel: "Duelo relámpago", Emoji: "Emojis" },
+    names: { Count: "¿Cuántas hay?", Numbers: "Números", Duel: "Duelo relámpago", Emoji: "Emojis", Hidden: "Palabra escondida", Timed: "Contrarreloj", Guess: "Adivina", Symbols: "Símbolos" },
     rules: {
       Count: "La palabra está varias veces en el tablero. Encuéntralas todas: cada vez cuenta, aunque comparta letras con otra.",
       Numbers: "Las palabras son números inventados: búscalos cifra a cifra, como cualquier palabra.",
       Duel: "Un gatito busca la misma palabra que tú. Encuéntrala antes que él para ganar toda la XP.",
       Emoji: "Las palabras son filas de emojis: búscalas en el mismo orden, como si fueran letras.",
+      Hidden: "La palabra no está en la lista: solo sabes de qué es, cuántas letras tiene y una de ellas. Si te atascas, cada pista enseña otra letra.",
+      Timed: "Encuentra las palabras antes de que se acabe el tiempo: cada segundo que sobre da más XP. Si se acaba, solo ganas la mitad.",
+      Guess: "Encuentra el país con sus pistas. Cada pista que destapas resta XP; con las cuatro, puedes desvelarlo, pero no da XP.",
+      Symbols: "Las palabras son filas de símbolos. Fíjate bien: se parecen mucho.",
     },
   },
   en: {
+    xp: "{0} XP", worth: "Worth {0}", hint: "Hint (−{0})", reveal: "Reveal", revealNote: "Shows the country, no XP", guess: "Guess the country",
+    category: "It is from «{0}»", hintLabels: ["Continent", "About the country", "About the country", "First letter"], begins: "It starts with {0}",
+    timedWords: "{0} words", timedSeconds: "in {0} seconds", seconds: "{0} s", tipGuess: "Open hints and look for the country on the board",
+    tipHidden: "It isn't listed: look for it on the board",
+    snakes: "Now as snakes too! A word may turn",
     title: "Endless Word Search", level: "Level {0}", next: "Next", skip: "Skip", help: "Help", go: "Let's go!",
     find: "Find the words", count: "Can you find all {0}?", duel: "Find it before the kitten!", isNew: "New card!",
     tip: "Drag across the letters of a word", swipe: "Swipe for the next one", coins: "coins", streak: "Streak",
     record: "New record! A streak of {0}", directions: "New directions!", soundOn: "Turn the sound on", soundOff: "Turn the sound off",
     says: { ready: "Let's see who wins!", looking: "Searching…", got: "I've got it!", won: "So fast!", lost: "Found it!" },
-    names: { Count: "How many?", Numbers: "Numbers", Duel: "Lightning duel", Emoji: "Emoji" },
+    names: { Count: "How many?", Numbers: "Numbers", Duel: "Lightning duel", Emoji: "Emoji", Hidden: "Hidden word", Timed: "Against the clock", Guess: "Guess It", Symbols: "Symbols" },
     rules: {
       Count: "The word is on the board several times. Find them all: each one counts, even if it shares letters with another.",
       Numbers: "The words are made-up numbers: look for them digit by digit, like any word.",
       Duel: "A kitten is looking for the same word as you. Find it first to win all the XP.",
       Emoji: "The words are rows of emoji: look for them in the same order, as if they were letters.",
+      Hidden: "The word is not listed: you only know what it is about, how many letters it has and one of them. If you get stuck, each hint shows another letter.",
+      Timed: "Find the words before time runs out: every second left gives more XP. If it runs out, you only get half.",
+      Guess: "Find the country from its hints. Each hint you open takes XP off; with all four, you can reveal it, but it gives no XP.",
+      Symbols: "The words are rows of symbols. Look closely: they are very alike.",
     },
   },
   de: {
+    xp: "{0} EP", worth: "Wert {0}", hint: "Hinweis (−{0})", reveal: "Aufdecken", revealNote: "Zeigt das Land, ohne EP", guess: "Errate das Land",
+    category: "Aus der Kategorie «{0}»", hintLabels: ["Kontinent", "Über das Land", "Über das Land", "Erster Buchstabe"], begins: "Beginnt mit {0}",
+    timedWords: "{0} Wörter", timedSeconds: "in {0} Sekunden", seconds: "{0} s", tipGuess: "Deck Hinweise auf und such das Land im Gitter",
+    tipHidden: "Es steht nicht in der Liste: Such es im Gitter",
+    snakes: "Jetzt auch als Schlange! Ein Wort darf abbiegen",
     title: "Endlos-Suchrätsel", level: "Level {0}", next: "Weiter", skip: "Überspringen", help: "Hilfe", go: "Los geht's!",
     find: "Finde die Wörter", count: "Findest du alle {0}?", duel: "Finde es vor dem Kätzchen!", isNew: "Neue Karte!",
     tip: "Zieh über die Buchstaben eines Wortes", swipe: "Wische zum nächsten", coins: "Münzen", streak: "Serie",
     record: "Neuer Rekord! Eine Serie von {0}", directions: "Neue Richtungen!", soundOn: "Ton einschalten", soundOff: "Ton ausschalten",
     says: { ready: "Mal sehen, wer gewinnt!", looking: "Ich suche…", got: "Ich hab es!", won: "So schnell!", lost: "Hab es!" },
-    names: { Count: "Wie viele?", Numbers: "Zahlen", Duel: "Blitzduell", Emoji: "Emojis" },
+    names: { Count: "Wie viele?", Numbers: "Zahlen", Duel: "Blitzduell", Emoji: "Emojis", Hidden: "Verstecktes Wort", Timed: "Gegen die Uhr", Guess: "Rate mal", Symbols: "Symbole" },
     rules: {
       Count: "Das Wort steht mehrmals im Gitter. Finde alle: Jedes zählt, auch wenn es Buchstaben mit einem anderen teilt.",
       Numbers: "Die Wörter sind erfundene Zahlen: Such sie Ziffer für Ziffer, wie jedes Wort.",
-      Duel: "Ein Kätzchen sucht dasselbe Wort wie du. Finde es zuerst, um alle XP zu gewinnen.",
+      Duel: "Ein Kätzchen sucht dasselbe Wort wie du. Finde es zuerst, um alle EP zu gewinnen.",
       Emoji: "Die Wörter sind Reihen von Emojis: Such sie in derselben Reihenfolge, als wären es Buchstaben.",
+      Hidden: "Das Wort steht nicht in der Liste: Du weißt nur, worum es geht, wie viele Buchstaben es hat und einen davon. Jeder Hinweis zeigt einen weiteren.",
+      Timed: "Finde die Wörter, bevor die Zeit abläuft: Jede übrige Sekunde gibt mehr EP. Läuft sie ab, bekommst du nur die Hälfte.",
+      Guess: "Finde das Land anhand seiner Hinweise. Jeder kostet EP; mit allen vier kannst du es aufdecken, aber das gibt keine EP.",
+      Symbols: "Die Wörter sind Reihen von Symbolen. Schau genau hin: Sie sehen sich sehr ähnlich.",
     },
   },
 };
@@ -172,6 +203,9 @@ class Page {
   }
 
   get isDuel() { return this.card.kind === Kind.Duel; }
+  get isTimed() { return this.card.kind === Kind.Timed; }
+  get isGuess() { return this.card.kind === Kind.Guess; }
+  get isHidden() { return this.card.kind === Kind.Hidden; }
 
   build() {
     const { card } = this;
@@ -180,7 +214,8 @@ class Page {
     this.count = el("span.count");
     this.help = this.isDuel ? null : el("button.help", { type: "button", onclick: () => this.buyHelp() }, texts.help, el("span.coin"), String(feed.HELP_PRICE));
     this.tip = el("p.tip");
-    this.root = el("section.page", {}, el("div.info", {}, ...this.info()), this.board, el("div.foot", {}, this.count, this.help, this.tip));
+    this.reveal = this.isGuess ? el("button.help.reveal", { type: "button", title: texts.revealNote, onclick: () => this.giveUp() }, texts.reveal) : null;
+    this.root = el("section.page", {}, el("div.info", {}, ...this.info()), this.board, el("div.foot", {}, this.count, this.reveal, this.help, this.tip));
     this.view = new BoardView({
       canvas: this.canvas, minimap: null, grid: card.grid, kind: card.alphabet.kind, letterHeight: LETTER_HEIGHT, cellsAcross: card.grid.width, startWidth: 400,
       colors: COLORS, selectionColor: SELECTION, emojiAtlas, emojiColumns: content.emoji.columns, fixed: true, onTap: (cell) => this.tap(cell),
@@ -188,7 +223,10 @@ class Page {
     });
     if (card.kind === Kind.Emoji) loadEmojiAtlas(this.view);
     for (const i of this.entry.found) this.view.animator.found(card.targets[i].cells, this.colorOf(i), true);
-    if (this.entry.outcome === Outcome.Lost) this.view.animator.found(card.targets[0].cells, KITTEN_COLOR, true);
+    if (card.kind === Kind.Symbols) document.fonts.load('20px "Noto Sans Symbols 2"', card.alphabet.characters).then(() => (this.view.dirty = true)).catch(() => {});
+    if (this.entry.outcome) this.showMissing();
+    // A board against a clock is not seen until it starts.
+    else if (this.isDuel || this.isTimed) this.coverClocked();
     this.bindDrag();
     // Whatever changes the room the board has: the window, or the texts around it.
     new ResizeObserver(() => this.layout()).observe(this.board);
@@ -205,11 +243,22 @@ class Page {
     if (card.kind === Kind.Count) {
       return [el("h2", {}, tr(texts.count, card.targets.length)), el("div.chips", {}, el("span.chip.big", {}, card.targets[0].word.text))];
     }
-    const invented = card.kind !== Kind.QuickSearch;
+    if (this.isGuess) {
+      this.hints = card.hints.map((_, i) => el("button.hint", { type: "button", onclick: () => this.showHint(i) }));
+      this.heading = el("h2");
+      return [this.heading, el("div.hints", {}, ...this.hints)];
+    }
+    if (this.isHidden) {
+      this.letters = [...card.targets[0].word.letters].map(() => el("span.letter"));
+      this.hint = el("button.hint.more", { type: "button", onclick: () => this.showHint(this.entry.shown) });
+      return [el("h2", {}, card.hints[0]), el("div.letters", {}, ...this.letters), this.hint];
+    }
+    if (this.isTimed) this.time = el("i");
+    const invented = [Kind.Numbers, Kind.Emoji, Kind.Symbols].includes(card.kind);
     this.chips = card.targets.map(({ word }) => card.kind === Kind.Emoji ? el("span.chip.emoji", {}, ...emojiSpans(word.text))
-      : el(invented ? "span.chip.numbers" : "span.chip", {}, word.text));
+      : el(invented ? `span.chip.${card.kind.toLowerCase()}` : "span.chip", {}, word.text));
     const category = invented ? null : content.bank.get(card.topic).name;
-    return [el("h2", {}, category ?? texts.find), el("div.chips.list", {}, ...this.chips)];
+    return [el("h2", {}, category ?? texts.find), el("div.chips.list", {}, ...this.chips), this.time ? el("div.time", {}, this.time) : null];
   }
 
   colorOf(i) { return hexColor(PALETTE[(i + (this.card.spec.seed % PALETTE.length)) % PALETTE.length]); }
@@ -218,7 +267,9 @@ class Page {
 
   render() {
     const { card, entry } = this;
-    this.count.textContent = this.isDuel ? "" : `${entry.found.length}/${card.targets.length}`;
+    this.renderCount();
+    if (this.hints) this.renderGuess();
+    if (this.letters) this.renderHidden();
     this.chips?.forEach((chip, i) => {
       const found = entry.found.includes(i);
       chip.classList.toggle("found", found);
@@ -228,12 +279,83 @@ class Page {
       this.help.hidden = !!entry.outcome;
       this.help.disabled = progress.coins < feed.HELP_PRICE || feed.helpTarget(card, entry.found, entry.helped) === null;
     }
-    this.tip.textContent = entry.outcome ? (seen("swiped") ? "" : texts.swipe) : seen("found") ? "" : texts.tip;
+    this.tip.textContent = entry.outcome ? (seen("swiped") ? "" : texts.swipe) : this.isGuess ? texts.tipGuess : this.isHidden ? texts.tipHidden : seen("found") ? "" : texts.tip;
     if (this.says) {
       this.says.textContent = entry.outcome === Outcome.Lost ? texts.says.lost : entry.outcome ? texts.says.won
         : this.phase !== "playing" ? texts.says.ready : this.kitten?.isSelecting ? texts.says.got : texts.says.looking;
     }
     this.view.dirty = true;
+  }
+
+  /** How many are found, the seconds left, or what a card with hints is worth now. */
+  renderCount() {
+    const { card, entry } = this;
+    const found = `${entry.found.length}/${card.targets.length}`;
+    let text = this.isDuel ? "" : found;
+    if (this.isTimed && !entry.outcome) {
+      const left = Math.max(0, Math.ceil(card.timeLimit - this.seconds));
+      text = `${found} · ${tr(texts.seconds, left)}`;
+      this.root.classList.toggle("hurry", left <= HURRY_SECONDS);
+    } else if (this.isGuess || this.isHidden) text = entry.outcome ? "" : tr(texts.worth, tr(texts.xp, this.worth(entry.shown)));
+    if (this.isGuess) {
+      // By the title: under the board there is «Reveal» too.
+      const title = texts.guess + (text && ` · ${text}`);
+      if (this.heading.textContent !== title) this.heading.textContent = title;
+      text = "";
+    }
+    if (this.count.textContent !== text) this.count.textContent = text;
+    if (this.time) this.time.style.width = `${entry.outcome ? 0 : 100 * Math.max(0, 1 - this.seconds / card.timeLimit)}%`;
+  }
+
+  worth(shown) { return feed.xpFor(this.card, Outcome.Solved, shown, this.seconds, progress.streak + 1); }
+  /** What the next hint takes off. */
+  get hintCost() { return tr(texts.xp, this.worth(this.entry.shown) - this.worth(this.entry.shown + 1)); }
+
+  /** A country's hints: the ones shown, the next one to tap with what it costs, and the others waiting. */
+  renderGuess() {
+    const { card, entry } = this;
+    this.hints.forEach((hint, i) => {
+      const shown = i < entry.shown, next = i === entry.shown && !entry.outcome;
+      hint.classList.toggle("shown", shown);
+      hint.classList.toggle("next", next);
+      hint.disabled = !next;
+      hint.replaceChildren(el("small", {}, texts.hintLabels[i], next ? ` −${this.hintCost}` : ""),
+                           shown ? (i === GUESS_HINTS - 1 ? tr(texts.begins, card.hints[i]) : card.hints[i]) : "?");
+    });
+    this.reveal.hidden = !!entry.outcome || entry.shown < GUESS_HINTS;
+  }
+
+  /** A hidden word's letters: the ones its hints show, or all of them once it is over. */
+  renderHidden() {
+    const { card, entry } = this;
+    const word = card.targets[0].word.letters, mask = card.hints[1 + Math.min(entry.shown, feed.hiddenHints(card))];
+    this.letters.forEach((letter, i) => {
+      const shown = !!entry.outcome || mask[i] !== "?";
+      letter.textContent = shown ? word[i] : "";
+      letter.classList.toggle("shown", shown);
+      letter.classList.toggle("found", !!entry.outcome);
+    });
+    // It keeps its room when it goes, so that the board stays put.
+    const more = !entry.outcome && entry.shown < feed.hiddenHints(card);
+    this.hint.style.visibility = more ? "" : "hidden";
+    if (more) this.hint.textContent = tr(texts.hint, this.hintCost);
+  }
+
+  showHint(i) {
+    if (this.phase !== "playing" || i !== this.entry.shown) return;
+    this.entry.shown++;
+    play("hint");
+    this.render();
+    save();
+  }
+
+  giveUp() {
+    if (this.phase === "playing" && this.entry.shown >= GUESS_HINTS) this.finish(Outcome.GaveUp);
+  }
+
+  /** What was not found, in its own colour (the kitten's in a duel). */
+  showMissing() {
+    for (const i of this.pending()) this.view.animator.found(this.card.targets[i].cells, this.entry.outcome === Outcome.Lost ? KITTEN_COLOR : MISSING_COLOR, true);
   }
 
   marks() {
@@ -279,14 +401,21 @@ class Page {
 
   start() {
     this.hideCover();
-    if (this.isDuel) {
+    if (this.isDuel || this.isTimed) {
       this.phase = "countdown";
       this.clock = COUNTDOWN;
       this.shownNumber = 0;
-      this.number = el("span.number");
-      this.showCover(el("h3", {}, texts.duel), el("span.word", {}, this.card.targets[0].word.text.toUpperCase()), this.number);
+      this.coverClocked();
     } else this.phase = "playing";
     this.render();
+  }
+
+  /** Over a board against a clock until it starts: the duel's word, or how many words in how long, and 3-2-1. */
+  coverClocked() {
+    this.number = el("span.number");
+    const { targets, timeLimit } = this.card;
+    if (this.isDuel) this.showCover(el("h3", {}, texts.duel), el("span.word", {}, targets[0].word.text.toUpperCase()), this.number);
+    else this.showCover(el("h3", {}, tr(texts.timedWords, targets.length)), el("span.word", {}, tr(texts.timedSeconds, timeLimit)), this.number);
   }
 
   leave() {
@@ -319,7 +448,8 @@ class Page {
   }
 
   bindDrag() {
-    let from = null, pointer = null;
+    let from = null, pointer = null, last = null;
+    const snakes = (this.card.shapes & feed.SNAKES) !== 0;
     const end = (e, released) => {
       if (e.pointerId !== pointer) return;
       pointer = null;
@@ -328,19 +458,22 @@ class Page {
       this.marks();
       if (!released || this.phase !== "playing" || cells.length === 0) return;
       if (cells.length === 1) this.tap(cells[0]);
-      else this.tryLine(cells);
+      else if (!this.tryLine(cells) && snakes) this.tryLine(this.line(from, last));
     };
     this.canvas.addEventListener("pointerdown", (e) => {
       if (this.phase !== "playing" || pointer !== null || e.button !== 0) return;
       const { cell, inside } = this.cellAt(e);
       if (!inside) return;
       from = { ...cell, x: e.clientX, y: e.clientY };
+      last = this.cellAt(e).at;
       pointer = e.pointerId;
     });
     this.canvas.addEventListener("pointermove", (e) => {
       if (e.pointerId !== pointer || this.phase !== "playing") return;
       if (this.dragged.length === 0 && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= SWIPE_SLOP) return;
-      const cells = this.line(from, this.cellAt(e).at);
+      const { at } = this.cellAt(e);
+      const cells = snakes ? this.path(this.dragged.length ? this.dragged : [{ row: from.row, col: from.col }], last ?? at, at) : this.line(from, at);
+      last = at;
       if (cells.length === this.dragged.length && sameCell(cells[cells.length - 1], this.dragged[cells.length - 1])) return;
       this.dragged = cells;
       play("tick", -0.4 + 0.06 * cells.length);
@@ -365,8 +498,23 @@ class Page {
     return cells;
   }
 
+  /** The cells of a free drag, `cells` and the ones from a point to another: each next to the one before; going back lets go. */
+  path(cells, from, to) {
+    cells = [...cells];
+    const samples = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 0.15));
+    for (let i = 1; i <= samples; i++) {
+      const x = from.x + ((to.x - from.x) * i) / samples, y = from.y + ((to.y - from.y) * i) / samples;
+      const cell = { row: Math.floor(y), col: Math.floor(x) }, end = cells[cells.length - 1];
+      if (!this.card.grid.contains(cell) || Math.hypot(x - cell.col - 0.5, y - cell.row - 0.5) > SNAKE_REACH) continue;
+      if (cells.length > 1 && sameCell(cells[cells.length - 2], cell)) cells.pop();
+      else if (!cells.some((c) => sameCell(c, cell)) && Math.max(Math.abs(cell.row - end.row), Math.abs(cell.col - end.col)) === 1) cells.push(cell);
+    }
+    return cells;
+  }
+
   pending() { return this.card.targets.map((_, i) => i).filter((i) => !this.entry.found.includes(i)); }
 
+  /** Whether the cells dragged over are a word to find (then it is found). */
   tryLine(cells) {
     // On a count card every place is a target of its own; elsewhere, the word may also be somewhere else by chance.
     const ends = [cells[0], cells[cells.length - 1]];
@@ -376,11 +524,15 @@ class Page {
       return target.length === cells.length && target.every((cell) => cells.some((c) => sameCell(c, cell)))
         && ((sameCell(first, ends[0]) && sameCell(last, ends[1])) || (sameCell(first, ends[1]) && sameCell(last, ends[0])));
     });
-    if (exact !== undefined) return this.found(exact, this.card.targets[exact].cells);
-    if (this.card.kind === Kind.Count) return;
+    if (exact !== undefined) {
+      this.found(exact, this.card.targets[exact].cells);
+      return true;
+    }
+    if (this.card.kind === Kind.Count) return false;
     const pending = this.pending();
     const match = core.validatePath(this.card.grid, cells, pending.map((i) => this.card.targets[i].word), this.card.shapes);
     if (match) this.found(pending.find((i) => this.card.targets[i].word === match.word), match.cells);
+    return match !== null;
   }
 
   tap(cell) {
@@ -440,11 +592,12 @@ class Page {
     this.view.highlight = null;
     this.clearSelection();
     const reward = progress.finish(this.card, outcome, this.seconds);
-    if (outcome === Outcome.Lost) this.view.animator.found(this.card.targets[0].cells, KITTEN_COLOR, true);
+    this.showMissing();
     this.render();
     renderBars();
     save();
-    pop(el(`div.xp-pop${outcome === Outcome.Lost ? ".lost" : ""}`, {}, `+${reward.xp} XP`), 1500);
+    const solved = outcome === Outcome.Solved;
+    if (reward.xp > 0) pop(el(`div.xp-pop${solved ? "" : ".lost"}`, {}, `+${tr(texts.xp, reward.xp)}`), 1500);
     if (reward.levels > 0) {
       play("complete");
       vibrate([40, 60, 40]);
@@ -452,7 +605,7 @@ class Page {
         pop(el("div.level-up", {}, tr(texts.level, progress.level), el("span", {}, `+${reward.coins} `, el("span.coin"))), 2200);
         confetti();
       }, 700);
-    } else play(outcome === Outcome.Lost ? "hint" : "complete", outcome === Outcome.Lost ? -0.3 : 0.15);
+    } else play(solved ? "complete" : "hint", solved ? 0.15 : -0.3);
     if (reward.recordBeaten > 0) toast(tr(texts.record, progress.streak));
     prepare();
   }
@@ -465,7 +618,7 @@ class Page {
       const number = Math.ceil(this.clock);
       if (number <= 0) {
         this.hideCover();
-        this.kitten = feed.duelKitten(this.card);
+        if (this.isDuel) this.kitten = feed.duelKitten(this.card);
         this.phase = "playing";
         this.render();
       } else if (number !== this.shownNumber) {
@@ -478,6 +631,10 @@ class Page {
       }
     } else if (this.phase === "playing") {
       this.seconds += seconds;
+      if (this.isTimed) {
+        if (this.seconds >= this.card.timeLimit) return this.finish(Outcome.TimedOut);
+        this.renderCount();
+      }
       if (this.kitten) {
         const wasSelecting = this.kitten.isSelecting;
         this.kitten.advance(seconds);
@@ -565,7 +722,7 @@ const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5
 function renderBars() {
   const { level, xp } = feed.levelOf(progress.xp), needed = feed.levelXp(level);
   $("level").querySelector("b").textContent = tr(texts.level, level);
-  $("level").querySelector(".xp").textContent = `${xp}/${needed} XP`;
+  $("level").querySelector(".xp").textContent = tr(texts.xp, `${xp}/${needed}`);
   $("level").querySelector("i").style.width = `${(100 * xp) / needed}%`;
   const factor = feed.streakFactor(progress.streak);
   $("streak").innerHTML = `${FLAME}${progress.streak}${factor > 1 ? `<small>×${factor}</small>` : ""}`;
@@ -604,7 +761,7 @@ const sameSpec = (a, b) => a.kind === b.kind && a.level === b.level && a.seed ==
 /** The page after the one on screen: one gone back from, or a new card (made ahead, if it still is the one to come). */
 function pageAfter() {
   if (progress.after) return new Page(progress.after);
-  const spec = progress.peekNew(content, playable);
+  const spec = progress.peekNew(content);
   if (!ahead || !sameSpec(ahead.card.spec, spec)) ahead = new Page(newEntry(spec));
   return ahead;
 }
@@ -629,7 +786,7 @@ function go(way, coming = null) {
     place(coming, way);
     void coming.root.offsetHeight;
   }
-  const entry = way > 0 ? progress.forward(content, playable) : progress.back();
+  const entry = way > 0 ? progress.forward(content) : progress.back();
   coming.entry = entry;
   ahead = null;
   markSeen("swiped");
@@ -656,7 +813,8 @@ function arrive() {
   if (added && !page.entry.outcome && !seen(id)) {
     markSeen(id);
     const arrow = (row, col) => ["↖↑↗", "← →", "↙↓↘"][row + 1][col + 1];
-    toast(texts.directions, " ", core.STEPS.filter(([shape]) => added & shape).map(([, row, col]) => arrow(row, col)).join(" "));
+    if (added & feed.SNAKES) toast(texts.snakes);
+    else toast(texts.directions, " ", core.STEPS.filter(([shape]) => added & shape).map(([, row, col]) => arrow(row, col)).join(" "));
   }
   prepare();
 }
@@ -678,7 +836,6 @@ function bindSwipe() {
     if (moving || swipe || e.button !== 0) return;
     // On a board being played a drag selects.
     if (page?.phase === "playing" && e.target === page.canvas && page.cellAt(e).inside) return;
-    if (e.target.closest("button")) return;
     swipe = { id: e.pointerId, y: e.clientY, time: e.timeStamp, dy: 0, way: 0, coming: null };
   });
   stage.addEventListener("pointermove", (e) => {
@@ -744,7 +901,7 @@ async function useLanguage(code) {
   document.documentElement.lang = code;
   document.title = texts.title;
   $("language").value = code;
-  if (!banks[code]) banks[code] = core.makeWordBank(await fetchJson(`words-${code}.json`), (name) => name);
+  if (!banks[code]) banks[code] = core.makeWordBank(await fetchJson(`words-${code}.json`), (name) => tr(texts.category, name));
   content.bank = banks[code];
 }
 
@@ -757,7 +914,7 @@ const fetchJson = async (name) => {
 /** Shows the card the feed is on, or its first one. */
 function open() {
   progress.keepLanguage(language);
-  if (!progress.current) progress.forward(content, playable);
+  if (!progress.current) progress.forward(content);
   stage.replaceChildren();
   ahead = null;
   page = new Page(progress.current);
@@ -779,7 +936,8 @@ async function main() {
   sound.enabled = saved.sound !== false;
   progress = new feed.FeedProgress(saved.progress);
   progress.begin(() => 1 + Math.floor(Math.random() * 2147483645));
-  content = { emoji: core.makeEmojiCatalog(await fetchJson("emoji.json")), countries: null };
+  const [emoji, countries] = await Promise.all([fetchJson("emoji.json"), fetchJson("guess-countries.json")]);
+  content = { emoji: core.makeEmojiCatalog(emoji), countries: makeGuessCatalog(countries) };
   await Promise.all([useLanguage(pickLanguage()), document.fonts.load('20px "Ubuntu Mono"').catch(() => {})]);
   open();
   bindSwipe();

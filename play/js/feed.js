@@ -406,7 +406,7 @@ export class FeedProgress {
   }
 
   /** The spec of the next new card (nothing changes). */
-  peekNew(content, playable) {
+  peekNew(content, playable = () => true) {
     return nextSpec(this.seed, this.dealt, this.level, content, {
       previous: this.history[this.history.length - 1]?.spec.kind ?? null,
       recentTopics: [...this.recentTopics, ...this.recentCountries.map((id) => `country:${id}`)],
@@ -416,7 +416,7 @@ export class FeedProgress {
   }
 
   /** Up to the next card, one gone back from or a new one; from a card that is not over, that breaks the streak. */
-  forward(content, playable) {
+  forward(content, playable = () => true) {
     if (this.current && !this.current.outcome) this.breakStreak();
     if (this.after) return this.history[++this.position];
     const spec = this.peekNew(content, playable);
