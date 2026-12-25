@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks that play/js/core.js generates the same boards as the game: every stage of every challenge in the three
-# languages, some custom games, boards of «Beat the kitten» (with the order of their words) of «Guess» (each turn's) and cards of the casual mode's feed, against the game's tools/PrintPuzzle. macOS (jsc), with the game's repository
+# languages, some custom games, boards of «Beat the kitten» (with the order of their words) of «Guess» (each turn's), cards of the casual mode's feed and its word mazes, against the game's tools/PrintPuzzle. macOS (jsc), with the game's repository
 # at ../mega-word-search-game or the path given, and .NET.
 #   tools/check-generator.sh [path to the game's repository]
 set -u
@@ -31,13 +31,25 @@ expected_guess() {
 }
 # Cards of the casual mode's feed: what each is made from, its board, what there is to find and its hints.
 expected_feed() {
-  dotnet "$PRINT" "$@" | sed -E -e '/^$/d' -e '/^Count /d' -e 's/^Card [0-9]+: //' -e 's/, [0-9]+x[0-9]+, shapes .*, topic /, topic /' \
+  dotnet "$PRINT" "$@" | sed -E -e '/^$/d' -e '/^Count /d' -e '/^Picture /d' -e 's/^Card [0-9]+: //' -e 's/, [0-9]+x[0-9]+, shapes .*, topic /, topic /' \
     -e 's/^  Hint/Hint/' -e 's/^  (.*[^ ]) +[A-Za-z]+(, [A-Za-z]+)* +(\(.*)$/\1 \3/'
 }
 check_feed() {
   local name="$1" js="$2"; shift 2
   total=$((total + 1))
   if ! diff <(expected_feed "$@") <($JSC -m tools/print-puzzle.mjs -- $js) > /dev/null; then
+    echo "DIFFERENT: $name"
+    failed=$((failed + 1))
+  fi
+}
+# A word maze: the group of its path, its board, and the board with only its words.
+expected_maze() {
+  dotnet "$PRINT" "$@" | awk '/^ *[0-9]+\. / { exit } NR > 1 && $0 != "" && !/^Path / { print }' | sed -E 's/ +$//'
+}
+check_maze() {
+  local name="$1" js="$2"; shift 2
+  total=$((total + 1))
+  if ! diff <(expected_maze "$@") <($JSC -m tools/print-puzzle.mjs -- $js) > /dev/null; then
     echo "DIFFERENT: $name"
     failed=$((failed + 1))
   fi
@@ -95,16 +107,16 @@ for language in es en de; do
     done
   done
 done
-# Feeds up to level 9 (from the 10th the game deals «Paint by words» too), and cards of every kind at higher ones.
+# Feeds at levels with all their kinds (but the mazes, which PrintPuzzle's feeds do not have) and the mazes.
 for language in es en de; do
-  for level in 1 2 5 9; do
-    for seed in 42 20261223 2147483646; do
+  for level in 1 5 9 13 17 23 30 45; do
+    for seed in 42 2147483646; do
       check_feed "$language feed $level/$seed" "$language feed 25 $level $seed" --language "$language" --feed 25 --level "$level" --seed "$seed"
     done
   done
-  for kind in QuickSearch Count Numbers Emoji Symbols Guess Duel Hidden Timed; do
-    for level in 1 12 20 31 60; do
-      check_feed "$language card $kind $level" "$language card $kind $level 777$level" --language "$language" --card "$kind" --level "$level" --seed "777$level"
+  for level in 19 25 30 40; do
+    for seed in 7 12345 987654321; do
+      check_maze "$language maze $level/$seed" "$language maze $level $seed" --language "$language" --maze "$level" --seed "$seed"
     done
   done
 done

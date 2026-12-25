@@ -111,7 +111,8 @@ export class BoardView {
    * options: { canvas, minimap (canvas or null), grid, kind (BoardKind), letterHeight, cellsAcross, startWidth (the width
    * cellsAcross are fitted into to start: the screen's short side), colors { board [r,g,b], edge, frame, view },
    * selectionColor [r,g,b], emojiAtlas (Image), emojiColumns, onTap(cell), onChange(), fixed (the whole board, as big as
-   * it fits, and it neither moves nor zooms), raised (with round corners, a lip and a shadow), underLetters(ctx, origin, cell) and overLetters(ctx, origin, cell) (to draw
+   * it fits, and it neither moves nor zooms), raised (with round corners, a lip and a shadow), underMarks(ctx, origin, cell) (to draw
+   * under the squares), hidesMark(cell) (whether a cell's square does not show), letterShown(row, col) (how much its letter shows, 0 to 1), underLetters(ctx, origin, cell) and overLetters(ctx, origin, cell) (to draw
    * more under and over the letters) }.
    */
   constructor(options) {
@@ -127,6 +128,8 @@ export class BoardView {
     this.samples = [];
     this.extraMarks = [];
     this.highlight = null;
+    // Pairs of cells side by side whose squares are joined.
+    this.links = [];
     this.laidOut = false;
     this.dirty = true;
     this.charScale = this.kind === BoardKind.Symbols ? 1.3 : 1;
@@ -419,7 +422,10 @@ export class BoardView {
       ctx.globalAlpha = 1;
     }
 
-    const marks = this.animator.marks().concat(this.extraMarks);
+    this.underMarks?.(ctx, origin, z);
+    let marks = this.animator.marks().concat(this.extraMarks);
+    if (this.hidesMark) marks = marks.filter((mark) => !this.hidesMark(mark.cell));
+    if (this.links.length) this.drawLinks(ctx, marks, origin, z);
     const white = new Map();
     for (const mark of marks) {
       drawMark(ctx, mark, origin, z, 1);
@@ -429,11 +435,16 @@ export class BoardView {
       if (!was || mark.white >= was.amount) white.set(key(mark.cell), { amount: mark.white, target: letterOn(mark.color) });
     }
     if (this.highlight) {
-      const { cell, color, width } = this.highlight;
-      ctx.fillStyle = color;
+      // A band along its cells, one or more.
+      const { cell, cells = [cell], color, width } = this.highlight, last = cells[cells.length - 1];
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width * z;
+      ctx.lineCap = ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.arc(origin.x + (cell.col + 0.5) * z, origin.y + (cell.row + 0.5) * z, (width / 2) * z, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(origin.x + (cells[0].col + 0.5) * z, origin.y + (cells[0].row + 0.5) * z);
+      for (const { row, col } of cells) ctx.lineTo(origin.x + (col + 0.5) * z, origin.y + (row + 0.5) * z);
+      ctx.lineTo(origin.x + (last.col + 0.5) * z + 0.001, origin.y + (last.row + 0.5) * z);
+      ctx.stroke();
     }
     this.underLetters?.(ctx, origin, z);
 
@@ -449,12 +460,14 @@ export class BoardView {
       const emojiSide = this.letterHeight * z * 1.3125;
       for (let row = firstRow; row <= lastRow; row++) {
         for (let col = firstCol; col <= lastCol; col++) {
+          const shown = opacity * (this.letterShown?.(row, col) ?? 1);
+          if (shown <= 0) continue;
           const letter = this.grid.at(row, col);
           const cx = origin.x + (col + 0.5) * z, cy = origin.y + (row + 0.5) * z;
           if (isEmoji(letter)) {
             if (!this.emojiAtlas) continue;
             const index = emojiIndex(letter), cell = this.emojiAtlas.width / this.emojiColumns;
-            ctx.globalAlpha = opacity;
+            ctx.globalAlpha = shown;
             ctx.imageSmoothingEnabled = true;
             ctx.drawImage(this.emojiAtlas, (index % this.emojiColumns) * cell, Math.floor(index / this.emojiColumns) * cell, cell, cell,
               cx - emojiSide / 2, cy - emojiSide / 2, emojiSide, emojiSide);
@@ -462,13 +475,29 @@ export class BoardView {
             continue;
           }
           const turn = white.get(row * 100000 + col);
-          ctx.fillStyle = turn ? rgb(mix(LETTER, turn.target, turn.amount), opacity) : plain;
+          ctx.fillStyle = turn ? rgb(mix(LETTER, turn.target, turn.amount), shown) : shown === opacity ? plain : rgb(LETTER, shown);
           ctx.fillText(letter, cx, cy + size * 0.04);
         }
       }
     }
     this.overLetters?.(ctx, origin, z);
     this.drawMinimap(marks);
+  }
+
+  /** The bands that join the squares of `links`, in their two colours mixed. */
+  drawLinks(ctx, marks, origin, z) {
+    const marked = new Map(marks.map((mark) => [key(mark.cell), mark]));
+    for (const [from, to] of this.links) {
+      const a = marked.get(key(from)), b = marked.get(key(to));
+      if (!a || !b) continue;
+      ctx.strokeStyle = rgb(mix(a.color, b.color, 0.5));
+      ctx.lineWidth = 0.5 * z * Math.min(a.reveal, b.reveal, 1);
+      ctx.lineCap = "butt";
+      ctx.beginPath();
+      ctx.moveTo(origin.x + (from.col + 0.5) * z, origin.y + (from.row + 0.5) * z);
+      ctx.lineTo(origin.x + (to.col + 0.5) * z, origin.y + (to.row + 0.5) * z);
+      ctx.stroke();
+    }
   }
 
   /** The board over its lip, a darker one, and a soft shadow. */

@@ -7,7 +7,9 @@ import * as core from "../js/core.js";
 import * as feed from "../js/feed.js";
 import { makeGuessCatalog } from "../js/guess.js";
 import { BoardView, hexColor, letterOn } from "../js/board.js";
+import { makePaintCatalog, makeWordGroups, tangleShares } from "../js/feed-boards.js";
 import { play, sound } from "../js/sound.js";
+import * as marks from "./marks.js";
 import { Scenery } from "./scenery.js";
 
 const { Kind, Outcome } = feed;
@@ -22,9 +24,9 @@ const KITTEN_COLOR = [0xf0, 0x8a, 0x24];
 const MISSING_COLOR = [84, 96, 120];
 // The colours a word found lands under the board in, one word after another, and those of the kinds' covers (UI/FoundTiles.cs).
 const FINAL_COLORS = [0xff2e63, 0x08d9d6, 0xffd369, 0x5d0ced, 0xff5200, 0x92e601].map(hexColor);
-const KIND_COLORS = { Count: SELECTION, Numbers: FINAL_COLORS[1], Emoji: FINAL_COLORS[2], Symbols: FINAL_COLORS[3], Guess: FINAL_COLORS[4], Hidden: FINAL_COLORS[5] };
+const KIND_COLORS = { Count: SELECTION, Numbers: FINAL_COLORS[1], Emoji: FINAL_COLORS[2], Symbols: FINAL_COLORS[3], Guess: FINAL_COLORS[4], Hidden: FINAL_COLORS[5], ...marks.KIND_COLORS };
 // The kitten that tells what each kind is about, in the order of their names.
-const NEWS_KITTENS = [3, 1, 13, 4, 14, 8, 12, 15];
+const NEWS_KITTENS = [3, 1, 13, 4, 14, 8, 12, 15, 18, 9, 17, 25, 16, 11];
 const kindColor = (kind) => KIND_COLORS[kind] ?? FINAL_COLORS[0];
 const LETTER_HEIGHT = 0.74;
 // The cover of a card holds, then shrinks away.
@@ -34,8 +36,14 @@ const INTRO_SHRINK = 0.25;
 const TILE = { side: 44, gap: 4, lift: 120, fly: 500, bounce: 180, stagger: 60, all: 500, hold: 800, fade: 250 };
 // The chips' size and room, in the game's units.
 const CHIP = { gap: 6, row: 56, rows: 118, least: 0.3 };
-// The world behind changes every so many levels (in the app, a challenge wins the next one).
-const LEVELS_A_WORLD = 5;
+// A challenge's cover has more to tell.
+const CHALLENGE_HOLD = 4;
+// The letters of a wrong try stay face up so long; and from so many tries left, the count warns.
+const PEEK_SECONDS = 1.4;
+const FEW_TRIES = 2;
+// A picture finished: its last word is painted, then its letters go and it shows whole. A maze's path lights up a cell at a time.
+const PAINT_SETTLE = 0.5, PICTURE_FADE = 0.6;
+const PATH_LIGHT_STEP = 0.05;
 const COUNTDOWN = 3;
 const SWIPE_SLOP = 10;
 const SWIPE_SHARE = 0.18;
@@ -60,7 +68,12 @@ const TEXTS = {
     tip: "Arrastra sobre las letras de una palabra", swipe: "Desliza para la siguiente", coins: "monedas", streak: "Racha",
     record: "¡Nuevo récord! Racha de {0}", directions: "¡Nuevas direcciones!", soundOn: "Activar el sonido", soundOff: "Quitar el sonido",
     says: { ready: "¡A ver quién gana!", looking: "Buscando…", got: "¡La tengo!", won: "¡Qué rápido!", lost: "¡La encontré!" },
-    names: { Count: "¿Cuántas hay?", Numbers: "Números", Duel: "Duelo relámpago", Emoji: "Emojis", Hidden: "Palabra escondida", Timed: "Contrarreloj", Guess: "Adivina", Symbols: "Símbolos" },
+    covers: { Paint: "Pinta el dibujo", Maze: "Llega a la meta", Paths: "Todas las letras cuentan", PathFinder: "Sigue el camino", Tangle: "Palabras enredadas", Memory: "Destapa las palabras" },
+    painted: "¡Dibujo terminado!", mazeGoal: "De la salida a la meta", pathGoal: "Sigue el camino desde ▶", tries: "Intentos: {0}", noTries: "Sin intentos",
+    challenge: "Desafío", legendary: "Desafío legendario", challengeGoal: "Encuentra la palabra escondida", prize: "Premio: {0}", won: "¡{0} conseguido!",
+    worlds: ["Bosque de noche", "Mundo de caramelo", "Mundo de algodón", "Mundo de cojines", "Playa al atardecer", "Aldea de nieve", "Bosque de setas", "Viaje al espacio"],
+    names: { Count: "¿Cuántas hay?", Numbers: "Números", Duel: "Duelo relámpago", Emoji: "Emojis", Hidden: "Palabra escondida", Timed: "Contrarreloj", Guess: "Adivina", Symbols: "Símbolos",
+      Paint: "Pintar", Maze: "Laberinto", Paths: "Caminos", PathFinder: "Sendero", Tangle: "Enredo", Memory: "Memoria" },
     rules: {
       Count: "La palabra está varias veces en el tablero. Encuéntralas todas: cada vez cuenta, aunque comparta letras con otra.",
       Numbers: "Las palabras son números inventados: búscalos cifra a cifra, como cualquier palabra.",
@@ -70,6 +83,12 @@ const TEXTS = {
       Timed: "Encuentra las palabras antes de que se acabe el tiempo: cada segundo que sobre da más XP. Si se acaba, solo ganas la mitad.",
       Guess: "Encuentra el país con sus pistas. Cada pista que destapas resta XP; con las cuatro, puedes desvelarlo, pero no da XP.",
       Symbols: "Las palabras son filas de símbolos. Fíjate bien: se parecen mucho.",
+      Paint: "Busca la palabra en el tablero: al encontrarla, sus casillas se pintan de su color. Con la última, el dibujo queda terminado.",
+      Maze: "Ve de la salida (▶) a la meta (la bandera) por palabras: cada una sale de la salida o de una letra de otra que ya encontraste. Las del camino bueno tienen algo en común; las demás acaban en un callejón (✕).",
+      Paths: "Todas las letras son de alguna palabra, y las palabras van en serpiente: cada letra al lado de la anterior, sin diagonales.",
+      PathFinder: "Un solo camino pasa por todas las letras, desde la casilla del ▶. Cada palabra empieza en la última letra de la anterior y va en serpiente, sin diagonales. No hay lista: solo sabes de qué son.",
+      Tangle: "Todas las letras son de alguna palabra, en serpiente en cualquier dirección. Las palabras comparten letras: los cuadraditos de una casilla dicen cuántas pasan por ella. No hay lista: solo sabes de qué son y cuántas letras tiene cada una.",
+      Memory: "Las letras están boca abajo. Toca tantas casillas como letras tienen las palabras y se dan la vuelta: si son una palabra de la lista, se quedan; si no, se tapan otra vez y gastas un intento. Las palabras van en serpiente, sin diagonales, y todas las casillas son de alguna.",
     },
   },
   en: {
@@ -83,7 +102,12 @@ const TEXTS = {
     tip: "Drag across the letters of a word", swipe: "Swipe for the next one", coins: "coins", streak: "Streak",
     record: "New record! A streak of {0}", directions: "New directions!", soundOn: "Turn the sound on", soundOff: "Turn the sound off",
     says: { ready: "Let's see who wins!", looking: "Searching…", got: "I've got it!", won: "So fast!", lost: "Found it!" },
-    names: { Count: "How many?", Numbers: "Numbers", Duel: "Lightning duel", Emoji: "Emoji", Hidden: "Hidden word", Timed: "Against the clock", Guess: "Guess It", Symbols: "Symbols" },
+    covers: { Paint: "Paint the picture", Maze: "Reach the finish", Paths: "Every letter counts", PathFinder: "Follow the path", Tangle: "Tangled words", Memory: "Turn the words over" },
+    painted: "Picture finished!", mazeGoal: "From the start to the finish", pathGoal: "Follow the path from ▶", tries: "Tries: {0}", noTries: "Out of tries",
+    challenge: "Challenge", legendary: "Legendary challenge", challengeGoal: "Find the hidden word", prize: "Prize: {0}", won: "{0} unlocked!",
+    worlds: ["Night forest", "Candy world", "Cotton world", "Cushion world", "Sunset beach", "Snowy village", "Mushroom forest", "Space trip"],
+    names: { Count: "How many?", Numbers: "Numbers", Duel: "Lightning duel", Emoji: "Emoji", Hidden: "Hidden word", Timed: "Against the clock", Guess: "Guess It", Symbols: "Symbols",
+      Paint: "Paint", Maze: "Maze", Paths: "Paths", PathFinder: "Pathfinder", Tangle: "Tangle", Memory: "Memory" },
     rules: {
       Count: "The word is on the board several times. Find them all: each one counts, even if it shares letters with another.",
       Numbers: "The words are made-up numbers: look for them digit by digit, like any word.",
@@ -93,6 +117,12 @@ const TEXTS = {
       Timed: "Find the words before time runs out: every second left gives more XP. If it runs out, you only get half.",
       Guess: "Find the country from its hints. Each hint you open takes XP off; with all four, you can reveal it, but it gives no XP.",
       Symbols: "The words are rows of symbols. Look closely: they are very alike.",
+      Paint: "Look for the word on the board: when you find it, its cells are painted in its colour. With the last one, the picture is finished.",
+      Maze: "Go from the start (▶) to the finish (the flag) by words: each one leaves from the start or from a letter of one you already found. The words of the right path have something in common; the others end in a dead end (✕).",
+      Paths: "Every letter belongs to a word, and the words snake: each letter next to the one before, never diagonally.",
+      PathFinder: "A single path goes through every letter, from the square with the ▶. Each word starts on the last letter of the one before and snakes, never diagonally. There is no list: you only know what they are about.",
+      Tangle: "Every letter is in some word, snaking any way. The words share letters: the little squares of a cell tell how many go through it. There is no list: you only know what they are about and how many letters each has.",
+      Memory: "The letters are face down. Tap as many cells as the words have letters and they turn over: if they are a word of the list, they stay; if not, they turn back and you use up a try. The words snake, never diagonally, and every cell is in one.",
     },
   },
   de: {
@@ -106,7 +136,12 @@ const TEXTS = {
     tip: "Zieh über die Buchstaben eines Wortes", swipe: "Wische zum nächsten", coins: "Münzen", streak: "Serie",
     record: "Neuer Rekord! Eine Serie von {0}", directions: "Neue Richtungen!", soundOn: "Ton einschalten", soundOff: "Ton ausschalten",
     says: { ready: "Mal sehen, wer gewinnt!", looking: "Ich suche…", got: "Ich hab es!", won: "So schnell!", lost: "Hab es!" },
-    names: { Count: "Wie viele?", Numbers: "Zahlen", Duel: "Blitzduell", Emoji: "Emojis", Hidden: "Verstecktes Wort", Timed: "Gegen die Uhr", Guess: "Rate mal", Symbols: "Symbole" },
+    covers: { Paint: "Male das Bild", Maze: "Erreiche das Ziel", Paths: "Jeder Buchstabe zählt", PathFinder: "Folge dem Pfad", Tangle: "Verworrene Wörter", Memory: "Deck die Wörter auf" },
+    painted: "Bild fertig!", mazeGoal: "Vom Start zum Ziel", pathGoal: "Folge dem Pfad ab ▶", tries: "Versuche: {0}", noTries: "Keine Versuche mehr",
+    challenge: "Herausforderung", legendary: "Legendäre Prüfung", challengeGoal: "Finde das versteckte Wort", prize: "Preis: {0}", won: "{0} freigeschaltet!",
+    worlds: ["Nächtlicher Wald", "Bonbonwelt", "Wattewelt", "Kissenwelt", "Strand im Abendrot", "Schneedorf", "Pilzwald", "Reise ins All"],
+    names: { Count: "Wie viele?", Numbers: "Zahlen", Duel: "Blitzduell", Emoji: "Emojis", Hidden: "Verstecktes Wort", Timed: "Gegen die Uhr", Guess: "Rate mal", Symbols: "Symbole",
+      Paint: "Malen", Maze: "Labyrinth", Paths: "Pfade", PathFinder: "Pfadfinder", Tangle: "Wirrwarr", Memory: "Gedächtnis" },
     rules: {
       Count: "Das Wort steht mehrmals im Gitter. Finde alle: Jedes zählt, auch wenn es Buchstaben mit einem anderen teilt.",
       Numbers: "Die Wörter sind erfundene Zahlen: Such sie Ziffer für Ziffer, wie jedes Wort.",
@@ -116,6 +151,12 @@ const TEXTS = {
       Timed: "Finde die Wörter, bevor die Zeit abläuft: Jede übrige Sekunde gibt mehr EP. Läuft sie ab, bekommst du nur die Hälfte.",
       Guess: "Finde das Land anhand seiner Hinweise. Jeder kostet EP; mit allen vier kannst du es aufdecken, aber das gibt keine EP.",
       Symbols: "Die Wörter sind Reihen von Symbolen. Schau genau hin: Sie sehen sich sehr ähnlich.",
+      Paint: "Suche das Wort auf dem Spielfeld: Wenn du es findest, werden seine Felder in seiner Farbe bemalt. Mit dem letzten ist das Bild fertig.",
+      Maze: "Geh vom Start (▶) zum Ziel (der Fahne) über Wörter: Jedes beginnt am Start oder an einem Buchstaben eines Worts, das du schon gefunden hast. Die Wörter des richtigen Wegs haben etwas gemeinsam; die anderen enden in einer Sackgasse (✕).",
+      Paths: "Jeder Buchstabe gehört zu einem Wort, und die Wörter schlängeln sich: jeder Buchstabe neben dem vorigen, nie diagonal.",
+      PathFinder: "Ein einziger Pfad führt durch alle Buchstaben, ab dem Feld mit dem ▶. Jedes Wort beginnt mit dem letzten Buchstaben des vorigen und schlängelt sich, nie diagonal. Es gibt keine Liste: Du weißt nur, worum es geht.",
+      Tangle: "Jeder Buchstabe gehört zu einem Wort, das sich in jede Richtung schlängelt. Die Wörter teilen sich Buchstaben: Die Kästchen eines Feldes sagen, wie viele hindurchgehen. Es gibt keine Liste: Du weißt nur, worum es geht und wie viele Buchstaben jedes hat.",
+      Memory: "Die Buchstaben liegen verdeckt. Tippe so viele Felder an, wie die Wörter Buchstaben haben, und sie werden aufgedeckt: Sind sie ein Wort der Liste, bleiben sie offen; sonst werden sie wieder verdeckt und du verlierst einen Versuch. Die Wörter schlängeln sich, nie diagonal, und jedes Feld gehört zu einem.",
     },
   },
 };
@@ -123,7 +164,7 @@ const TEXTS = {
 const $ = (id) => document.getElementById(id);
 const scenery = new Scenery($("scenery"));
 const stage = $("stage");
-const banks = {};
+const banks = {}, groups = {};
 let saved, progress, content, language, texts;
 let emojiAtlas = null, emojiAtlasLoading = null;
 // The page on screen, and the one after it made ahead.
@@ -217,21 +258,38 @@ class Page {
     // Where each target was found (a word may be there twice by chance).
     this.places = new Map(entry.found.map((i) => [i, this.card.targets[i].cells]));
     this.phase = entry.outcome ? "over" : "waiting";
+    this.now = 0;
+    // When it was solved here; before any time, if it came solved.
+    this.solvedAt = -Infinity;
+    // The letters of a wrong try face up, and for how long yet.
+    this.peeking = null;
     this.build();
   }
 
   get isDuel() { return this.card.kind === Kind.Duel; }
   get isTimed() { return this.card.kind === Kind.Timed; }
   get isGuess() { return this.card.kind === Kind.Guess; }
-  get isHidden() { return this.card.kind === Kind.Hidden; }
+  get isChallenge() { return !!this.card.spec.challenge; }
+  get isHidden() { return this.card.kind === Kind.Hidden && !this.isChallenge; }
+  get isPaint() { return this.card.kind === Kind.Paint; }
+  get isMaze() { return this.card.kind === Kind.Maze; }
+  get isChain() { return this.card.kind === Kind.PathFinder; }
+  get isTangle() { return this.card.kind === Kind.Tangle; }
+  get isMemory() { return this.card.kind === Kind.Memory; }
+  get isSolved() { return this.entry.outcome === Outcome.Solved; }
+  /** The first target not found: a picture's word whose turn it is, a chain's next one; -1 with all found. */
+  get turn() { return this.card.targets.findIndex((_, i) => !this.entry.found.includes(i)); }
+  get triesLeft() { return Math.max(0, this.card.triesAllowed - (this.entry.misses ?? 0)); }
+  /** Every target found; in a maze, the end reached. */
+  get isComplete() { return this.isMaze ? this.entry.found.includes(this.card.maze.path.at(-1)) : this.entry.found.length === this.card.targets.length; }
 
   build() {
     const { card } = this;
     this.canvas = el("canvas", { "aria-hidden": "true" });
     this.board = el("div.board", {}, this.canvas);
     this.count = el("span.count");
-    this.help = this.isDuel ? null : el("button.help", { type: "button", onclick: () => this.buyHelp() }, el("b", {}, "?"), el("span", {}, texts.help), el("span.coin"), el("span", {}, String(feed.HELP_PRICE)));
-    this.infoButton = texts.rules[card.kind] ? el("button.info-button", { type: "button", "aria-label": texts.names[card.kind], onclick: () => this.showInfo() }, "i") : null;
+    this.help = this.isDuel || this.isChallenge ? null : el("button.help", { type: "button", onclick: () => this.buyHelp() }, el("b", {}, "?"), el("span", {}, texts.help), el("span.coin"), el("span", {}, String(feed.HELP_PRICE)));
+    this.infoButton = texts.rules[card.kind] && !this.isChallenge ? el("button.info-button", { type: "button", "aria-label": texts.names[card.kind], onclick: () => this.showInfo() }, "i") : null;
     this.skip = el("button.skip", { type: "button", title: texts.skip, "aria-label": texts.skip, onclick: () => go(1) });
     this.skip.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l7-7 7 7M3 17l7-7 7 7"/></svg>';
     this.onward = el("button.onward", { type: "button", onclick: () => go(1) });
@@ -239,15 +297,21 @@ class Page {
     this.onward.append(el("span", {}, matchMedia("(pointer: coarse)").matches ? texts.swipe : texts.next));
     this.tip = el("p.tip");
     this.reveal = this.isGuess ? el("button.reveal", { type: "button", title: texts.revealNote, onclick: () => this.giveUp() }, texts.reveal) : null;
-    this.root = el("section.page", {}, this.infoArea = el("div.info", {}, ...this.info()), this.board,
+    if (this.isTangle) this.shares = tangleShares(card.targets);
+    this.root = el(this.isChallenge ? "section.page.challenge" : "section.page", {}, this.infoArea = el("div.info", {}, ...this.info()), this.board,
       this.under = el("div.under", {}, this.count, this.infoButton), el("div.foot", {}, this.tip, this.help, this.reveal, this.skip, this.onward));
     this.view = new BoardView({
       canvas: this.canvas, minimap: null, grid: card.grid, kind: card.alphabet.kind, letterHeight: LETTER_HEIGHT, cellsAcross: card.grid.width, startWidth: 400,
       colors: COLORS, selectionColor: SELECTION, emojiAtlas, emojiColumns: content.emoji.columns, fixed: true, raised: true, onTap: (cell) => this.tap(cell),
-      underLetters: (ctx, origin, z) => this.drawKitten(ctx, origin, z, false), overLetters: (ctx, origin, z) => this.drawKitten(ctx, origin, z, true),
+      underMarks: (...at) => this.drawUnderMarks(...at), underLetters: (...at) => this.drawUnder(...at), overLetters: (...at) => this.drawOver(...at),
+      hidesMark: this.isMaze ? (cell) => this.circles.some(([circle]) => sameCell(circle, cell)) : null,
+      letterShown: this.isPaint || this.isMemory ? (row, col) => this.letterShown({ row, col }) : null,
     });
+    if (this.isChallenge) this.board.append(el("div.frame"));
     if (card.kind === Kind.Emoji) loadEmojiAtlas(this.view);
-    for (const i of this.entry.found) this.view.animator.found(card.targets[i].cells, this.colorOf(i), true);
+    // A picture's cells of no word are painted from the start.
+    if (this.isPaint) for (const cell of card.paint.prepainted) this.view.animator.found([cell], this.pictureColor(cell), true);
+    for (const i of this.entry.found) this.show(i, card.targets[i].cells, true);
     if (card.kind === Kind.Symbols) document.fonts.load('20px "Noto Sans Symbols 2"', card.alphabet.characters).then(() => (this.view.dirty = true)).catch(() => {});
     if (this.entry.outcome) this.showMissing();
     // A board against a clock is not seen until it starts.
@@ -276,6 +340,27 @@ class Page {
       this.hints = card.hints.map((_, i) => el("button.hint", { type: "button", onclick: () => this.showHint(i) }));
       return [el("div.hints", {}, ...this.hints)];
     }
+    const chip = (text) => el("span.chip", {}, text), name = (id) => content.bank.get(id)?.name ?? id;
+    if (this.isChallenge) {
+      this.clue = el("span.prize-chip", {}, card.hints[0]);
+      return [el("h2.legend", {}, texts.challenge.toUpperCase()), this.clue];
+    }
+    if (this.isPaint) {
+      this.label = el("p.label");
+      this.swatch = el("i.swatch");
+      this.fitted = [el("span.chip", {}, this.swatch, this.word = el("span"))];
+    } else if (this.isMaze) {
+      this.label = el("p.label", {}, texts.mazeGoal);
+      this.fitted = [chip(name(card.maze.group.category))];
+    } else if (this.isChain) {
+      this.label = el("p.label", {}, texts.pathGoal);
+      this.fitted = card.categories.map((id) => chip(name(id)));
+    } else if (this.isTangle) {
+      this.label = el("h2", {}, name(card.topic));
+      this.slots = card.targets.map(() => el("span"));
+      this.chips = card.targets.map(({ cells }, i) => el("span.chip.slots", {}, el("b", {}, String(cells.length)), this.slots[i]));
+    }
+    if (this.label) return [this.label, this.chipRow = el("div.chips", {}, ...(this.chips ?? this.fitted))];
     if (this.isHidden) {
       this.letters = [...word.letters].map(() => el("span.letter"));
       this.hint = el("button.more", { type: "button", onclick: () => this.showHint(this.entry.shown) });
@@ -290,11 +375,11 @@ class Page {
 
   /** The chips as big as they fit, in rows, in their room (LayChips in the game). */
   fitChips() {
-    if (!this.chipRow || !this.root.isConnected) return;
+    if (!this.chipRow || !this.root?.isConnected) return;
     const unit = parseFloat(getComputedStyle(this.count).lineHeight) / 40, wide = innerWidth >= innerHeight;
     const across = (this.isDuel ? this.infoArea.clientWidth - 116 * unit : this.chipRow.clientWidth) - 1;
-    const high = wide ? this.infoArea.clientHeight - 24 * unit : CHIP.rows * unit;
-    const now = this.fit ?? 1, sizes = this.chips.map((chip) => chip.getBoundingClientRect().width / now);
+    const high = (wide ? this.infoArea.clientHeight - 24 * unit : CHIP.rows * unit) - (wide && this.label ? 40 * unit : 0);
+    const now = this.fit ?? 1, sizes = (this.chips ?? this.fitted).map((chip) => chip.getBoundingClientRect().width / now);
     if (!across || !sizes[0]) return;
     let fit = 1;
     for (; fit > CHIP.least; fit -= 0.03) {
@@ -318,7 +403,23 @@ class Page {
   /** The colour a target found has under the board and in its chip: by the order they were found in. */
   finalColor(i) { return FINAL_COLORS[Math.max(0, this.entry.found.indexOf(i)) % FINAL_COLORS.length]; }
 
-  colorOf(i) { return hexColor(PALETTE[(i + (this.card.spec.seed % PALETTE.length)) % PALETTE.length]); }
+  /** The colour of the picture on a cell. */
+  pictureColor({ row, col }) {
+    const { picture } = this.card.paint;
+    return picture.colors[picture.cells[row * picture.width + col]];
+  }
+
+  /** The colour a target found takes: a picture's word, its own; a maze's, by the order they were found in (not to tell the path's). */
+  colorOf(i) {
+    if (this.isPaint) return this.pictureColor(this.card.targets[i].cells[0]);
+    if (this.isMaze) {
+      const order = this.entry.found.indexOf(i);
+      return hexColor(PALETTE[(order < 0 ? this.entry.found.length : order) % PALETTE.length]);
+    }
+    return this.paletteColor(i);
+  }
+
+  paletteColor(i) { return hexColor(PALETTE[(i + (this.card.spec.seed % PALETTE.length)) % PALETTE.length]); }
 
   // -- What changes --
 
@@ -327,6 +428,18 @@ class Page {
     this.renderCount();
     if (this.hints) this.renderGuess();
     if (this.letters) this.renderHidden();
+    if (this.isPaint) this.renderPaint();
+    if (this.isMaze && (entry.helps > 0 || this.isComplete)) {
+      this.fitted[0].textContent = card.maze.group.name;
+      this.fitted[0].classList.add("link");
+    }
+    this.slots?.forEach((slot, i) => {
+      const { word } = card.targets[i], shown = feed.tangleShown(entry.helped, i), known = entry.found.includes(i) || entry.outcome;
+      slot.textContent = known ? word.text : [...word.letters].map((letter, at) => (shown.includes(at) ? letter : "_")).join("\u2009");
+    });
+    if (this.isChallenge && this.isSolved) this.clue.textContent = card.targets[0].word.text.toUpperCase();
+    this.linkWords();
+    if (this.label) this.fitChips();
     const paint = (element, color) => {
       element.style.setProperty("--color", css(color));
       element.style.setProperty("--ink", css(letterOn(color)));
@@ -345,7 +458,7 @@ class Page {
     if (this.infoButton) this.infoButton.hidden = !!entry.outcome;
     if (this.help) {
       this.help.hidden = !!entry.outcome;
-      this.help.disabled = progress.coins < feed.HELP_PRICE || feed.helpTarget(card, entry.found, entry.helped) === null;
+      this.help.disabled = progress.coins < feed.HELP_PRICE || feed.helpTarget(card, entry) === null;
     }
     this.tip.textContent = entry.outcome || seen("found") ? "" : texts.tip;
     if (this.says) {
@@ -365,8 +478,20 @@ class Page {
     const { card, entry } = this;
     let text = `${entry.found.length}/${card.targets.length}`, color = null;
     if (entry.found.length > 0 && card.targets.length > 1) color = FINAL_COLORS[(entry.found.length - 1) % FINAL_COLORS.length];
-    if (entry.outcome) [text, color] = [`+${tr(texts.xp, entry.xp)}`, hexColor(0x2f9563)];
-    else if (this.isDuel || this.isGuess || this.isHidden) text = tr(texts.worth, tr(texts.xp, this.worth(entry.shown)));
+    if (this.isChallenge) {
+      const world = texts.worlds[feed.worldOf(card.spec.challenge)];
+      this.count.classList.add(this.isSolved ? "won" : "prize");
+      this.count.textContent = tr(this.isSolved ? texts.won : texts.prize, world);
+      return;
+    }
+    if (this.isMemory && !entry.outcome) {
+      this.count.classList.add("long");
+      text += ` · ${tr(texts.tries, this.triesLeft)}`;
+      if (this.triesLeft <= FEW_TRIES) color = hexColor(0xe5484d);
+    }
+    if (entry.outcome === Outcome.OutOfTries) [text, color] = [`${texts.noTries} · +${tr(texts.xp, entry.xp)}`, hexColor(0xe5484d)];
+    else if (entry.outcome) [text, color] = [`+${tr(texts.xp, entry.xp)}`, hexColor(0x2f9563)];
+    else if (this.isDuel || this.isGuess || this.isHidden || this.isMaze) text = tr(texts.worth, tr(texts.xp, this.worth(entry.shown)));
     else if (this.isTimed) {
       const left = Math.max(0, Math.ceil(card.timeLimit - this.seconds)), hurry = left <= HURRY_SECONDS;
       text += ` · ${tr(texts.seconds, left)}`;
@@ -398,6 +523,22 @@ class Page {
     this.reveal.hidden = !!entry.outcome || entry.shown < GUESS_HINTS;
   }
 
+  /** The picture's word whose turn it is, with its colour; finished, its name. */
+  renderPaint() {
+    const { turn, card } = this;
+    this.label.textContent = turn < 0 ? texts.painted : texts.covers.Paint;
+    this.swatch.hidden = turn < 0;
+    this.word.textContent = turn < 0 ? card.paint.picture.names[language] : card.targets[turn].word.text;
+    if (turn >= 0) this.swatch.style.background = css(this.colorOf(turn));
+  }
+
+  /** The squares of each word found joined, where squares side by side would not tell where a word ends. */
+  linkWords() {
+    if (!(this.isChain || this.isMemory || this.card.kind === Kind.Paths)) return;
+    const known = this.entry.outcome ? this.card.targets.map((_, i) => i) : this.entry.found;
+    this.view.links = known.flatMap((i) => this.card.targets[i].cells.slice(1).map((cell, at) => [this.card.targets[i].cells[at], cell]));
+  }
+
   /** A hidden word's letters: the ones its hints show, or all of them once it is over. */
   renderHidden() {
     const { card, entry } = this;
@@ -427,12 +568,13 @@ class Page {
 
   /** What was not found, in its own colour (the kitten's in a duel). */
   showMissing() {
-    for (const i of this.pending()) this.view.animator.found(this.card.targets[i].cells, this.entry.outcome === Outcome.Lost ? KITTEN_COLOR : MISSING_COLOR, true);
+    if (this.isSolved) return;
+    for (const i of this.pending()) this.view.animator.found(this.card.targets[i].cells, this.isPaint ? this.colorOf(i) : this.entry.outcome === Outcome.Lost ? KITTEN_COLOR : MISSING_COLOR, true);
   }
 
-  marks() {
+  showSelection() {
     const mark = (color) => (cell) => ({ cell, color, reveal: 1, scale: 1, white: 1 });
-    const marks = this.dragged.map(mark(SELECTION));
+    const marks = this.isMemory ? [] : this.dragged.map(mark(SELECTION));
     const kitten = this.phase === "playing" ? this.kitten : null;
     if (kitten) {
       marks.push(...kitten.selected.map(mark(KITTEN_COLOR)));
@@ -460,7 +602,7 @@ class Page {
   enter() {
     if (this.phase === "over") return;
     const id = `kind-${this.card.kind}`;
-    if (texts.rules[this.card.kind] && !seen(id)) this.explain(id);
+    if (texts.rules[this.card.kind] && !this.isChallenge && !seen(id)) this.explain(id);
     else this.start();
   }
 
@@ -496,8 +638,12 @@ class Page {
       this.coverClocked();
     } else if (this.fresh) {
       this.phase = "intro";
-      this.clock = INTRO_HOLD + INTRO_SHRINK;
+      this.clock = (this.isChallenge ? CHALLENGE_HOLD : INTRO_HOLD) + INTRO_SHRINK;
       if (!this.cover) this.coverIntro();
+      if (this.isChallenge) {
+        confetti(marks.CHALLENGE_COLORS);
+        play("complete", -0.25);
+      }
     } else {
       this.hideCover();
       this.phase = "playing";
@@ -508,7 +654,15 @@ class Page {
   /** The board covered in the kind's colour: what to do and the directions that count. */
   coverIntro() {
     const { card } = this, { kind, targets } = card, color = kindColor(kind);
-    const title = kind === Kind.Count ? tr(texts.count, targets.length).toUpperCase() : this.isGuess ? texts.guess : this.isHidden ? texts.hidden : texts.find;
+    if (this.isChallenge) {
+      const ways = directionTiles(card.shapes);
+      this.showCover("div.cover.legendary", el("p.stars", { "aria-hidden": "true" }, ...[..."★★★★★"].map((star) => el("span", {}, star))),
+        el("h3", {}, texts.legendary.toUpperCase()), el("p", {}, texts.challengeGoal), el("span.prize-chip", {}, card.hints[0]),
+        el("div.ways", { style: { "--way": `calc(var(--side) * ${ways.length > 5 ? 0.075 : 0.095})` } }, ...ways),
+        el("p.prize", {}, tr(texts.prize, texts.worlds[feed.worldOf(card.spec.challenge)])));
+      return;
+    }
+    const title = kind === Kind.Count ? tr(texts.count, targets.length).toUpperCase() : this.isGuess ? texts.guess : this.isHidden ? texts.hidden : texts.covers[kind] ?? texts.find;
     const word = kind === Kind.Count ? el("span.word", {}, [...targets[0].word.text].join(" ")) : this.isHidden ? el("span.word.small", {}, card.hints[0]) : null;
     const ways = directionTiles(card.shapes);
     this.showCover("div.cover", el("h3", {}, title), word, el("div.ways", { style: { "--way": `calc(var(--side) * ${ways.length > 5 ? 0.105 : 0.135})` } }, ...ways));
@@ -527,6 +681,7 @@ class Page {
   leave() {
     if (this.phase === "over") return;
     this.entry.seconds = this.seconds;
+    this.peeking = null;
     this.clearSelection();
     this.news?.remove();
     this.news = null;
@@ -563,7 +718,8 @@ class Page {
       pointer = null;
       const cells = this.dragged;
       this.dragged = [];
-      this.marks();
+      if (this.isMemory) return;
+      this.showSelection();
       if (!released || this.phase !== "playing" || cells.length === 0) return;
       if (cells.length === 1) this.tap(cells[0]);
       else if (!this.tryLine(cells) && snakes) this.tryLine(this.line(from, last));
@@ -584,8 +740,22 @@ class Page {
       last = at;
       if (cells.length === this.dragged.length && sameCell(cells[cells.length - 1], this.dragged[cells.length - 1])) return;
       this.dragged = cells;
+      // Face down, the letters gone over are tapped.
+      if (this.isMemory) {
+        for (const cell of cells) {
+          if (this.isFoundCell(cell) || this.tapped.some((c) => sameCell(c, cell))) continue;
+          this.tap(cell);
+          // A word found or a try spent: the drag is over.
+          if (this.tapped.length === 0 || this.peeking) {
+            pointer = null;
+            this.dragged = [];
+            break;
+          }
+        }
+        return;
+      }
       play("tick", -0.4 + 0.06 * cells.length);
-      this.marks();
+      this.showSelection();
     });
     this.canvas.addEventListener("pointerup", (e) => end(e, true));
     this.canvas.addEventListener("pointercancel", (e) => end(e, false));
@@ -622,12 +792,59 @@ class Page {
 
   pending() { return this.card.targets.map((_, i) => i).filter((i) => !this.entry.found.includes(i)); }
 
+  /** The targets that can be found now: in a maze, the ones leaving from the start or a word found; in a chain, the next one. */
+  reachable() {
+    if (this.isChain) return this.turn < 0 ? [] : [this.turn];
+    if (!this.isMaze) return this.pending();
+    return this.pending().filter((i) => this.card.targets[i].from < 0 || this.entry.found.includes(this.card.targets[i].from));
+  }
+
+  isFoundCell(cell) { return this.entry.found.some((i) => this.card.targets[i].cells.some((c) => sameCell(c, cell))); }
+
+  /** Of some cells of a picture, the ones of the colour whose turn it is, not painted yet. */
+  openCells(cells) {
+    const { picture, prepainted } = this.card.paint, { color } = this.card.targets[this.turn];
+    return cells.filter((cell) => picture.cells[cell.row * picture.width + cell.col] === color && !this.isFoundCell(cell) && !prepainted.some((c) => sameCell(c, cell)));
+  }
+
+  /** The most letters selected at once, one more dropping the first: as the longest word (or the board's side, where that would tell too much). */
+  get mostSelected() {
+    const longest = Math.max(...this.card.targets.map(({ cells }) => cells.length));
+    return this.isDuel || this.isMemory || this.isChallenge ? Math.max(longest, this.card.grid.width) : longest;
+  }
+
+  /** The target the letters tapped are, in any order: { target, cells }, or null. */
+  matchTapped() {
+    const { tapped, turn } = this, { grid, targets, shapes, kind } = this.card;
+    const all = (cells) => cells.every((cell) => tapped.some((c) => sameCell(c, cell)));
+    if (this.isPaint) {
+      const match = turn >= 0 && core.matchSelection(grid, this.openCells(tapped), [targets[turn].word], shapes);
+      return match ? { target: turn, cells: match.cells } : null;
+    }
+    // A maze's longest word, if two are.
+    const exact = this.reachable().filter((i) => all(targets[i].cells.slice(this.isChain ? 1 : 0)));
+    if (exact.length) {
+      const target = this.isMaze ? exact.reduce((best, i) => (targets[i].cells.length > targets[best].cells.length ? i : best)) : exact[0];
+      return { target, cells: targets[target].cells };
+    }
+    if (kind === Kind.Count || this.isMaze || this.isChain || this.isMemory) return null;
+    const pending = this.pending(), match = core.matchSelection(grid, tapped, pending.map((i) => targets[i].word), shapes);
+    return match && { target: pending.find((i) => targets[i].word === match.word), cells: match.cells };
+  }
+
   /** Whether the cells dragged over are a word to find (then it is found). */
   tryLine(cells) {
     // On a count card every place is a target of its own; elsewhere, the word may also be somewhere else by chance.
-    const ends = [cells[0], cells[cells.length - 1]];
-    const exact = this.pending().find((i) => {
-      const target = this.card.targets[i].cells;
+    const ends = [cells[0], cells[cells.length - 1]], { turn } = this;
+    if (this.isPaint) {
+      const match = turn >= 0 && this.openCells(cells).length === cells.length && core.validatePath(this.card.grid, cells, [this.card.targets[turn].word], this.card.shapes);
+      if (match) this.found(turn, match.cells);
+      return !!match;
+    }
+    const exact = this.reachable().find((i) => {
+      let target = this.card.targets[i].cells;
+      // A chain's word starts on a letter found already, which may be left out.
+      if (this.isChain && cells.length === target.length - 1) target = target.slice(1);
       const [first, last] = [target[0], target[target.length - 1]];
       return target.length === cells.length && target.every((cell) => cells.some((c) => sameCell(c, cell)))
         && ((sameCell(first, ends[0]) && sameCell(last, ends[1])) || (sameCell(first, ends[1]) && sameCell(last, ends[0])));
@@ -636,7 +853,7 @@ class Page {
       this.found(exact, this.card.targets[exact].cells);
       return true;
     }
-    if (this.card.kind === Kind.Count) return false;
+    if (this.card.kind === Kind.Count || this.isMaze || this.isChain) return false;
     const pending = this.pending();
     const match = core.validatePath(this.card.grid, cells, pending.map((i) => this.card.targets[i].word), this.card.shapes);
     if (match) this.found(pending.find((i) => this.card.targets[i].word === match.word), match.cells);
@@ -644,7 +861,7 @@ class Page {
   }
 
   tap(cell) {
-    if (this.phase !== "playing") return;
+    if (this.phase !== "playing" || this.peeking || (this.isMemory && this.isFoundCell(cell))) return;
     const at = this.tapped.findIndex((c) => sameCell(c, cell));
     if (at >= 0) this.tapped.splice(at, 1);
     else this.tapped.push(cell);
@@ -652,35 +869,66 @@ class Page {
     this.view.dirty = true;
     play("tick", at < 0 ? -0.4 + 0.06 * this.tapped.length : -0.7);
     if (at >= 0) return;
-    const pending = this.pending();
-    const exact = pending.find((i) => this.card.targets[i].cells.every((c) => this.tapped.some((t) => sameCell(t, c))));
-    if (exact !== undefined) return this.found(exact, this.card.targets[exact].cells);
-    if (this.card.kind === Kind.Count) return;
-    const match = core.matchSelection(this.card.grid, this.tapped, pending.map((i) => this.card.targets[i].word), this.card.shapes);
-    if (match) this.found(pending.find((i) => this.card.targets[i].word === match.word), match.cells);
+    if (this.tapped.length > this.mostSelected) this.view.animator.setSelected(this.tapped.shift(), false);
+    const match = this.matchTapped();
+    if (match) this.found(match.target, match.cells);
+    else if (this.isMemory && this.tapped.length === this.card.targets[0].cells.length) this.miss();
+  }
+
+  /** As many letters face down turned over as a word has, and they are none: they show for a moment, and a try less. */
+  miss() {
+    this.entry.misses = (this.entry.misses ?? 0) + 1;
+    this.peeking = this.tapped.slice();
+    this.peekLeft = PEEK_SECONDS;
+    if (this.triesLeft <= FEW_TRIES) play("tick", 0.3);
+    this.render();
+    save();
   }
 
   clearSelection() {
     for (const cell of this.tapped) this.view.animator.setSelected(cell, false);
     this.tapped = [];
     this.dragged = [];
-    this.marks();
+    this.showSelection();
   }
 
   found(i, cells) {
     this.clearSelection();
-    this.entry.found.push(i);
+    progress.markFound(i);
     this.places.set(i, cells);
-    this.view.animator.found(cells, this.colorOf(i));
+    if (this.isComplete) this.solvedAt = this.now;
+    this.show(i, cells);
     this.fly(i, cells);
     markSeen("found");
     vibrate(20);
-    if (this.entry.found.length === this.card.targets.length) this.finish(Outcome.Solved);
+    if (this.isComplete) this.finish(Outcome.Solved);
     else {
       play("found");
       this.render();
       save();
     }
+  }
+
+  /** A target found, in its colour; a maze's, but the letter it leaves from if another word has it, and with its dead ends in grey. */
+  show(i, cells, instant = false) {
+    const { animator } = this.view, { targets } = this.card, { found } = this.entry;
+    if (!this.isMaze) return animator.found(cells, this.colorOf(i), instant);
+    const shared = found.some((other) => other !== i && targets[other].cells.some((cell) => sameCell(cell, cells[0])));
+    animator.found(shared ? cells.slice(1) : cells, this.colorOf(i), instant);
+    if (this.isDeadEnd(i)) animator.found([cells[cells.length - 1]], MISSING_COLOR, instant);
+    if (!this.isComplete) return;
+    // The end reached: the wrong turns turn grey, but where they cross the path.
+    const path = this.card.maze.path.flatMap((word) => targets[word].cells);
+    for (const other of found) {
+      const wrong = targets[other].onPath ? [] : targets[other].cells.filter((cell) => !path.some((c) => sameCell(c, cell)));
+      if (wrong.length) animator.found(wrong, MISSING_COLOR, instant);
+    }
+  }
+
+  /** Whether nothing goes on from the last letter of a maze's word, and it is not the end. */
+  isDeadEnd(i) {
+    const { words, end } = this.card.maze, last = words[i].cells[words[i].cells.length - 1];
+    return !sameCell(last, end) && !words.some(({ from, cells }) => from === i && sameCell(cells[0], last));
   }
 
   /** The word found comes off the board letter by letter and lands in a row under it; then it goes, and the count comes back. */
@@ -721,7 +969,7 @@ class Page {
   }
 
   buyHelp() {
-    const target = feed.helpTarget(this.card, this.entry.found, this.entry.helped);
+    const target = feed.helpTarget(this.card, this.entry);
     if (this.phase !== "playing" || target === null || !progress.buyHelp(target)) return;
     play("hint");
     renderBars();
@@ -743,6 +991,12 @@ class Page {
     renderBars();
     save();
     const solved = outcome === Outcome.Solved;
+    if (reward.world) {
+      confetti(marks.CHALLENGE_COLORS);
+      play("complete", 0.3);
+      vibrate([40, 60, 40]);
+      return prepare();
+    }
     if (reward.xp > 0) pop(el(`div.xp-pop${solved ? "" : ".lost"}`, {}, `+${tr(texts.xp, reward.xp)}`), 1500);
     if (reward.levels > 0) {
       play("complete");
@@ -785,6 +1039,11 @@ class Page {
       }
     } else if (this.phase === "playing") {
       this.seconds += seconds;
+      if (this.peeking && (this.peekLeft -= seconds) <= 0) {
+        this.peeking = null;
+        this.clearSelection();
+      }
+      if (this.isMemory && this.triesLeft === 0 && !this.peeking) return this.finish(Outcome.OutOfTries);
       if (this.isTimed) {
         if (this.seconds >= this.card.timeLimit) return this.finish(Outcome.TimedOut);
         this.renderCount();
@@ -794,7 +1053,7 @@ class Page {
         this.kitten.advance(seconds);
         if (this.kitten.found) this.finish(Outcome.Lost);
         else {
-          this.marks();
+          this.showSelection();
           if (this.kitten.isSelecting !== wasSelecting) this.render();
         }
       }
@@ -804,19 +1063,60 @@ class Page {
 
   /** The first letter of the last word helped with beats until it is found. */
   pulse() {
-    const helped = [...this.entry.helped].reverse().find((i) => !this.entry.found.includes(i));
+    const helped = this.isTangle ? undefined : [...this.entry.helped].reverse().find((i) => !this.entry.found.includes(i));
     if (helped === undefined) {
       if (this.view.highlight) this.view.dirty = true;
       this.view.highlight = null;
       return;
     }
     const beat = 0.5 + 0.5 * Math.sin(this.seconds * 6);
-    this.view.highlight = { cell: this.card.targets[helped].cells[0], color: `rgba(245,176,30,${HELP_FADE + 0.3 * beat})`, width: 0.85 + 0.35 * beat };
+    // Where words may leave from the same letter, the way it goes too.
+    this.view.highlight = { cells: this.card.targets[helped].cells.slice(0, this.isMaze || this.isChain ? 2 : 1), color: `rgba(245,176,30,${HELP_FADE + 0.3 * beat})`, width: 0.85 + 0.35 * beat };
   }
 
   draw(seconds) {
+    this.now += seconds;
+    // What beats on the board, or is still coming in.
+    if (((this.isMaze || this.isChain) && !this.entry.outcome) || this.now - this.solvedAt < 4) this.view.dirty = true;
     this.view.update(seconds);
     this.view.draw();
+  }
+
+  /** How much a letter shows: not the ones face down, nor the ones painted. */
+  letterShown(cell) {
+    if (this.isMemory) return this.isCovered(cell) ? 0 : 1;
+    return this.view.animator.look(cell).found ? 0 : 1;
+  }
+
+  isCovered(cell) { return !this.entry.outcome && !this.isFoundCell(cell) && !this.peeking?.some((c) => sameCell(c, cell)); }
+
+  /** A maze's round cells, with their colours. */
+  get circles() { return marks.mazeCircles(this.card.maze, this.entry.found); }
+
+  drawUnderMarks(ctx, origin, z) {
+    if (!this.isMemory) return;
+    const { width, height } = this.card.grid;
+    marks.drawCovered(ctx, Array.from({ length: width * height }, (_, i) => ({ row: Math.floor(i / width), col: i % width })).filter((cell) => this.isCovered(cell)), origin, z);
+  }
+
+  drawUnder(ctx, origin, z) {
+    if (this.isDuel) this.drawKitten(ctx, origin, z, false);
+    if (!this.isMaze) return;
+    const { maze } = this.card, selected = [...this.tapped, ...this.dragged];
+    marks.drawMazeCircles(ctx, this.circles, (cell) => selected.some((c) => sameCell(c, cell)), origin, z);
+    if (this.isComplete) marks.drawMazePath(ctx, maze, Math.min(200, Math.floor((this.now - this.solvedAt) / PATH_LIGHT_STEP) + 1), origin, z);
+  }
+
+  drawOver(ctx, origin, z) {
+    if (this.isDuel) this.drawKitten(ctx, origin, z, true);
+    if (this.isMaze) marks.drawMazeMarks(ctx, this.card.maze, this.entry.found, (i) => this.isDeadEnd(i), origin, z, this.now);
+    if (this.isChain && this.turn >= 0) marks.chainStart(ctx, this.card.targets[this.turn].cells[0], origin, z, this.now);
+    if (this.isTangle) marks.drawShares(ctx, this.shares, this.entry.found, origin, z);
+    if (this.isMemory && !this.peeking) marks.drawCountdown(ctx, this.tapped, this.card.targets[0].cells.length, SELECTION, origin, z);
+    if (this.isPaint && this.isComplete) {
+      const alpha = Math.min(1, Math.max(0, (this.now - this.solvedAt - PAINT_SETTLE) / PICTURE_FADE));
+      if (alpha > 0) marks.drawPicture(ctx, this.card.paint.picture, alpha, origin, z);
+    }
   }
 
   /** The kitten on the board: a band under the letters that fit, its trail and its paw over them. */
@@ -866,6 +1166,70 @@ class Page {
     ctx.fill();
     ctx.restore();
   }
+}
+
+/** A page whose board is still being made (see makeAhead): it turns into the card's page once it is. */
+class WaitingPage {
+  constructor(entry) {
+    this.entry = entry;
+    this.card = { spec: entry.spec, shapes: 0 };
+    this.seconds = entry.seconds;
+    this.phase = "waiting";
+    this.root = el("section.page.making", {}, el("div.spinner"));
+    makeAhead(entry.spec).then(() => { if (page === this && !moving) this.turn(); });
+  }
+
+  get isReady() { return feed.isCardMade(this.entry.spec, language); }
+  enter() { if (this.isReady) this.turn(); }
+
+  turn() {
+    this.root.remove();
+    page = new Page(this.entry);
+    place(page, 0);
+    arrive();
+  }
+
+  layout() {}
+  render() {}
+  leave() {}
+  update() {}
+  draw() {}
+}
+
+/** The page of a card; one that takes a moment to make, waiting while it is not made. */
+const pageOf = (entry) => (feed.SLOW_KINDS.includes(entry.spec.kind) && !feed.isCardMade(entry.spec, language) ? new WaitingPage(entry) : new Page(entry));
+
+// The worker that makes the boards that take a moment, and the ones asked for: by its spec and language, who waits for it.
+let maker = null;
+const making = new Map();
+
+/** Makes a card's board out of the way (or here, where there are no module workers); it is kept for makeCard (feed.js). */
+function makeAhead(spec) {
+  const asked = { language, spec }, key = JSON.stringify(asked), { bank } = content;
+  if (making.has(key)) return making.get(key).promise;
+  const job = { asked, here: () => { feed.makeCard(spec, { ...content, bank, groups: groups[asked.language] }); job.done(); } };
+  job.promise = new Promise((resolve) => { job.done = () => { making.delete(key); resolve(); }; });
+  making.set(key, job);
+  try {
+    if (!maker) {
+      maker = new Worker(new URL("maker.js", import.meta.url), { type: "module" });
+      maker.onmessage = ({ data }) => {
+        const waiting = making.get(JSON.stringify({ language: data.language, spec: data.spec }));
+        if (!data.card) return waiting?.here();
+        feed.keepCard(data.spec, data.language, data.card);
+        waiting?.done();
+      };
+      // None here: every board on the page itself.
+      maker.onerror = () => {
+        maker = { postMessage: (data) => setTimeout(() => making.get(JSON.stringify(data))?.here(), 50) };
+        for (const waiting of making.values()) maker.postMessage(waiting.asked);
+      };
+    }
+    maker.postMessage(asked);
+  } catch (e) {
+    setTimeout(job.here, 50);
+  }
+  return job.promise;
 }
 
 // ---- The bars, and what pops up ----
@@ -918,8 +1282,7 @@ function pop(element, time) {
 
 const toast = (...children) => pop(el("div.toast", {}, ...children), 3000);
 
-function confetti() {
-  const colors = ["#f5c542", "#ffd966", "#fff176", "#b38bfa", "#fc5185"];
+function confetti(colors = ["#f5c542", "#ffd966", "#fff176", "#b38bfa", "#fc5185"]) {
   const pieces = Array.from({ length: 60 }, (_, i) => el("i", { style: {
     left: `${Math.random() * 100}%`, background: colors[i % colors.length], "--drift": `${Math.random() * 120 - 60}px`, "--turn": `${Math.random() * 1000}deg`,
     "animation-duration": `${1.4 + Math.random() * 1.2}s`, "animation-delay": `${Math.random() * 0.4}s`,
@@ -929,14 +1292,14 @@ function confetti() {
 
 // ---- Moving through the feed ----
 
-const newEntry = (spec) => ({ spec, language, found: [], shown: 0, helped: [], seconds: 0, outcome: null, xp: 0 });
-const sameSpec = (a, b) => a.kind === b.kind && a.level === b.level && a.seed === b.seed;
+const newEntry = (spec) => ({ spec, language, found: [], shown: 0, helps: 0, helped: [], misses: 0, seconds: 0, outcome: null, xp: 0 });
+const sameSpec = (a, b) => a.kind === b.kind && a.level === b.level && a.seed === b.seed && a.challenge === b.challenge;
 
 /** The page after the one on screen: one gone back from, or a new card (made ahead, if it still is the one to come). */
 function pageAfter() {
-  if (progress.after) return new Page(progress.after);
+  if (progress.after) return pageOf(progress.after);
   const spec = progress.peekNew(content);
-  if (!ahead || !sameSpec(ahead.card.spec, spec)) ahead = new Page(newEntry(spec));
+  if (!ahead || !sameSpec(ahead.card.spec, spec) || ahead.isReady) ahead = pageOf(newEntry(spec));
   return ahead;
 }
 
@@ -955,7 +1318,7 @@ function go(way, coming = null) {
   stage.querySelectorAll(".xp-pop").forEach((shown) => shown.remove());
   const leaving = page;
   leaving.leave();
-  coming ??= way > 0 ? pageAfter() : new Page(progress.before);
+  coming ??= way > 0 ? pageAfter() : pageOf(progress.before);
   if (!coming.root.isConnected) {
     place(coming, way);
     void coming.root.offsetHeight;
@@ -981,7 +1344,7 @@ function go(way, coming = null) {
 
 /** The page on screen is in its place: it starts, and tells the directions its level brings in. */
 function arrive() {
-  scenery.show(Math.floor((progress.level - 1) / LEVELS_A_WORLD));
+  scenery.show(feed.worldOf(progress.worldsWon));
   page.render();
   page.enter();
   const { level } = page.card.spec, id = `shapes-${level}`;
@@ -1023,7 +1386,7 @@ function bindSwipe() {
     if (way !== swipe.way) {
       if (swipe.coming) swipe.coming.root.remove();
       swipe.way = way;
-      swipe.coming = way > 0 ? pageAfter() : progress.before ? new Page(progress.before) : null;
+      swipe.coming = way > 0 ? pageAfter() : progress.before ? pageOf(progress.before) : null;
       side = swipe.coming;
       if (side) place(side, way);
     }
@@ -1077,8 +1440,13 @@ async function useLanguage(code) {
   document.documentElement.lang = code;
   document.title = texts.title;
   $("language").value = code;
-  if (!banks[code]) banks[code] = core.makeWordBank(await fetchJson(`words-${code}.json`), (name) => tr(texts.category, name));
+  if (!banks[code]) {
+    const [words, common] = await Promise.all([fetchJson(`words-${code}.json`), fetchJson(`groups-${code}.json`)]);
+    banks[code] = core.makeWordBank(words, (name) => tr(texts.category, name));
+    groups[code] = makeWordGroups(common, banks[code]);
+  }
   content.bank = banks[code];
+  content.groups = groups[code];
 }
 
 const fetchJson = async (name) => {
@@ -1093,7 +1461,7 @@ function open() {
   if (!progress.current) progress.forward(content);
   stage.replaceChildren();
   ahead = null;
-  page = new Page(progress.current);
+  page = pageOf(progress.current);
   place(page, 0);
   renderBars();
   arrive();
@@ -1113,8 +1481,8 @@ async function main() {
   progress = new feed.FeedProgress(saved.progress);
   scenery.load();
   progress.begin(() => 1 + Math.floor(Math.random() * 2147483645));
-  const [emoji, countries] = await Promise.all([fetchJson("emoji.json"), fetchJson("guess-countries.json")]);
-  content = { emoji: core.makeEmojiCatalog(emoji), countries: makeGuessCatalog(countries) };
+  const [emoji, countries, paint] = await Promise.all([fetchJson("emoji.json"), fetchJson("guess-countries.json"), fetchJson("paint.json")]);
+  content = { emoji: core.makeEmojiCatalog(emoji), countries: makeGuessCatalog(countries), paintings: makePaintCatalog(paint) };
   await Promise.all([useLanguage(pickLanguage()), document.fonts.load('20px "Ubuntu Mono"').catch(() => {})]);
   open();
   bindSwipe();

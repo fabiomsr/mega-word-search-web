@@ -5,10 +5,11 @@
 //   jsc -m tools/print-puzzle.mjs -- es kitten 45 12345      (a board of «Beat the kitten», its words in the order asked)
 //   jsc -m tools/print-puzzle.mjs -- es guess 15 42          (a board of «Guess»: its countries, and each turn's hints and board)
 //   jsc -m tools/print-puzzle.mjs -- es feed 30 9 42        (the first 30 cards of a casual feed at level 9)
-//   jsc -m tools/print-puzzle.mjs -- es card Duel 25 42     (a card of the casual feed)
+//   jsc -m tools/print-puzzle.mjs -- es maze 20 42          (a word maze of the casual feed, of any category)
 import * as core from "../play/js/core.js";
 import { makeGuessCatalog, guessBoard } from "../play/js/guess.js";
-import { nextSpec, makeCard } from "../play/js/feed.js";
+import { nextSpec, makeCard, mazeSpec } from "../play/js/feed.js";
+import { makePaintCatalog, makeWordGroups, mazeBoard } from "../play/js/feed-boards.js";
 
 const [language, mode, ...rest] = globalThis.arguments;
 const load = (name) => JSON.parse(read(`play/content/${name}`));
@@ -36,26 +37,31 @@ if (mode === "guess") {
   }
   print(lines.join("\n"));
   quit();
-} else if (mode === "feed" || mode === "card") {
-  const content = { bank, emoji, countries: makeGuessCatalog(load("guess-countries.json")) };
+} else if (mode === "maze") {
+  const { grid, words, group, path, start, end } = mazeBoard(mazeSpec(Number(rest[0])), bank, makeWordGroups(load(`groups-${language}.json`), bank), Number(rest[1]));
+  const at = (cells, cell) => cells.some((c) => c.row === cell.row && c.col === cell.col);
+  const lines = (look) => Array.from({ length: grid.height }, (_, row) => Array.from({ length: grid.width }, (_, col) => look({ row, col })).join(" ").trimEnd());
+  print([`Group: ${group.category}/${group.id} «${group.name}»`,
+         ...lines((cell) => grid.get(cell) + (at([start], cell) ? "S" : at([end], cell) ? "E" : " ")),
+         ...lines((cell) => at(path.flatMap((i) => words[i].cells), cell) ? grid.get(cell) : at(words.flatMap(({ cells }) => cells), cell) ? grid.get(cell).toLowerCase() : "·"),
+  ].join("\n"));
+  quit();
+} else if (mode === "feed") {
+  // Without mazes, as PrintPuzzle's.
+  const content = { bank, emoji, countries: makeGuessCatalog(load("guess-countries.json")), paintings: makePaintCatalog(load("paint.json")) };
   const printCard = (card) => {
     const targets = card.targets.map(({ word, cells }) => `${word.text} ${cells.map((c) => `(${c.row},${c.col})`).join(" ")}`);
     print([`${card.kind}, level ${card.level}, seed ${card.spec.seed}, topic ${card.topic}${card.timeLimit ? `, ${card.timeLimit} s` : ""}`,
            ...printGrid(card.grid), ...targets, ...card.hints.map((hint, i) => `Hint ${i + 1}: ${hint}`)].join("\n"));
   };
-  // The game's tools/PrintPuzzle --card makes a card of the first categories only, as those kept from before there were more.
-  if (mode === "card") content.bank = { ...bank, allCategories: bank.categories };
-  if (mode === "card") printCard(makeCard({ kind: rest[0], level: Number(rest[1]), seed: Number(rest[2]) }, content));
-  else {
-    let previous = null;
-    const recentTopics = [];
-    for (let index = 0; index < Number(rest[0]); index++) {
-      const card = makeCard(nextSpec(Number(rest[2]), index, Number(rest[1]), content, { previous, recentTopics }), content);
-      previous = card.kind;
-      recentTopics.push(card.topic);
-      if (recentTopics.length > 3) recentTopics.shift();
-      printCard(card);
-    }
+  let previous = null;
+  const recentTopics = [];
+  for (let index = 0; index < Number(rest[0]); index++) {
+    const card = makeCard(nextSpec(Number(rest[2]), index, Number(rest[1]), content, { previous, recentTopics }), content);
+    previous = card.kind;
+    recentTopics.push(card.topic);
+    if (recentTopics.length > 3) recentTopics.shift();
+    printCard(card);
   }
   quit();
 } else if (mode === "kitten") {

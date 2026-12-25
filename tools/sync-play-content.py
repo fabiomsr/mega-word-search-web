@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Copies the game's content into play/ (the web version): words, worlds, emoji, Wordittos, fonts and texts.
+"""Copies the game's content into play/ (the web version): words, worlds, pictures, emoji, Wordittos, fonts and texts.
 
     python3 tools/sync-play-content.py [path to the game's repository]
 
 The game's repository defaults to ../mega-word-search-game. JSON files lose their // comments; each language's
-words go in one file (play/content/words-<lang>.json, categories in order); the Wordittos atlas is scaled down to
+words go in one file (play/content/words-<lang>.json, categories in order) and the groups of its word mazes in another (groups-<lang>.json); the casual mode's small
+pictures of «Paint by words» go in paint.json; the Wordittos atlas is scaled down to
 128 px per picture and the cats theme's stickers and the drawings of «Beat the kitten» likewise (sips, macOS); the English and German texts are read from Model/Strings.cs.
 """
 import json
@@ -37,6 +38,26 @@ def read_json(path):
 def write_json(name, data):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def paint_pictures():
+    """The casual mode's small pictures, with their rows and colours (see Model/PaintPicture.cs)."""
+    pictures = []
+    for picture in read_json(os.path.join(CONTENT, "paint", "pictures.json"))["pictures"]:
+        if picture.pop("variant") != "casual":
+            continue
+        colors, rows = {}, []
+        with open(os.path.join(CONTENT, "paint", picture.pop("file")), encoding="utf-8") as f:
+            for line in filter(None, map(str.strip, f)):
+                color = re.fullmatch(r"(\S) (#[0-9A-Fa-f]{6}) .+", line)
+                if color:
+                    colors[color[1]] = color[2]
+                elif " " in line and not line.startswith("# "):
+                    sys.exit(f"{picture['id']}: what is \"{line}\"?")
+                elif " " not in line:
+                    rows.append(line)
+        pictures.append({**picture, "colors": colors, "rows": rows})
+    return pictures
 
 
 def strings():
@@ -74,6 +95,8 @@ def main():
             "categories": [read_json(os.path.join(folder, f"{id}.json")) for id in index["categories"]],
             "more": [read_json(os.path.join(folder, f"{id}.json")) for id in index.get("more", [])],
         })
+        write_json(f"groups-{language}.json", read_json(os.path.join(folder, "groups.json")))
+    write_json("paint.json", paint_pictures())
     write_json("worlds.json", read_json(os.path.join(CONTENT, "worlds", "worlds.json")))
     write_json("emoji.json", read_json(os.path.join(CONTENT, "emoji", "emoji.json")))
     write_json("guess-countries.json", read_json(os.path.join(CONTENT, "guess", "countries.json")))
