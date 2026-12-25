@@ -245,6 +245,22 @@ button { border: 0; padding: 0; background: none; cursor: pointer; }
   .news .kitten { width: calc(80 * var(--u)); height: calc(80 * var(--u)); }
   #stage:has(.news) { z-index: 3; }
 }
+/* On a computer, a board half as high as the window (its letters are read from afar, and a mouse needs no big cells), with its column beside it. */
+@media (hover: hover) and (pointer: fine) and (min-height: 501px) {
+  :root { --most: max(320px, 50dvh); }
+  .board { flex: 0 1 var(--most); width: min(100%, var(--most)); }
+}
+@media (hover: hover) and (pointer: fine) and (min-height: 501px) and (min-aspect-ratio: 1/1) {
+  :root { --side-room: max(0px, (100vw - var(--column) - var(--most) - 48 * var(--u)) / 2); }
+  /* The pages as wide as the window: a challenge darkens all of it. */
+  #stage { left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
+  .page { padding: 0 calc(8 * var(--u) + var(--side-room)); }
+  .board { height: var(--most); margin: 0; align-self: center; justify-self: center; }
+  .news { left: calc(12 * var(--u)); max-width: calc(600 * var(--u)); max-height: calc(430 * var(--u)); gap: calc(10 * var(--u)); padding: calc(16 * var(--u)) calc(32 * var(--u)); }
+  .news p { font-size: calc(19 * var(--u)); }
+  .news .kitten { width: calc(96 * var(--u)); height: calc(96 * var(--u)); }
+  #stage:has(.news) { z-index: 3; }
+}
 @media (prefers-reduced-motion: reduce) {
   .onward svg, .onward path, .duel .kitten, .hint.next, .more, .frame, .challenge .board::before, .stars span { animation: none !important; }
   .hint.next, .more { background: #2d6a70; }
