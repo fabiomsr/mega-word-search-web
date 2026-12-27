@@ -38,22 +38,19 @@ HOMES = {"en": "/", "es": "/es/", "de": "/de/"}
 
 HOME = {
     "en": {
-        "title": "Mega Word Search — Giant word search puzzles bigger than the screen",
-        "description": "The biggest word search puzzles: giant boards you drag and zoom like a map, "
-                       "hundreds of words, snakes, emojis and 105 Wordittos to collect. "
-                       "Free on Android, iPhone and in the browser, with no ads.",
+        "title": "Mega Word Search — Giant and endless word search puzzles",
+        "description": "Giant word searches, bigger than the screen, and an endless feed of short games of 15 kinds: "
+                       "duels, mazes, memory, painting with words… Free on Android and iPhone, with no ads.",
     },
     "es": {
-        "title": "Mega Word Search — Sopas de letras gigantes, más grandes que la pantalla",
-        "description": "Las sopas de letras más grandes: tableros gigantes que arrastras y amplías como un mapa, "
-                       "cientos de palabras, serpientes, emojis y 105 Wordittos que coleccionar. "
-                       "Gratis en Android, iPhone y el navegador, sin anuncios.",
+        "title": "Mega Word Search — Sopas de letras gigantes y sin fin",
+        "description": "Sopas de letras gigantes, más grandes que la pantalla, y un feed sin fin de partidas cortas de "
+                       "15 tipos: duelos, laberintos, memoria, pintar con palabras… Gratis en Android y iPhone, sin anuncios.",
     },
     "de": {
-        "title": "Mega Word Search — Riesige Suchrätsel, größer als der Bildschirm",
-        "description": "Die größten Suchrätsel: riesige Spielfelder, die du wie eine Karte verschiebst und zoomst, "
-                       "Hunderte Wörter, Schlangen, Emojis und 105 Wordittos zum Sammeln. "
-                       "Kostenlos für Android, iPhone und im Browser, ohne Werbung.",
+        "title": "Mega Word Search — Riesige Suchrätsel ohne Ende",
+        "description": "Riesige Suchrätsel, größer als der Bildschirm, und ein endloser Feed kurzer Spiele in 15 Arten: "
+                       "Duelle, Labyrinthe, Gedächtnis, Malen mit Wörtern… Kostenlos für Android und iPhone, ohne Werbung.",
     },
 }
 
