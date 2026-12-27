@@ -38,4 +38,4 @@ La primera vez que abres la app, una partida corta y guiada te enseña a jugar. 
 - **1.5**: Gánale al gatito, una carrera contra un gatito en 120 niveles, con monedas, tienda e insignias.
 - **1.4**: el color del tablero, el del tema o uno de cinco nuevos (arena, menta, pizarra, pino y cielo).
 
-Actualízala en [Google Play](https://play.google.com/store/apps/details?id=com.sglora.megawordsearch) o en la [App Store](https://apps.apple.com/app/id6826357808). Y si quieres saber en qué estamos trabajando, lo contamos en la [guía de los modos de juego](/es/blog/modos-de-juego/).
+Actualízala en [Google Play](https://play.google.com/store/apps/details?id=com.sglora.megawordsearch) o en la [App Store](https://apps.apple.com/app/id6826357808). Y si quieres conocer todas las formas de jugar, están en la [guía de los modos de juego](/es/blog/modos-de-juego/).

@@ -38,4 +38,4 @@ The first time you open the app, a short guided game teaches you how to play. Al
 - **1.5**: Beat the Kitten, a race against a kitten over 120 levels, with coins, shop and badges.
 - **1.4**: the board's colour, the theme's or one of five new ones (sand, mint, slate, pine and sky).
 
-Update it on [Google Play](https://play.google.com/store/apps/details?id=com.sglora.megawordsearch) or the [App Store](https://apps.apple.com/app/id6826357808). And if you want to know what we are working on, it's in the [guide to the game modes](/blog/game-modes/).
+Update it on [Google Play](https://play.google.com/store/apps/details?id=com.sglora.megawordsearch) or the [App Store](https://apps.apple.com/app/id6826357808). And if you want to know every way to play, it's in the [guide to the game modes](/blog/game-modes/).

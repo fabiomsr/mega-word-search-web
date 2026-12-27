@@ -1850,7 +1850,7 @@ BLOG = {
            "lead": "Tips to find words faster, guides to every way to play, and what's new in Mega Word Search.",
            "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                       "November", "December"],
-           "date": "{month} {day}, {year}", "read": "Read more →", "back": "← All posts",
+           "date": "{month} {day}, {year}", "updated": "updated {date}", "read": "Read more →", "back": "← All posts",
            "other": "Not in English yet:"},
     "es": {"title": "Blog de Mega Word Search — Trucos, modos de juego y novedades",
            "h1": "Blog",
@@ -1859,7 +1859,7 @@ BLOG = {
            "lead": "Trucos para encontrar palabras más rápido, guías de cada forma de jugar y las novedades de Mega Word Search.",
            "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
                       "noviembre", "diciembre"],
-           "date": "{day} de {month} de {year}", "read": "Leer más →", "back": "← Todas las entradas",
+           "date": "{day} de {month} de {year}", "updated": "actualizado el {date}", "read": "Leer más →", "back": "← Todas las entradas",
            "other": "Aún no en español:"},
     "de": {"title": "Mega Word Search Blog — Neuigkeiten, Tipps und Spielmodi",
            "h1": "Blog",
@@ -1867,7 +1867,7 @@ BLOG = {
            "lead": "Was es Neues in Mega Word Search gibt. Weitere Beiträge findest du auf Englisch und Spanisch.",
            "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
                       "November", "Dezember"],
-           "date": "{day}. {month} {year}", "read": "Weiterlesen →", "back": "← Alle Beiträge",
+           "date": "{day}. {month} {year}", "updated": "aktualisiert am {date}", "read": "Weiterlesen →", "back": "← Alle Beiträge",
            "other": "Noch nicht auf Deutsch:"},
 }
 
@@ -1954,7 +1954,7 @@ def markdown(text):
 
 def load_posts():
     """The posts in tools/blog/<id>.<lang>.md: {id: {lang: post}}, a post being its front matter (title, description,
-    slug, date) and its body."""
+    slug, date, and updated if it was) and its body."""
     posts = {}
     for path in sorted(BLOG_DIR.glob("*.md")):
         post_id, lang = path.stem.rsplit(".", 1)
@@ -1962,6 +1962,7 @@ def load_posts():
         _, front, body = text.split("---\n", 2)
         meta = dict(line.split(": ", 1) for line in front.strip().split("\n"))
         meta["date"] = date.fromisoformat(meta["date"])
+        meta["updated"] = date.fromisoformat(meta["updated"]) if "updated" in meta else None
         meta["body"] = body
         posts.setdefault(post_id, {})[lang] = meta
     return posts
@@ -1977,13 +1978,17 @@ def build_blog():
         for lang, post in versions.items():
             b = BLOG[lang]
             url = SITE + paths[lang]
+            updated = post["updated"]
+            updated_html = "" if not updated else (f' · <time datetime="{updated.isoformat()}">'
+                                                   f'{b["updated"].format(date=date_text(lang, updated))}</time>')
             data = {
                 "@context": "https://schema.org",
                 "@graph": [
                     {k: v for k, v in breadcrumbs(lang, [("Mega Word Search", HOMES[lang]), ("Blog", BLOG_PATH[lang]),
                                                          (post["title"], paths[lang])]).items() if k != "@context"},
                     {"@type": "BlogPosting", "headline": post["title"], "description": post["description"],
-                     "datePublished": post["date"].isoformat(), "inLanguage": lang, "url": url,
+                     "datePublished": post["date"].isoformat(),
+                     "dateModified": (updated or post["date"]).isoformat(), "inLanguage": lang, "url": url,
                      "mainEntityOfPage": url, "image": f"{SITE}/img/feature-{lang}.png",
                      "author": {"@type": "Person", "name": "Fabio Santana"},
                      "publisher": {"@type": "Organization", "name": "Mega Word Search", "url": SITE + HOMES[lang]}},
@@ -1992,7 +1997,7 @@ def build_blog():
             main = f"""<article class="post">
   <nav class="crumbs"><a href="{HOMES[lang]}">Mega Word Search</a> › <a href="{BLOG_PATH[lang]}">Blog</a></nav>
   <h1>{esc(post["title"])}</h1>
-  <p class="post-date"><time datetime="{post["date"].isoformat()}">{date_text(lang, post["date"])}</time></p>
+  <p class="post-date"><time datetime="{post["date"].isoformat()}">{date_text(lang, post["date"])}</time>{updated_html}</p>
 {indent(markdown(post["body"]), 2)}
   <p class="post-back"><a href="{BLOG_PATH[lang]}">{b["back"]}</a></p>
 </article>
