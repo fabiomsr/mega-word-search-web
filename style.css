@@ -396,6 +396,8 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .post figure { margin: 24px 0; text-align: center; }
 .post figure img { width: 100%; max-width: 300px; border-radius: 18px; }
 .post figure video { display: block; width: 100%; max-width: 360px; aspect-ratio: 720 / 860; margin: 0 auto; border-radius: 18px; background: #0f233e; }
+.post figure.wide img { max-width: 100%; border-radius: 12px; }
+.post figure.phone video { max-width: 270px; aspect-ratio: 9 / 20; }
 .post figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
 .post blockquote { margin: 20px 0; padding: 4px 18px; border-left: 4px solid var(--accent); color: var(--muted); }
 .post-back { margin-top: 36px; }

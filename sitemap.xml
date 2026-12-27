@@ -1652,6 +1652,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/version-1-6/"/>
   </url>
   <url>
+    <loc>https://sglora.com/blog/version-1-7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/version-1-7/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/es/blog/version-1-7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/version-1-7/"/>
+  </url>
+  <url>
+    <loc>https://sglora.com/de/blog/version-1-7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sglora.com/de/blog/version-1-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sglora.com/blog/version-1-7/"/>
+  </url>
+  <url>
     <loc>https://sglora.com/blog/how-to-solve-word-search-fast/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sglora.com/blog/how-to-solve-word-search-fast/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sglora.com/es/blog/trucos-sopa-de-letras/"/>
